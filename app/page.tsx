@@ -29,6 +29,7 @@ import {
 import { useStudy } from "../components/useStudy";
 import { challengePath, guidePath } from "../lib/share";
 import { Continuity, Device } from "../components/Continuity";
+import { Library, Warmup } from "../components/Library";
 import Round from "../components/Round";
 import CountUp from "../components/CountUp";
 import {
@@ -304,6 +305,7 @@ export default function Workspace() {
                 Print notes
               </button>
             </div>
+            <Warmup state={state} start={start} />
             {[...new Set([...reviews.map((a) => a.topic), ...topics])].map(
               (id) => (
                 <article key={id} className="box">
@@ -324,18 +326,7 @@ export default function Workspace() {
           </section>
         )}
         {section === "Practice" && (
-          <section className="box library">
-            <div className="between">
-              <h2>Choose a topic</h2>
-              <button className="cta" onClick={() => start("Daily mix", plan)}>
-                Daily mix <ArrowRight size={17} />
-              </button>
-            </div>
-            <p>
-              Use a hint whenever you need one. Fresh checks unlock in Review.
-            </p>
-            <Topics list={topics} start={start} />
-          </section>
+          <Library state={state} start={start} plan={plan} />
         )}
         {section === "Code lab" && (
           <section className="labIntro console">
@@ -351,7 +342,16 @@ export default function Workspace() {
               Start code set <ArrowRight size={18} />
             </button>
             <Topics
-              list={["sql", "js", "dsa"]}
+              list={[
+                "sql",
+                "js",
+                "dsa",
+                "strings",
+                "mutable",
+                "override",
+                "pointers",
+                "atomicity",
+              ]}
               start={(_, ids) => start("Code lab", ids)}
             />
           </section>
@@ -402,7 +402,9 @@ export default function Workspace() {
               )}
               {reviews.map((r) => (
                 <div className="reviewItem" key={r.id}>
-                  <strong>{skill(r.topic).name}</strong>
+                  <strong>
+                    {skill(r.topic).subject} · {skill(r.topic).name}
+                  </strong>
                   <small>
                     {result(r)} ·{" "}
                     {!r.unused.length
@@ -441,7 +443,7 @@ export default function Workspace() {
               </p>
               {attempts.slice(0, 8).map((a) => (
                 <div key={a.id} className="between outcome">
-                  <strong>{skill(a.topic).subject}</strong>
+                  <strong>{skill(a.topic).name}</strong>
                   <span>{result(a)}</span>
                 </div>
               ))}

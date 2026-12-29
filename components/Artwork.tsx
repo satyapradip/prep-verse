@@ -10,8 +10,8 @@ export function OrbitArt() {
         </radialGradient>
         <linearGradient id="orbit" x2=".7" y2="1">
           <stop stopColor="#fff" />
-          <stop offset=".52" stopColor="#dcd4ff" />
-          <stop offset="1" stopColor="#9280ef" />
+          <stop offset=".52" stopColor="var(--ring-mid, #dcd4ff)" />
+          <stop offset="1" stopColor="var(--ring-end, #9280ef)" />
         </linearGradient>
       </defs>
       <g transform="rotate(-24 206 133)">

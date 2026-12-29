@@ -2,7 +2,7 @@
 
 [Rules](RULES.md) · [Pilot requirements](PRD.md) · [Current design](DESIGN.md)
 
-Use an isolated browser profile and the production export. Keep the original gallery and HTML demo outside the test profile. The checks below cover the current 20-question version. A pilot requirement stays open until all of its conditions are met.
+Use an isolated browser profile and the production export. Keep the original gallery and HTML demo outside the test profile. The checks below cover the current 48-question version. A pilot requirement stays open until all of its conditions are met.
 
 | ID | Entry point and visibility | Observable acceptance condition | Evidence |
 | --- | --- | --- | --- |
@@ -22,6 +22,16 @@ Use an isolated browser profile and the production export. Keep the original gal
 | P03 | Notes and direct SQL link | View the answer, row trace, query, mistake, printable takeaway and practice link without JS. With JS change Pine to three tickets and check both counts. | Browser, print emulation and SQLite |
 | P04 | Discovery | Preview has no approved URLs. A production fixture indexes only the allowed guide and challenge. Every other HTML file stays noindex. | [Export](../tests/export.mjs) and [evidence](PHASE-1.md) |
 
+## Phase 3 acceptance
+
+| ID | Observable requirement | Evidence |
+| --- | --- | --- |
+| S01 | Primary controls use the same sage gradient. Keyboard focus, disabled controls, dark code, print and reduced motion remain usable. Eight sections fit at 320 CSS pixels and simulated 200% zoom. | [Browser](../tests/phase3.js), [access](../tests/access.js), [screenshots](PHASE-3.md) |
+| S02 | Validate 12 skills, 48 prompts, 144 distinct per-choice explanations within their items, 12 notes and recall cards. Grade a saved older revision. | [Tests](../tests/phase3.test.mts), [authoring evidence](CONTENT.md) |
+| S03 | Search by alias, combine with subject, clear empty results and return focus. Each seven-day base plan reaches all skills. | [Search](Search-phone.png), [browser](../tests/phase3.js) |
+| S04 | Hide warm-ups without pending work. Rank misses first, cap at three, use public examples and preserve delayed checks. | [Unit](../tests/phase3.test.mts), [warm-up](Last-minute.png) |
+| S05 | Read a real Phase 2 export, fail a damaged upgrade safely, retry, cold restart without a server and retain a timed answer and hint. | [Persistent browser](../tests/offline.cjs), [run record](PHASE-3.md) |
+
 ## Phase 2 acceptance
 
 | ID | Path | Expected result | Evidence |
@@ -33,7 +43,7 @@ Use an isolated browser profile and the production export. Keep the original gal
 | C05 | Download pack | Show version, bytes and readiness. Reject a damaged update. After browser restart with the server stopped, resume a round, open the guide and challenge, remove files and verify Review. | [Persistent browser](../tests/offline.cjs) |
 | C06 | Static build | Validate all file digests, URLs, overall size, metadata and sitemap. Keep the developer server free of generated workers. | [Export](../tests/export.mjs) and [Phase 2 record](PHASE-2.md) |
 
-See [Phase 2 evidence](PHASE-2.md) for the current test run and reproduction steps.
+See [Phase 2 evidence](PHASE-2.md) for the earlier test run and reproduction steps.
 
 ## Run and inspect
 

@@ -1,6 +1,6 @@
 # Phase 2 · Saved progress and offline practice
 
-29 December 2026 · Local verification only · [Brief](PHASE-2-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Architecture](ARCHITECTURE.md) · [Phase 3](NEXT-PROMPT.md)
+29 December 2026 · Local verification only · [Brief](PHASE-2-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Architecture](ARCHITECTURE.md) · [Phase 3](PHASE-3.md)
 
 ## Try it locally
 

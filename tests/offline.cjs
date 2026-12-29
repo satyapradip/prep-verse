@@ -6,7 +6,11 @@ const { join } = require("node:path");
 const { createServer } = require("node:http");
 const assert = require("node:assert/strict");
 const pack = JSON.parse(readFileSync("out/starter.json"));
+const upgrade = process.argv.includes("--upgrade");
+let dir = upgrade ? "output/phase2-baseline" : "out";
+const baseline = JSON.parse(readFileSync(dir + "/starter.json"));
 const files = new Set([
+  ...baseline.files.map((f) => f.url.split("?")[0]),
   ...pack.files.map((f) => f.url.split("?")[0]),
   "/starter.json",
   "/prepverse-worker.js",
@@ -34,7 +38,7 @@ const server = createServer((req, res) => {
   res.end(
     corrupt && path === "/challenge/placement-01/"
       ? "bad update"
-      : readFileSync("out" + file),
+      : readFileSync(dir + file),
   );
 });
 let context;
@@ -61,6 +65,19 @@ async function run() {
   const root = "http://127.0.0.1:" + server.address().port + "/";
   let p = await start();
   await p.goto(root);
+  if (upgrade) {
+    await click(p, "Practice");
+    await p
+      .locator(".task")
+      .filter({ hasText: "Deadlock conditions" })
+      .first()
+      .click();
+    await p.locator(".choice").nth(3).click();
+    await click(p, "Check answer");
+    await p.locator(".answerNote").waitFor();
+    await click(p, "Exit set");
+    await click(p, "Today");
+  }
   await click(p, "Offline & backup");
   await click(p, "Download pack");
   await p.getByText("Ready offline").waitFor();
@@ -76,13 +93,48 @@ async function run() {
         ).cache,
     );
   const a = await active(p);
-  await p.screenshot({ path: "DOCS/Offline-ready.png" });
+  if (upgrade) {
+    assert.equal(baseline.catalog, undefined);
+    const download = p.waitForEvent("download");
+    await click(p, "Export JSON");
+    const backup = await (await download).path();
+    const { parseBackup } = await import("../lib/backup.ts");
+    const prior = parseBackup(readFileSync(backup, "utf8"));
+    assert.equal(prior.attempts[0].itemId, "os.order");
+    assert.equal(prior.attempts[0].revision, 1);
+    await click(p, "Close device settings");
+    await p.getByLabel("Time per question").selectOption("60");
+    await click(p, "Start practice");
+    await click(p, "I’m stuck");
+    await p.locator(".choice").nth(1).click();
+    await p.locator(".choice[aria-pressed=true]").waitFor();
+    await click(p, "Resume later");
+    await button(p, "Resume set").waitFor();
+    dir = "out";
+    await p.reload();
+    await button(p, "Resume set").waitFor();
+    await click(p, "Offline & backup");
+    await p.getByText("Earlier pack", { exact: false }).waitFor();
+    await p.getByText("Update available", { exact: false }).waitFor();
+  } else await p.screenshot({ path: "DOCS/Offline-ready.png" });
   corrupt = true;
   await click(p, "Update pack");
   await p.getByText("Download failed.", { exact: false }).waitFor();
   assert.equal(await active(p), a);
+  if (upgrade) {
+    // Exercise the intact old application offline before retrying the update.
+    await context.setOffline(true);
+    await p.reload();
+    await button(p, "Resume set").waitFor();
+    await click(p, "Offline & backup");
+    await p.getByText("Keep all five skills", { exact: false }).waitFor();
+    await context.setOffline(false);
+    await p.reload();
+    await click(p, "Offline & backup");
+    await p.getByText("Update available", { exact: false }).waitFor();
+  }
   corrupt = false;
-  await click(p, "Retry download");
+  await click(p, upgrade ? "Update pack" : "Retry download");
   await p
     .locator("button:enabled")
     .filter({ hasText: "Update pack" })
@@ -97,11 +149,13 @@ async function run() {
     1,
   );
   await click(p, "Close device settings");
-  await p.getByLabel("Time per question").selectOption("60");
-  await click(p, "Start practice");
-  await click(p, "I’m stuck");
-  await p.locator(".choice").nth(1).click();
-  await p.locator(".choice[aria-pressed=true]").waitFor();
+  if (!upgrade) {
+    await p.getByLabel("Time per question").selectOption("60");
+    await click(p, "Start practice");
+    await click(p, "I’m stuck");
+    await p.locator(".choice").nth(1).click();
+    await p.locator(".choice[aria-pressed=true]").waitFor();
+  }
   await context.close();
   await new Promise((r) => server.close(r));
   p = await start(true);
@@ -115,6 +169,14 @@ async function run() {
   await p.getByText("Hint used").waitFor();
   await click(p, "Check answer");
   await p.getByText("With a hint", { exact: false }).first().waitFor();
+  await click(p, "Exit set");
+  await click(p, "Practice");
+  await p.getByRole("searchbox").fill("cn");
+  await p
+    .locator(".catalogue .task")
+    .filter({ hasText: "TCP byte streams" })
+    .click();
+  await p.locator(".prompt h2").waitFor();
   await click(p, "Exit set");
   await click(p, "Notes");
   await p.locator('a[href="/sql/count-after-left-join/"]').click();
@@ -146,6 +208,7 @@ async function run() {
   await button(p, "Practise early").waitFor();
   assert.deepEqual(errors, []);
   console.log({
+    upgrade,
     offlineColdRestart: true,
     serverStopped: true,
     cacheResponses: seen.size,

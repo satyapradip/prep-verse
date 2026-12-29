@@ -4,6 +4,8 @@ Start with [Memory](MEMORY.md), [Rules](RULES.md), [Requirements](PRD.md) and [S
 
 ## Map
 
+- Read [Content](CONTENT.md) before editing questions or changing skill IDs. [Library](../components/Library.tsx) uses [local search and warm-up rules](../lib/discovery.ts). Scope new student styles to the workspace and guide. Use the shared primary action token.
+
 - [app/page.tsx](../app/page.tsx) is the combined workspace. [Rounds](../components/Round.tsx), [study modes](../components/StudyModes.tsx), [workspace styles](../app/workspace.css) and [practice logic](../lib/practice.ts) implement the student flow. [The archive](../app/designs/page.tsx) lists design previews.
 - The dynamic design route in `app/[design]/page.tsx` prebuilds each concept. [Studio](../components/Studio.tsx) renders the interaction and [Artwork](../components/Artwork.tsx) contains the custom illustrations.
 - [Shared styles](../app/styles.css) and [direction styles](../app/directions.css) contain responsive rules. Keep the scopes independent while designs are under review.
@@ -20,7 +22,7 @@ Use [the transactional adapter](../lib/database.ts) for mutations. The localStor
 3. Regenerate changed previews from the actual running app into `public/previews/` and rebuild before showing the gallery. Check the browser console and narrow-width layout.
 4. Run the [Phase 1 browser checks](../tests/phase1.js) in a disposable profile. Use [the verification record](PHASE-1.md) to repeat the export and browser checks. Verify each script's result and console.
 5. Follow [Phase 2 checks](PHASE-2.md) for the storage and continuity browser scripts and the persistent cold restart. Run the static export via the npm build script so the manifest and worker are present.
-6. Record decisions and remaining limitations in [Memory](MEMORY.md). The user chose a combined workspace. Preserve the shared interaction rules when changing an individual mode.
+6. Repeat [Phase 3 checks](PHASE-3.md) including the upgrade from a separate earlier export. Record decisions and remaining limitations in [Memory](MEMORY.md). Preserve shared interactions across modes.
 
 ## Milestone handoff
 

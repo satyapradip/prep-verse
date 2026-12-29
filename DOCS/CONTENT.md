@@ -1,0 +1,32 @@
+# Authoring a Prepverse skill
+
+[Current library](PHASE-3.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
+
+## Add a skill
+
+1. Pick a stable, short ID in [skills](../lib/content/skills.ts). Keep subject labels, search aliases and keywords separate from identity. Include one printable rule, a question to answer aloud and an answer that states the reasoning. Add the ID to every [base plan](../lib/practice.ts). Check the seven-day coverage test.
+2. Write four original items using [item](../lib/content/author.ts) in [systems](../lib/content/systems.ts), [languages](../lib/content/languages.ts) or [reasoning](../lib/content/reasoning.ts). Include new modules in the catalogue. Use a unique lowercase slug, a first-step hint, a worked answer and optional code as plain text. Supply exactly four choice and rationale pairs. Mark only the correct rationale null. Give each other choice a distinct explanation of the misconception.
+3. Use two public practice contexts and two reserved follow-ups. Change the reasoning context for transfer. Avoid cosmetic substitutions that give away the method. Never expose a reserved question through search, a guide, an early warm-up or a challenge. A static bundle can be inspected. These boundaries apply to the learner interface.
+4. Add author-owned fixtures or reproducible reasoning checks. Test the wrong options, mobile rendering and keyboard flow. Run `npm.cmd run check` and the [browser checks](PHASE-3.md). Review any digest change against the actual additions. A new baseline must retain regression coverage for the older revision.
+5. Keep independent editorial approval pending until someone checks ambiguity, assumptions, correctness, fairness and originality. Record who reviewed which revision, when and what changed with their consent. A passing test does not confer approval.
+
+## Preserve history
+
+Keep [the original questions](../lib/content/legacy.ts), the [legacy feedback](../lib/content/feedback.ts) and [v1 mappings](../lib/storage.ts) readable. Append a revision to the catalogue in increasing order for wording changes. Keep ID, skill and role stable. Open sets display and grade their exact revision. Imported attempts preserve their original result. For example, os.order revision 2 states the unique lock ordering explicitly. The key is unchanged. If a grading defect appears, pause use of the item until a correction and migration policy is tested. Never silently rescore old results or recycle a retired ID.
+
+## Verification ledger
+
+Each row covers two public prompts and two delayed checks. Independent review is pending for every row. The [earlier fixtures](../tests/content.test.mts) and [new checks](../tests/phase3.test.mts) use synthetic inputs.
+
+| Stable IDs | Subject and skill | How to check |
+| --- | --- | --- |
+| sql, aptitude, dsa, js, os | SQL join counts, successive percentages, binary search, closures and deadlock | Reproduce the [first five](PHASE-1.md). Verify that increasing unique lock IDs cannot form a strict ordering cycle. |
+| atomicity | DBMS transactions | SQLite rollback leaves neither booking row. Roll back to a savepoint and inspect both balances. Both halves of a transfer or a durable outbox entry belong in the same transaction. |
+| pointers | DSA two pointers | Enumerate distinct pairs and areas. Bound all pairs with the left end by the largest possible partner. Compare absolute values at sorted endpoints for squares. |
+| ratios | Aptitude ratios | Divide by total parts for a fund or by the difference in parts for a gap. Hold one mixture component fixed. Scale two ratios to a shared middle quantity. |
+| tcp | Networks byte streams | Split and combine byte sequences, consume only complete length-prefixed frames, retain the suffix and detect premature EOF. |
+| override | OOP overriding | Match the signature first. The runtime receiver selects Cat.sound and the B implementation inside the template. An explicit super call selects the base value 4 before adding 3. |
+| strings | Java string equality | Separate object identity from character equality. Compare nullable values with Objects.equals. Trimming returns a new value in the example. The original string stays unchanged. Interning returns the canonical reference without rebinding the original. |
+| mutable | Python mutability | Trace shared references, local rebinding, shared nested objects after a shallow copy and the default list across calls. The automated reference model is in TypeScript. |
+
+Java checks assert reasoning keys without compiling Java. Python checks model the examples. No student code runs in the app or in these tests.

@@ -1,0 +1,354 @@
+/* Sage actions and mode-specific surfaces. */
+:is(.workspace, .guide) .cta {
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 2px 4px #163c2820;
+}
+.workspace :is(.launch, .blue, .console) .cta {
+  box-shadow: inset 0 0 0 1px #c7e2c5;
+}
+:is(.workspace, .guide) .cta:hover:not(:disabled) {
+  opacity: 1;
+  filter: brightness(0.91);
+}
+:is(.workspace, .guide) .cta:disabled {
+  opacity: 1;
+  color: #45594e;
+  background: #dfe6df;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.workspace .choice:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.workspace .choice[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.workspace .choice[aria-pressed="true"] span {
+  background: var(--accent);
+  color: white;
+}
+.workspace .console {
+  --ink: #f1faf3;
+  --accent: #9be4b9;
+  --sub: #c0d3c8;
+  --line: #4d6b61;
+  --light: #203f36;
+  --paper: #152d26;
+  background: #10241e;
+}
+.workspace .console .choice[aria-pressed="true"] span {
+  color: #10241e;
+}
+.workspace .editor {
+  background: #0d211d;
+  color: #e0f7e7;
+}
+.workspace .editor .row,
+.workspace .line i {
+  color: #a6c4b2;
+}
+.workspace .tile {
+  background: var(--light);
+  color: var(--accent);
+}
+.workspace .task .t1,
+.workspace .task .t6 {
+  background: #fff0db;
+  color: #884116;
+}
+.workspace .task .t2,
+.workspace .task .t8 {
+  background: #def2ed;
+  color: #176051;
+}
+.workspace .task .t4,
+.workspace .task .t9 {
+  background: #e5edf0;
+  color: #2e5463;
+}
+.workspace .task .t3,
+.workspace .task .t10 {
+  background: #f3efd9;
+  color: #70570e;
+}
+.workspace .sprintPage,
+.workspace .planView {
+  --ink: #142f26;
+  --sub: #4e645b;
+  --accent: #235b44;
+  --line: #d8e3d9;
+  --light: #e6f1e5;
+}
+.workspace .billboard {
+  background: #dfeeda;
+}
+.workspace .challenges button:nth-child(2) {
+  background: #b8d6b9;
+}
+.workspace .challenges button:nth-child(3) {
+  background: #b4e1d6;
+}
+.workspace .planHead select {
+  border-color: #72917c;
+}
+.workspace .week i {
+  background: #71947b;
+}
+.workspace .week button[aria-pressed="true"] {
+  background: var(--primary);
+  box-shadow: 0 4px 12px #17473426;
+}
+.workspace .week button[aria-pressed="true"] i {
+  background: white;
+}
+.workspace .planGrid .blue {
+  background: var(--canopy);
+}
+.workspace .blue:before {
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 8px,
+    #cceec733 9px 10px
+  );
+}
+.workspace .blue p {
+  color: #eef8ea;
+}
+.workspace .controls .row {
+  gap: 4px;
+}
+.workspace .controls i {
+  width: 6px;
+}
+.workspace .controls i.active {
+  width: 15px;
+}
+.workspace .studyFoot > button:last-child,
+.workspace .danger {
+  color: #983d2c;
+}
+.workspace .warning {
+  border: 1px solid #dab576;
+}
+.workspace .deviceModal::backdrop {
+  background: #0b261d73;
+}
+.workspace .resumeCard {
+  background: linear-gradient(105deg, #fff, #eff7ed);
+}
+.workspace .library {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.workspace .catalogue {
+  min-width: 0;
+}
+.catalogue .between,
+.warmup {
+  gap: 14px;
+}
+.catalogue .between p,
+.warmup p {
+  margin: 6px 0 0;
+}
+.warmup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-radius: 20px;
+  background: #e5efdc;
+  padding: 22px 26px;
+  border: 1px solid #cadfc4;
+}
+.warmup .eyebrow {
+  color: var(--accent);
+}
+.warmup h3 {
+  margin-top: 9px;
+  line-height: 1.3;
+}
+.warmup > div {
+  flex: 1 1 320px;
+}
+.searchTools {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(175px, 1fr);
+  gap: 14px;
+  margin: 24px 0 6px;
+}
+.searchTools label {
+  font-weight: 650;
+  font-size: 14px;
+  min-width: 0;
+}
+.searchTools span {
+  display: block;
+  position: relative;
+}
+.searchTools svg {
+  position: absolute;
+  left: 14px;
+  top: 20px;
+  color: var(--sub);
+}
+.searchTools input,
+.searchTools select,
+.recallPicker {
+  width: 100%;
+  min-width: 0;
+  border-radius: 12px;
+  height: 46px;
+  padding: 0 14px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #728c7c;
+  font:
+    500 16px "DM Sans Variable",
+    sans-serif;
+  margin-top: 6px;
+}
+.searchTools input {
+  padding-left: 42px;
+}
+.searchTools input::placeholder {
+  color: #576b60;
+}
+.recall .deck h1 {
+  margin-bottom: 16px;
+}
+.recallPicker {
+  max-width: 390px;
+  margin: 0 0 18px;
+}
+.deck article .between span:last-child {
+  white-space: nowrap;
+}
+.matches {
+  font-size: 14px;
+  color: var(--sub);
+  min-height: 44px;
+}
+.catalogue .matches + div:not(.empty) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.workspace .catalogue .task {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 13px 15px;
+  background: #fcfdfb;
+  min-width: 0;
+}
+.workspace .catalogue .task:hover {
+  border-color: #7b9d84;
+  filter: none;
+  background: #f3f9f1;
+}
+.workspace .task strong {
+  overflow-wrap: anywhere;
+}
+.workspace .catalogue .empty {
+  text-align: center;
+}
+.alternatives {
+  margin: 12px 0;
+  font-size: 15px;
+}
+.alternatives summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--accent);
+  padding-block: 12px;
+}
+.alternatives p {
+  margin: 0 0 12px;
+}
+.alternatives strong {
+  display: block;
+  color: var(--ink);
+}
+.workspace .choice {
+  overflow-wrap: anywhere;
+}
+.workspace .reviewItem small {
+  overflow-wrap: anywhere;
+}
+.workspace > main {
+  container-type: inline-size;
+}
+.workspace .studyHead,
+.workspace .planHead,
+.workspace .quickSheet > .between {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@container (max-width: 675px) {
+  .workspace .challenges,
+  .workspace .planGrid,
+  .workspace .todayGrid,
+  .workspace .reviewPage,
+  .catalogue .matches + div:not(.empty),
+  .searchTools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace .billboard {
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+  .workspace .billboard .mascot {
+    width: min(145px, 55%);
+    margin: auto;
+  }
+  .workspace .billboard h1 {
+    font-size: 38px;
+  }
+  .workspace .planView .week {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .catalogue .between {
+    flex-wrap: wrap;
+  }
+  .workspace .shortcuts {
+    grid-template-rows: 180px 152px;
+  }
+  .workspace .sprintCard .mascot {
+    max-width: 145px;
+  }
+}
+@media (max-width: 780px) {
+  .catalogue .matches + div:not(.empty),
+  .searchTools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace .catalogue .task,
+  .warmup {
+    padding: 14px;
+  }
+  .catalogue .between {
+    flex-wrap: wrap;
+  }
+  .quickSheet > .between {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .workspace .controls button {
+    min-width: 34px;
+  }
+}
+@media print {
+  body:has(.workspace, .guide) {
+    background: white;
+  }
+  .workspace .box {
+    break-inside: avoid;
+  }
+  .workspace .warmup {
+    display: none;
+  }
+}

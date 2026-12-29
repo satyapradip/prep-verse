@@ -88,7 +88,9 @@ export function validateSession(s: Session, state: State) {
   check(
     s.plan.every(
       (p) =>
-        p && isItem(p.itemId) && question(p.itemId).revision === p.revision,
+        p &&
+        isItem(p.itemId) &&
+        question(p.itemId, p.revision).revision === p.revision,
     ),
   );
   check(new Set(s.plan.map((p) => p.itemId)).size === s.plan.length);
@@ -126,7 +128,9 @@ export function validateSession(s: Session, state: State) {
   check(
     s.results.every(
       (id, i) =>
-        attempts[i]?.id === id && attempts[i].itemId === s.plan[i].itemId,
+        attempts[i]?.id === id &&
+        attempts[i].itemId === s.plan[i].itemId &&
+        attempts[i].revision === s.plan[i].revision,
     ),
   );
   const graded = attempts[s.index];
@@ -134,7 +138,8 @@ export function validateSession(s: Session, state: State) {
     check(
       graded.id === o.id &&
         s.choice !== null &&
-        graded.correct === (question(o.itemId).key === s.choice) &&
+        graded.correct ===
+          (question(o.itemId, s.plan[s.index].revision).key === s.choice) &&
         graded.helped === s.helped &&
         graded.at >= o.at &&
         graded.at <= s.lastAt &&
@@ -207,7 +212,15 @@ export function advance(
   } else if (step.type === "hint") session.helped = true;
   else {
     check(step.type === "submit" && s.choice !== null);
-    const scored = grade(state, s.opening, s.choice, s.helped, s.seconds, now);
+    const scored = grade(
+      state,
+      s.opening,
+      s.choice,
+      s.helped,
+      s.seconds,
+      now,
+      s.plan[s.index].revision,
+    );
     return {
       state: scored.state,
       session: { ...session, results: [...s.results, scored.attempt.id] },

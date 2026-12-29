@@ -18,13 +18,15 @@ import {
 } from "./practice.ts";
 export const storageKey = "prepverse.study.v2";
 export const legacyKey = "prepverse.study.v1";
-export const legacyItems: Record<Topic, [ItemId, ItemId]> = {
+export const legacyItems = {
   sql: ["sql.club", "sql.deliveries"],
   aptitude: ["aptitude.price", "aptitude.discount"],
   dsa: ["dsa.discard", "dsa.stall"],
   js: ["js.binding", "js.loop"],
   os: ["os.order", "os.release"],
-};
+} as const satisfies Partial<Record<Topic, readonly [ItemId, ItemId]>>;
+export const isLegacyTopic = (t: Topic): t is keyof typeof legacyItems =>
+  Object.hasOwn(legacyItems, t);
 function valid(ok: unknown): asserts ok {
   if (!ok) throw Error("Unreadable study data");
 }
@@ -47,15 +49,19 @@ function attempt(v: unknown, legacy: boolean): Attempt {
       typeof helped === "boolean" &&
       typeof late === "boolean",
   );
-  if (legacy) valid(v.variant === 0 || v.variant === 1);
-  const itemId = legacy
-    ? legacyItems[topic][v.variant === 1 ? 1 : 0]
-    : v.itemId;
+  if (legacy)
+    valid(isLegacyTopic(topic) && (v.variant === 0 || v.variant === 1));
+  const itemId =
+    legacy && isLegacyTopic(topic)
+      ? legacyItems[topic][v.variant === 1 ? 1 : 0]
+      : v.itemId;
   valid(isItem(itemId) && question(itemId).topic === topic);
   const revision = legacy ? 1 : v.revision,
     recovered = legacy ? false : v.recovered;
   valid(
-    revision === question(itemId).revision && typeof recovered === "boolean",
+    typeof revision === "number" &&
+      revision === question(itemId, revision).revision &&
+      typeof recovered === "boolean",
   );
   const a = {
     id,

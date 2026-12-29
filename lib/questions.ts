@@ -5,6 +5,13 @@ import {
   ChevronsLeftRight,
   Braces,
   Layers3,
+  DatabaseZap,
+  ArrowLeftRight,
+  Scale,
+  Network,
+  Boxes,
+  Coffee,
+  ListTree,
 } from "lucide-react";
 const icons = {
   sql: Database,
@@ -12,6 +19,13 @@ const icons = {
   dsa: ChevronsLeftRight,
   js: Braces,
   os: Layers3,
+  atomicity: DatabaseZap,
+  pointers: ArrowLeftRight,
+  ratios: Scale,
+  tcp: Network,
+  override: Boxes,
+  strings: Coffee,
+  mutable: ListTree,
 };
 export const skill = (id: Topic) => skills[id];
 export const iconFor = (id: Topic) => icons[id];

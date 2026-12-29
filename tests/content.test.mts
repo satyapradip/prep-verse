@@ -10,7 +10,7 @@ import {
   validateContent,
   type ItemId,
 } from "../lib/catalogue.ts";
-import { legacyItems } from "../lib/storage.ts";
+import { legacyItems, isLegacyTopic } from "../lib/storage.ts";
 import old from "../prototype/bank.js";
 import { reportQuery } from "../lib/report.ts";
 function answer(id: ItemId) {
@@ -19,13 +19,14 @@ function answer(id: ItemId) {
 }
 test("catalogue integrity, unique IDs and fixed challenge", () => {
   validateContent(items);
-  assert.equal(items.length, 20);
+  assert.equal(items.length, 48);
   assert.deepEqual(challengeIds, ["sql.club", "aptitude.price", "dsa.discard"]);
   for (const topic of topics) {
+    if (!isLegacyTopic(topic)) continue;
     const prior = old.find((s) => s.subject === skills[topic].subject);
     assert.ok(prior);
     legacyItems[topic].forEach((id, n) => {
-      const item = question(id);
+      const item = question(id, 1);
       assert.equal(item.role, "practice");
       assert.equal(item.topic, topic);
       assert.equal(item.prompt, prior.variants[n][0]);

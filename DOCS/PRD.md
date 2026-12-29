@@ -14,7 +14,11 @@ The [local implementation](PHASE-1.md) includes 20 prompts, a fixed guest challe
 
 ## Phase 2 scope
 
-The [local implementation](PHASE-2.md) offers a resumable set, conflict detection, backup merge with preview and undo, and optional offline starter download. Students can resume on the same browser with the original deadline. Backups move committed progress across devices. A downloaded pack includes the five current skills, challenge and SQL guide.
+The [local implementation](PHASE-2.md) offers a resumable set, conflict detection, backup merge with preview and undo, and optional offline starter download. Students can resume on the same browser with the original deadline. Backups move committed progress across devices. That pack included the original five skills, challenge and SQL guide.
+
+## Phase 3 scope
+
+The [expanded library](PHASE-3.md) has 48 active prompts, 12 skills and 10 subject labels. Use a shared sage primary action. Students can find skills by keyword, alias or subject, read targeted feedback, print all notes and rehearse aloud. Practice and Notes offer short sets only when unresolved work exists. Reserve two transfer checks per skill for Review. Keep older attempts, backups and unfinished questions readable. The new starter includes the entire bank.
 
 Pilot criteria below also include future work. Human editorial sign-off and on-device student testing remain open.
 

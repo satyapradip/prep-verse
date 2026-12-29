@@ -1,6 +1,6 @@
 # Combined design for Prep-verse
 
-**Selected by the user** · Combine all five concepts according to the task. The student starts at Today. A persistent navigation area becomes a labelled grid on smaller screens. During a set, keep the prompt, timer, hint, exit and answer controls visible without the rest of the dashboard. Use shared DM Sans typography and violet primary actions. Limit stronger colour changes to the work area.
+**Selected by the user** · Combine all five concepts according to the task. The student starts at Today. A persistent navigation area becomes a labelled grid on smaller screens. During a set, keep the prompt, timer, hint, exit and answer controls visible without the rest of the dashboard. Use shared DM Sans typography and sage-green primary actions. Limit stronger colour changes to the work area.
 
 [Current desktop](Workspace-1360.png) · [Current phone](Workspace-390.png) · [Visibility and acceptance](ACCEPTANCE.md)
 
@@ -14,7 +14,7 @@
 
 ## Challenge and discovery
 
-Sprints links to a [one-screen invitation](Challenge.png) with [stacked mobile controls](Challenge-phone.png). The invitation uses the existing mascot, violet actions and an untimed default. The question view reuses the workspace interaction. The [result](Challenge-result.png) pairs three labelled symbols with a count, one practice action and an unchecked score option. [Review](Challenge-review.png) shows the reason and earliest retry.
+Sprints links to a [one-screen invitation](Challenge.png) with [stacked mobile controls](Challenge-phone.png). The invitation uses the existing mascot, sage-green actions and an untimed default. The question view reuses the workspace interaction. The [result](Challenge-result.png) pairs three labelled symbols with a count, one practice action and an unchecked score option. [Review](Challenge-review.png) shows the reason and earliest retry.
 
 Notes links to the [SQL guide](SQL-guide.png). Use Grove typography, small annotated tables and a separate revision note. [Phone layout](SQL-phone.png) stacks the tables. The example stays readable without JavaScript. Print removes controls.
 
@@ -22,7 +22,9 @@ Notes links to the [SQL guide](SQL-guide.png). Use Grove typography, small annot
 
 The [saved set](Resume-set.png) appears above the normal starting action. Show the question number, deadline, hint status and takeover consequence. Keep saved progress, the [offline starter](Offline-ready.png) and [backup preview](Restore-phone.png) in one keyboard-accessible device dialog away from the timed exercise. Explain every destructive choice in text.
 
-The owner wants to replace the purple gradients in Phase 3. Use sage green as the starting direction. Try deeper evergreen behind white primary button labels, light sage surfaces with dark ink and a single shared gradient token. Test both ends and the centre of the gradient, focus rings, disabled controls, feedback states, print and dark code panels. Preserve the archived studies as historical references. The current phase keeps the existing palette.
+Compare [before](Before-sage.png) and [after](Workspace-1360.png), plus the [old](Before-challenge.png) and [new](Challenge.png) invitations. The student surfaces share `--primary` in [workspace.css](../app/workspace.css). White type on evergreen #174734 through sage #39664d has contrast of 10.57, 8.36 and 6.60 to one at the start, midpoint and end. Hover darkens the action. Disabled actions have muted backgrounds. Outlines, pressed states, labels and icons carry meaning alongside colour. Destructive actions retain separate styling.
+
+The [library](Library.png) has a labelled search box, subject filter and visible count. Clearing filters restores keyboard focus. Keep [feedback](Feedback-phone.png) beside the submitted answer and other choices in an expandable section. The [dark code panel](Code-sage.png) preserves local typography. See [student styles](../app/student.css) for wrapping, focus and print behaviour.
 
 ## Archived design studies
 

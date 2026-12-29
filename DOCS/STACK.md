@@ -30,6 +30,10 @@ Use [native IndexedDB](../lib/database.ts) for the single guest profile. The bou
 
 Run `npm.cmd run build` to generate `out/starter.json` and `out/prepverse-worker.js` after Next.js exports. Use a dedicated localhost port or HTTPS origin for offline installation. Use separate development and preview origins. See [test instructions](PHASE-2.md).
 
+## Phase 3 delivery budget
+
+[Typed modules](CONTENT.md) feed the existing static export. Search uses a small in-memory index of skill names and aliases. The full pack grew by 37,166 body bytes with the same 27 files. Keep the existing stack and dependencies. Reassess on-demand subject downloads before the 40-file or 1,300,000-byte limit is reached. [Measurements](PHASE-3.md) use decoded bodies on loopback. Hosting bills depend on real transfer and traffic.
+
 ## Baseline checks
 
 Run `npm.cmd run check` with Node 24. This covers Node's built-in SQLite for disposable author-owned fixtures, strict type checks, static export, metadata and pack verification. Use the [catalogue](../lib/catalogue.ts) and [legacy state decoder](../lib/storage.ts) to preserve original IDs. Browser tests run separately.

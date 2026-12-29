@@ -1,5 +1,10 @@
 type Asset = { url: string; size: number; hash: string };
-export type Pack = { version: string; size: number; files: Asset[] };
+export type Pack = {
+  version: string;
+  size: number;
+  files: Asset[];
+  catalog?: number;
+};
 type Installed = Pack & { cache: string };
 const pointer = "/starter.json",
   prefix = "prepverse-pack-",
@@ -20,8 +25,9 @@ function validate(pack: Pack) {
   check(
     /^[a-f0-9]{12}$/.test(pack.version) &&
       Array.isArray(pack.files) &&
-      pack.files.length <= 100 &&
-      pack.size <= 8000000,
+      (pack.catalog === undefined || pack.catalog === 3) &&
+      pack.files.length <= 40 &&
+      pack.size <= 1300000,
   );
   const urls = new Set<string>();
   let size = 0;
@@ -69,7 +75,9 @@ export async function available(): Promise<Pack> {
     signal: AbortSignal.timeout(15000),
   });
   check(response.ok);
-  return validate(await response.json());
+  const pack=validate(await response.json());
+  check(pack.catalog===3);
+  return pack;
 }
 async function verify(response: Response | undefined, f: Asset) {
   check(response?.ok);

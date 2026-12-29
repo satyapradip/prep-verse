@@ -6,6 +6,7 @@ import "./directions.css";
 import "./workspace.css";
 import "./public.css";
 import "./device.css";
+import "./student.css";
 
 export const metadata = {
   title: "Prepverse • Interview practice",

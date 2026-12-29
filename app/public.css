@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #ede9fc;
-  color: #4830ab;
+  background: var(--light);
+  color: var(--accent);
   padding: 16px 22px;
   border-radius: 16px;
   margin-bottom: 20px;
@@ -38,7 +38,7 @@
   box-shadow: 0 12px 48px #21184610;
 }
 .matchIntro {
-  background: linear-gradient(120deg, #5226c0, #8565f9);
+  background: var(--canopy);
   color: white;
   padding: 35px 45px;
   display: flex;
@@ -75,8 +75,8 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  background: #f0edff;
-  color: #4c36b2;
+  background: var(--light);
+  color: var(--accent);
   font-weight: 700;
   border-radius: 14px;
   padding: 19px;
@@ -103,7 +103,7 @@
 .paces {
   display: inline-flex;
   border-radius: 14px;
-  background: #f2f1f7;
+  background: #edf3ec;
   padding: 4px;
   margin-top: 8px;
 }
@@ -205,14 +205,14 @@
   margin: 30px 0 10px;
 }
 .guide p {
-  color: #47475e;
+  color: #334e40;
   line-height: 1.7;
 }
 .guide .lead {
   font-size: 18px;
 }
 .guide pre {
-  background: #171c2c;
+  background: #122e27;
   color: #d0ffec;
   border-radius: 16px;
   padding: 22px 26px;
@@ -261,8 +261,8 @@
   padding: 10px 12px;
 }
 .tables th {
-  background: #efecff;
-  color: #453295;
+  background: var(--light);
+  color: var(--accent);
 }
 .tables tbody tr:not(:first-child) {
   background: #ecfaf4;
@@ -270,7 +270,7 @@
 .guide aside {
   margin: 24px 0;
   padding: 18px 22px;
-  background: #eae6ff;
+  background: var(--light);
   border-radius: 14px;
 }
 @media (max-width: 750px) {

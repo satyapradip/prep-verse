@@ -77,7 +77,8 @@ export default function Round({ round, study, summary, close, review }: Props) {
     key,
     explanation: why,
     hint: firstStep,
-  } = lookup(opening.itemId);
+    reasons,
+  } = lookup(opening.itemId, question.revision);
   const s = skill(topic);
   return (
     <div
@@ -141,7 +142,13 @@ export default function Round({ round, study, summary, close, review }: Props) {
                     ? "report.sql"
                     : topic === "js"
                       ? "closure.js"
-                      : "Pseudocode"}
+                      : topic === "atomicity"
+                        ? "stock.sql"
+                        : topic === "strings" || topic === "override"
+                          ? "Example.java"
+                          : topic === "mutable"
+                            ? "example.py"
+                            : "Pseudocode"}
                 </div>
                 <pre>
                   {code.split("\n").map((line, i) => (
@@ -184,6 +191,11 @@ export default function Round({ round, study, summary, close, review }: Props) {
                   {result(graded)} ·{" "}
                   {graded.correct ? "Correct" : "Answer " + "ABCD"[key]}
                 </strong>
+                {!graded.correct && choice !== null && (
+                  <p>
+                    <b>Your choice · {"ABCD"[choice]}</b> {reasons[choice]}
+                  </p>
+                )}
                 <p>{why}</p>
                 {graded.recovered && (
                   <p>Fresh recovery · Topic cleared from Review.</p>
@@ -207,6 +219,23 @@ export default function Round({ round, study, summary, close, review }: Props) {
                   </p>
                 )}
               </div>
+            )}
+            {graded && (
+              <details key={graded.id} className="alternatives">
+                <summary>Compare the other choices</summary>
+                {reasons.map(
+                  (reason, i) =>
+                    reason &&
+                    i !== choice && (
+                      <p key={i}>
+                        <strong>
+                          {"ABCD"[i]} · {answers[i]}
+                        </strong>{" "}
+                        {reason}
+                      </p>
+                    ),
+                )}
+              </details>
             )}
             <div className="between">
               {!graded && (

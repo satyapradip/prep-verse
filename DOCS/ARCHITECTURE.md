@@ -6,6 +6,14 @@
 
 **Current implementation.** The [stack decision](STACK.md) powers a unified guest workspace at `/`. The comparison gallery lives at `/designs/` and retains five static concept routes. The offline starter runs locally. Accounts and production hosting remain planned work.
 
+### Phase 3 catalogue and delivery
+
+[Authoring](CONTENT.md) separates stable IDs from display names. The [catalogue](../lib/catalogue.ts) indexes current items by ID and history by ID and revision. An open set renders and grades the pinned revision. Attempts reference it. Exposure and XP remain keyed by ID. The first 20 prompts remain addressable at revision 1. There are 48 current records and one superseded wording. A new subject never becomes a valid v1 variant by accident.
+
+[Discovery](../lib/discovery.ts) indexes public skill metadata locally. The last-minute selection uses pending attempts and the existing public practice path. Each target rotates three skills per local day. Today's due checks can override the base rotation.
+
+The source is grouped by curriculum area. One static delivery includes all 12 skills. Pack catalogue 3 uses the previous pointer protocol. An earlier manifest lacking a catalogue number identifies the five-skill edition. Show an update online. Enforce 1,300,000 bytes and 40 files. See [upgrade evidence and recovery](PHASE-3.md). Keep database schema 1, profile v3 and backup format 1.
+
 ### Phase 2 continuity
 
 **Single guest profile.** [Native IndexedDB](../lib/database.ts) stores one bounded JSON snapshot at database `prepverse-study`, schema 1, store `profiles`, key `guest`. Profile version 3 wraps version 2 study state, a random write token, one session and at most one pre-restore snapshot. The database version, profile format, state format and file format evolve independently. A new profile reads the v2 localStorage source first and uses v1 only if v2 is absent. Validate and read back the new snapshot inside one readwrite transaction. No legacy writes occur. Confirmed reset commits a new empty profile and token before removing the two migration keys. Report any failed legacy cleanup. Do not reset unreadable or newer records automatically.
@@ -22,7 +30,7 @@ See [verification and rollback](PHASE-2.md). The Phase 1 storage description bel
 
 ### Implemented in Phase 1
 
-The [catalogue](../lib/catalogue.ts) defines five stable skill IDs, 20 item IDs, revision 1, a public or reserved role, prompt, optional code text, four choices, key, hint and explanation. Strict TS checks authored records. Runtime validation checks references, unique IDs, distinct choices and prompts, valid keys and at least two items per role per skill. A map resolves IDs. The small static bank ships in the browser, so a determined reader can inspect it. Freshness measures exposure through the app on this browser. Keep old IDs immutable. Before revising a released key, add historical revision lookup, migration tests and a correction policy. Split larger banks by skill before expanding.
+The original catalogue contained 20 revision-1 items. The browser receives the answers in the static bundle. Freshness measures exposure through the app in the current profile. A determined reader can inspect the bank.
 
 [Round](../components/Round.tsx) opens only the displayed question. [Practice](../lib/practice.ts) tracks correct, helped and late separately. A deadline is exclusive. Untimed rounds have no deadline. Each non-independent submission replaces that skill's pending attempt. The earliest eligible unseen check takes priority on Today. A fresh check must open at least 86,400,000 ms after the triggering submission, match its pending ID and be answered correctly without help or expiry on first submission. An abandoned check remains seen. Regular, early and fixed challenge rounds use public items. Repeats cannot clear a pending review. XP sums the best retained result per item, with 10 for independent, 5 for assisted or late correct and 0 for a miss.
 

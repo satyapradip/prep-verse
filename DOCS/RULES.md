@@ -9,6 +9,9 @@
 
 ## Design and content
 
+- Reuse the shared sage action token on student surfaces. Recheck contrast along gradients, visible keyboard focus, narrow layouts, print and 200% zoom. Keep the archive isolated.
+- Follow the [authoring contract](CONTENT.md). Give each wrong choice a distinct explanation. Never change released scoring in place. Keep warm-ups, search and challenge practice separate from reserved checks. Include an old backup and interrupted pack upgrade in compatibility tests.
+
 - The selected design combines all five concepts. Give each task a clear entry in one workspace. Preserve the comparison gallery separately at `/designs/`. See [visibility and acceptance checks](ACCEPTANCE.md).
 - Support keyboard focus, readable contrast, zoom and reduced motion. Keep animation out of timed questions. Test at phone, tablet and desktop widths.
 - Write original questions with verified keys, explanations and meaningful variants. Include a correction path. Keep the licenses for third-party code.

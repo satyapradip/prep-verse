@@ -63,6 +63,10 @@ For each group report starts / consenting guests shown the invitation, completio
 
 Report first delayed submissions / eligible learner-skill pairs and fresh wins / first delayed submissions. Eligible pairs had an initial miss, an available check and a full 24-hour opportunity. Report assisted-only and late-only initial triggers separately. Include missing and abandoned follow-ups in participation reporting. Keep only group totals and optional redacted feedback. No tracking parameters, third-party analytics or automated outreach. The wider study below requires additional content and consent.
 
+## Library rehearsal before recruiting
+
+[Phase 3 verification](PHASE-3.md) used synthetic profiles. Independent review is still pending for all 48 items. On a consented device ask a learner to find a skill using a familiar abbreviation, explain a wrong choice, then choose a short warm-up. Ask when the separate review is due. On return, record first independent transfer separately from repeat practice. Report participant and item counts with any findings. No pilot has run.
+
 ## Continuity rehearsal before recruiting
 
 On a disposable phone profile, download the starter on a stable connection. Start a timed set, use a hint, disconnect and reopen the browser. Verify the deadline continues and Review preserves the assisted outcome. On a second device import a synthetic backup, preview the merge, confirm and undo it. Remove the pack separately from progress. Ask a volunteer to find these controls without coaching. Record failures and browser versions with consent. Never collect a personal backup as an analytics file.

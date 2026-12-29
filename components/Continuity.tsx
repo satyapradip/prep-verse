@@ -27,6 +27,7 @@ import {
 } from "../lib/offline";
 import { challengePath } from "../lib/share";
 import { xp, type State } from "../lib/practice";
+import { topics } from "../lib/catalogue";
 
 function Export({ state }: { state: State }) {
   const [error, tell] = useState(false);
@@ -166,6 +167,7 @@ export function Continuity({
                 </button>
               ))}
             <button
+              className="danger"
               disabled={busy}
               onClick={() => {
                 if (
@@ -250,8 +252,8 @@ function Starter() {
         Offline starter
       </h3>
       <p>
-        Keep all five skills, the placement challenge and the SQL guide on this
-        device. Removing the pack keeps your progress.
+        Keep all {topics.length} skills, the placement challenge and the SQL
+        guide on this device. Removing the pack keeps your progress.
       </p>
       {canUse ? (
         <>
@@ -263,6 +265,7 @@ function Starter() {
                   Ready offline
                 </strong>
                 {label(saved)}
+                {saved.catalog===undefined&&<p>Earlier pack · 5 skills. Update before taking the expanded library offline.</p>}
               </>
             ) : broken ? (
               "Offline copy incomplete. Download again to repair."

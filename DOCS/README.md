@@ -4,7 +4,7 @@
 
 ## Combined student workspace
 
-[Phase 2 evidence](PHASE-2.md) · [Phase 3 master prompt](NEXT-PROMPT.md) · [Two-group script](LAUNCH.md#two-group-script)
+[Phase 3 evidence](PHASE-3.md) · [Authoring](CONTENT.md) · [Phase 4 master prompt](NEXT-PROMPT.md) · [Two-group script](LAUNCH.md#two-group-script)
 
 For offline practice, run `npm.cmd run check` then `python -m http.server 4382 --bind 127.0.0.1 --directory out`. Open [the static app](http://127.0.0.1:4382/). Choose **Offline & backup** at the bottom of the workspace. Wait for **Ready offline** before disconnecting. Keep using the same profile, hostname and port. Offline installation is disabled in development.
 
@@ -14,7 +14,7 @@ For offline practice, run `npm.cmd run check` then `python -m http.server 4382 -
 
 Run `npm ci` and `npm run dev` from the project root, then open [the student workspace](http://localhost:3000/). The app combines the five selected concepts in one interface. Start a mix, use a hint and check Review. Submitted progress stays in this browser. The [original studies](http://localhost:3000/designs/) use sample data.
 
-Try [Placement challenge 01](http://localhost:3000/challenge/placement-01/) from Sprints or the [interactive SQL guide](http://localhost:3000/sql/count-after-left-join/) from Notes. Both routes are local previews. The current catalogue has five skills with four examples each.
+Try [Placement challenge 01](http://localhost:3000/challenge/placement-01/) from Sprints or the [interactive SQL guide](http://localhost:3000/sql/count-after-left-join/) from Notes. Both routes are local previews. Search [Practice](Library.png) for CN or OOPS. The library covers 12 skills across 10 subjects, with two practice examples and two reserved checks per skill.
 
 [Phone screenshot](Workspace-390.png) · [Challenge](Challenge.png) · [Result](Challenge-result.png) · [Guide](SQL-guide.png)
 
@@ -56,7 +56,7 @@ Indicative schedule for one full-time builder with part-time technical review. S
 
 ### Original engineering backlog
 
-The [verification record](PHASE-2.md) tracks delivered work. Phase 3 begins with a sage-green visual refresh and original content expansion. Public release requires a separate decision.
+The [verification record](PHASE-3.md) covers the sage-green redesign, expanded library and offline upgrades. The [next milestone](NEXT-PROMPT.md) proposes configurable mocks. Public release requires a separate decision.
 
 1. **Content** — define a skill, four variants, answer keys, hint, runnable fixture, short note and editorial review record for counting after a left join. Fail the build on broken references or wrong outputs.
 2. **Practice** — render a guest question immediately. Support keyboard, touch, untimed, optional clock, stuck, hint and first submission. Freeze the first result on refresh.

@@ -5,11 +5,22 @@
   align-items: center;
   min-height: 85vh;
 }
+/* Student tokens stay scoped so the five historical studies keep their palettes. */
+body:has(.workspace, .guide, .loading) {
+  background: #f5f8f4;
+}
+.workspace,
+.guide {
+  --ink: #142f26;
+  --sub: #4e645b;
+  --accent: #235b44;
+  --line: #d8e3d9;
+  --light: #e6f1e5;
+  --primary: linear-gradient(115deg, #174734, #39664d);
+  --canopy: linear-gradient(118deg, #123b31, #285b44 62%, #52775c);
+  color: var(--ink);
+}
 .workspace {
-  --ink: #1d1b36;
-  --sub: #65647b;
-  --accent: #5a3bd3;
-  --line: #e4e3ef;
   --radius: 22px;
   display: grid;
   grid-template-columns: 222px minmax(0, 1fr);
@@ -23,10 +34,10 @@
   opacity: 1;
   filter: brightness(0.96);
 }
-.workspace button:focus-visible,
-.workspace select:focus-visible {
-  outline: 3px solid #bc5900;
-  outline-offset: 2px;
+:is(.workspace, .guide) :is(button, select, input, a, textarea):focus-visible {
+  outline: 3px solid #9c400e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px white;
 }
 .workspace h1:focus,
 .workspace main:focus {
@@ -138,7 +149,7 @@
   box-shadow: 0 3px 9px #1d1d3904;
 }
 .launch {
-  background: linear-gradient(118deg, #4b27bb, #6744df 64%, #9f88ff);
+  background: var(--canopy);
   color: white;
   overflow: hidden;
   position: relative;
@@ -149,6 +160,8 @@
   min-height: 250px;
 }
 .launch .art {
+  --ring-mid: #dbefd6;
+  --ring-end: #96b99b;
   right: -4%;
   width: 50%;
   pointer-events: none;
@@ -162,13 +175,11 @@
   letter-spacing: -0.045em;
 }
 .launch p {
-  color: #f6f5ff;
+  color: #f0f9ed;
   font-size: 15px;
   font-weight: 500;
 }
 .launch .cta {
-  background: white;
-  color: #432490;
   margin-top: 24px;
   height: 48px;
 }
@@ -178,8 +189,12 @@
 .activity .bars > div > div {
   height: 73px;
 }
+.activity .bars > div > div {
+  background: #edf3ec;
+}
+.activity .bars i,
 .activity .bars > div:nth-child(6) i {
-  background: #7858e9;
+  background: #51785d;
 }
 .activity .bars > div:last-child {
   font-weight: 800;
@@ -189,7 +204,7 @@
   background: var(--accent);
 }
 .activity .bars > div:last-child > div {
-  outline: 1px solid #a58df2;
+  outline: 1px solid #60846b;
 }
 .textLink {
   color: var(--accent);
@@ -219,7 +234,7 @@
   width: 100%;
   border-radius: 13px;
   padding: 11px 15px;
-  color: #5134bd;
+  color: var(--accent);
   background: var(--light);
   font-size: 14px;
   margin-top: 3px;
@@ -385,7 +400,7 @@
   padding: 12px 0;
 }
 .round .labView:not(.console) {
-  background: #f7f7fc;
+  background: transparent;
 }
 .round .roundHead {
   padding: 10px 0 22px;

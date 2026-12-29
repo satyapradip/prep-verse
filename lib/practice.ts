@@ -1,9 +1,48 @@
 import { items, question, type ItemId, type Topic } from "./catalogue.ts";
 export { topics, type Topic } from "./catalogue.ts";
 export const tracks = {
-  General: ["sql", "dsa", "aptitude", "js", "os"],
-  TCS: ["aptitude", "dsa", "sql", "os", "js"],
-  Amazon: ["dsa", "js", "os", "sql", "aptitude"],
+  General: [
+    "sql",
+    "dsa",
+    "aptitude",
+    "js",
+    "os",
+    "atomicity",
+    "pointers",
+    "ratios",
+    "tcp",
+    "override",
+    "strings",
+    "mutable",
+  ],
+  TCS: [
+    "aptitude",
+    "dsa",
+    "sql",
+    "ratios",
+    "os",
+    "js",
+    "strings",
+    "atomicity",
+    "pointers",
+    "tcp",
+    "override",
+    "mutable",
+  ],
+  Amazon: [
+    "dsa",
+    "js",
+    "os",
+    "pointers",
+    "sql",
+    "aptitude",
+    "tcp",
+    "override",
+    "mutable",
+    "atomicity",
+    "ratios",
+    "strings",
+  ],
 } as const satisfies Record<string, readonly Topic[]>;
 export type Track = keyof typeof tracks;
 
@@ -159,11 +198,12 @@ export function grade(
   helped: boolean,
   seconds: number,
   at: number,
+  revision?: number,
 ) {
   const { id, itemId } = opening;
   const previous = state.attempts.find((a) => a.id === id);
   if (previous) return { state, attempt: previous };
-  const q = question(itemId);
+  const q = question(itemId, revision);
   if (
     !Number.isInteger(choice) ||
     choice < 0 ||
@@ -216,7 +256,7 @@ export function planFor(state: State, offset: number, now: number) {
     0,
     calendarDay(now) - calendarDay(state.attempts.at(-1)?.at ?? now),
   );
-  const rotate = (elapsed + offset) % order.length;
+  const rotate = ((elapsed + offset) * 3) % order.length;
   const planned = [...order.slice(rotate), ...order.slice(0, rotate)];
   const due = reviewQueue(state, now)
     .filter((a) => a.due && a.unused.length)

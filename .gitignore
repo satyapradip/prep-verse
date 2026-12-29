@@ -5,6 +5,7 @@ out/
 .env*
 .playwright-cli/
 output/CountUp.json
+output/phase2-baseline/
 output/playwright/ref*
 output/playwright/*-view.png
 output/playwright/*-sm.png

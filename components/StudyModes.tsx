@@ -73,6 +73,21 @@ export function Recall({ start, first }: { start: Start; first: Topic }) {
           <Leaf size={16} /> Spoken recall
         </div>
         <h1>One idea at a time.</h1>
+        <select
+          className="recallPicker"
+          aria-label="Recall skill"
+          value={index}
+          onChange={(e) => {
+            move(Number(e.target.value));
+            show(false);
+          }}
+        >
+          {topics.map((id, i) => (
+            <option key={id} value={i}>
+              {skill(id).subject} · {skill(id).name}
+            </option>
+          ))}
+        </select>
         <article>
           <div className="between">
             <span>
