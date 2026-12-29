@@ -26,6 +26,8 @@ const icons = {
   override: Boxes,
   strings: Coffee,
   mutable: ListTree,
+  logic: BrainCircuit,
+  reading: ListTree,
 };
 export const skill = (id: Topic) => skills[id];
 export const iconFor = (id: Topic) => icons[id];

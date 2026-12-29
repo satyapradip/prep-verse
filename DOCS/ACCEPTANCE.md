@@ -2,7 +2,7 @@
 
 [Rules](RULES.md) · [Pilot requirements](PRD.md) · [Current design](DESIGN.md)
 
-Use an isolated browser profile and the production export. Keep the original gallery and HTML demo outside the test profile. The checks below cover the current 96-question version. A pilot requirement stays open until all of its conditions are met.
+Use an isolated browser profile and the production export. Keep the original gallery and HTML demo outside the test profile. The checks below cover the current 112-question version. A pilot requirement stays open until all of its conditions are met.
 
 | ID | Entry point and visibility | Observable acceptance condition | Evidence |
 | --- | --- | --- | --- |
@@ -22,6 +22,18 @@ Use an isolated browser profile and the production export. Keep the original gal
 | P03 | Notes and direct SQL link | View the answer, row trace, query, mistake, printable takeaway and practice link without JS. With JS change Pine to three tickets and check both counts. | Browser, print emulation and SQLite |
 | P04 | Discovery | Preview has no approved URLs. A production fixture indexes only the allowed guide and challenge. Every other HTML file stays noindex. | [Export](../tests/export.mjs) and [evidence](PHASE-1.md) |
 
+## Phase 6 acceptance
+
+[Execution record](PHASE-6.md) · [Original brief](PHASE-6-BRIEF.md) · [Research and limits](COMPANY-PREP.md)
+
+| ID | Pass condition | Evidence |
+| --- | --- | --- |
+| H01 | Find five paths, distinguish both TCS options, combine search and path type, clear an empty state and restore keyboard focus. | [Directory](Company-hub.png), [phone](Company-filter-phone.png), [browser](../tests/phase6.js) |
+| H02 | Show 2022–26 and 2017–26, isolate undated evidence, expose gaps and prevent unsupported paper labels and unsafe URLs. | [History](Company-history.png), [validators and tests](../tests/phase6.test.mts) |
+| H03 | Pin six public-only plans, rotate through five draws before repeats, show the score rule, preserve a company clock, and offer relevant untimed practice. | [TCS](Company-tcs.png), [engine](../lib/mock.ts), [walkthrough](../tests/phase6.js) |
+| H04 | Preserve the earlier 96 questions and all revisions. Add 16 technical checks for new keys within two curriculum tests. Keep ten self-check tasks out of persisted progress. | [Ledger](CONTENT.md), [rubric](Company-rehearse-phone.png) |
+| H05 | Recover an interrupted Phase 5 upgrade with a pinned timed mock. Open history and submit a company mock offline. Check old JSON, cache removal and retained progress. | [Cold starts](../tests/offline.cjs), [QA record](PHASE-6.md) |
+
 ## Phase 5 acceptance
 
 [Execution record](PHASE-5.md) · [Original brief](PHASE-5-BRIEF.md)
@@ -29,7 +41,7 @@ Use an isolated browser profile and the production export. Keep the original gal
 | ID | Pass condition | Evidence |
 | --- | --- | --- |
 | D01 | Preserve the original 48 active revisions and earlier wording. Validate five public and three reserved per skill, hints, keys and option feedback. | [Content ledger](CONTENT.md), [automated checks](../tests/phase5.test.mts) |
-| D02 | Display public counts and goals for all 12 skills and 10 subjects. Suggest another example after a miss and label exhausted sets. | [DSA](Coverage-dsa.png), [personal recommendation](Personalised-practice.png), [exhaustion](Coverage-exhausted.png) |
+| D02 | Display public counts and goals for all 14 skills and 12 subjects. Suggest another example after a miss and label exhausted sets. | [DSA](Coverage-dsa.png), [personal recommendation](Personalised-practice.png), [exhaustion](Coverage-exhausted.png) |
 | D03 | Draw two disjoint full mixed rounds from a fresh profile. Consume remaining unseen before repeats. Show shortfalls and rotate exhausted choices. | [Preview](Mock-repeat.png), [browser](../tests/phase5.js), [selection](../lib/coverage.ts) |
 | D04 | Keep reserve exposure, 24-hour eligibility, grading, XP, JSON and undo intact. Recover a real Phase 4 timed mock across failed update, retry and cold offline restart. | [Upgrade script](../tests/offline.cjs), [storage](../tests/mock-storage.js) |
 | D05 | Test filter focus, keyboard disclosure, phone, tablet, desktop, simulated zoom, reduced motion, print and the starter limits. | [Mobile question](New-question-phone.png), [QA record](PHASE-5.md) |
@@ -50,7 +62,7 @@ Use an isolated browser profile and the production export. Keep the original gal
 | ID | Observable requirement | Evidence |
 | --- | --- | --- |
 | S01 | Primary controls use the same sage gradient. Keyboard focus, disabled controls, dark code, print and reduced motion remain usable. Eight sections fit at 320 CSS pixels and simulated 200% zoom. | [Browser](../tests/phase3.js), [access](../tests/access.js), [screenshots](PHASE-3.md) |
-| S02 | Validate 12 skills, 96 active prompts, 288 distinct per-choice explanations within their items, 12 notes and recall cards. Grade a saved older revision. | [Tests](../tests/phase3.test.mts), [authoring evidence](CONTENT.md) |
+| S02 | Validate 14 skills, 112 active prompts, 336 distinct per-choice explanations within their items, 14 notes and recall cards. Grade a saved older revision. | [Tests](../tests/phase3.test.mts), [authoring evidence](CONTENT.md) |
 | S03 | Search by alias, combine with subject, clear empty results and return focus. Each seven-day base plan reaches all skills. | [Search](Search-phone.png), [browser](../tests/phase3.js) |
 | S04 | Hide warm-ups without pending work. Rank misses first, cap at three, use public examples and preserve delayed checks. | [Unit](../tests/phase3.test.mts), [warm-up](Last-minute.png) |
 | S05 | Read a real Phase 2 export, fail a damaged upgrade safely, retry, cold restart without a server and retain a timed answer and hint. | [Persistent browser](../tests/offline.cjs), [run record](PHASE-3.md) |

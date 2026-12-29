@@ -4,9 +4,9 @@
 
 ## Try the current learning loop
 
-Start in Sprints and open Placement challenge 01. Try explaining the first step aloud before choosing a hint. After submission, read the explanation and return time. Finish the three questions. The result shows three marks and independent solves. The optional invitation always reopens the same set. To work on a weakness, open Review on the original browser. Early practice uses public examples. After 24 hours select Retry. Leaving an opened check consumes one of the two available examples. Once exhausted, repeats are still useful for rehearsal.
+Start in Sprints and open Placement challenge 01. Try explaining the first step aloud before choosing a hint. After submission, read the explanation and return time. Finish the three questions. The result shows three marks and independent solves. The optional invitation always reopens the same set. To work on a weakness, open Review on the original browser. Early practice uses public examples. After 24 hours select Retry. Leaving an opened check consumes one of the three available examples. Once exhausted, repeats are still useful for rehearsal.
 
-[Practice](Library.png) covers 12 skills across 10 subjects. Try “CN” for TCP byte streams, “OOPS” for method overriding or “apti” for both aptitude skills. Read the reason for your choice, open the other explanations and try explaining the same skill in Recall. Each skill has a short printable note.
+[Practice](Library.png) covers 14 skills across 12 subjects. Try “CN” for TCP byte streams, “OOPS” for method overriding or “apti” for both aptitude skills. Read the reason for your choice, open the other explanations and try explaining the same skill in Recall. Each skill has a short printable note.
 
 After a miss, hint or timeout, [last-minute practice](Last-minute.png) appears in Practice and Notes. It takes up to three unresolved skills, prioritising incorrect answers and then older attempts. A successful warm-up leaves the delayed check in Review. Another miss, hint or timeout starts a new 24-hour interval.
 
@@ -99,7 +99,7 @@ The [selected design](DESIGN.md) combines all five Next.js studies. Today shows 
 
 ## Curriculum
 
-[Phase 5](PHASE-5.md) now offers eight examples per skill. Show how many public items remain unseen before the learner starts, and explain when the next example will be familiar. When a student makes several errors, give a concrete first step for the most frequently missed skill. The [next proposal](COMPANY-PREP.md) adds company-specific preparation alongside the subject path.
+[Phase 5](PHASE-5.md) now offers eight examples per skill. Show how many public items remain unseen before the learner starts, and explain when the next example will be familiar. When a student makes several errors, give a concrete first step for the most frequently missed skill. [Phase 6](COMPANY-PREP.md) adds company-specific preparation alongside the subject path.
 
 The initial pilot plan was to start with **12 skills**. Each gets an original diagnostic, a guided example, an independent variation and a held-back problem. Include two difficulty levels, one misconception per distractor, a spoken follow-up and a printable note. The first 48 prompts are a small pilot bank. Expand successful skills to at least eight variants before claiming repeatable mock coverage.
 
@@ -125,11 +125,15 @@ For another subject, let a student add a private deck of prompt, answer, explana
 
 ## Company and role preparation
 
-For any employer, start from an editable recipe. Enter a company label, role, available days and round types. Pick subjects manually or match a pasted job description to a local dictionary and confirm the matches. Discard the pasted text after selection. An unknown company generates a private custom plan. Do not imply inside knowledge.
+The [current directory](Company-hub.png) links five sourced paths. Each path includes original mock questions from the shared catalogue, two spoken tasks and year-by-year evidence. The student can follow a missed skill into a new public question while preserving independent Review. See [limitations](PHASE-6.md).
+
+### Future custom plans
+
+For other employers, start from an editable recipe. Enter a company label, role, available days and round types. Pick subjects manually or match a pasted job description to a local dictionary and confirm the matches. Discard the pasted text after selection. An unknown company generates a private custom plan. Do not imply inside knowledge.
 
 | Example | Verified signal | What to build |
 | --- | --- | --- |
-| TCS NQT, specific 2024–26 hiring cohort | [TCS describes foundation and advanced sections](https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring) covering numerical, verbal, reasoning and coding topics. | A short arithmetic and coding rehearsal first. Mark missing verbal and reasoning sections. Enable full simulation only when the applicable cohort and all sections are verified. |
+| TCS NQT, specific 2024–26 hiring cohort | [TCS describes foundation and advanced sections](https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring) covering numerical, verbal, reasoning and coding topics. | Broaden the initial numerical, verbal, reasoning and algorithm exercises. Enable full simulation only when the applicable cohort and all sections are verified. |
 | Amazon software development | [Amazon lists technical areas and coding preparation](https://www.amazon.jobs/content/en-gb/how-we-hire/interview-prep/software-development-topics). | One original coding task, edge-case discussion and a design follow-up. Identify our chosen duration as practice guidance. |
 | Local startup, frontend intern | Student selects JavaScript, CSS and React from a job post. | A private 20-minute debugging and explanation round when those skills exist. Display missing skills and offer a custom deck. |
 

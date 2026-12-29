@@ -6,6 +6,7 @@ import {
   type ItemId,
   type Topic,
 } from "./catalogue.ts";
+import { recipes, companySetup, isRecipe, type Recipe } from "./recipes.ts";
 import { subjects, type Subject } from "./content/skills.ts";
 import { coverageFor, selectPublic, expose } from "./coverage.ts";
 import { grade, dayMs, type State } from "./practice.ts";
@@ -26,6 +27,7 @@ export const presets = {
 export type Preset = keyof typeof presets;
 export type Setup = {
   preset: Preset;
+  recipe?: Recipe;
   subjects: Subject[];
   count: number;
   minutes: number;
@@ -48,6 +50,7 @@ type Slot = {
 export type Mock = {
   id: string;
   preset: Preset;
+  recipe?: Recipe;
   plan: Slot[];
   index: number;
   started: number;
@@ -56,6 +59,10 @@ export type Mock = {
   submitted: boolean;
   resumed: boolean;
 };
+export const mockName = (mock: Mock) =>
+  mock.recipe
+    ? recipes[mock.recipe].name + " · Prepverse original"
+    : presets[mock.preset].name;
 export type Action =
   | { type: "choose"; choice: number }
   | { type: "go"; index: number }
@@ -80,6 +87,19 @@ function check(ok: unknown): asserts ok {
     );
 }
 function validSetup(s: Setup) {
+  if (s.recipe !== undefined) {
+    if (!isRecipe(s.recipe)) return false;
+    const config = companySetup(s.recipe, s.minutes !== 0);
+    if (
+      s.preset !== config.preset ||
+      s.count !== config.count ||
+      s.minutes !== config.minutes ||
+      !Array.isArray(s.subjects) ||
+      s.subjects.length !== config.subjects.length ||
+      config.subjects.some((x, i) => x !== s.subjects[i])
+    )
+      return false;
+  }
   return (
     Object.hasOwn(presets, s.preset) &&
     Array.isArray(s.subjects) &&
@@ -93,10 +113,14 @@ function validSetup(s: Setup) {
 }
 // Selection is deterministic against the profile token checked by the write transaction.
 export function preview(state: State, setup: Setup) {
-  const list = topics.filter((t) => setup.subjects.includes(skills[t].subject));
-  const selected = validSetup(setup)
-    ? selectPublic(state, setup.subjects, setup.count)
-    : [];
+  const fixed = isRecipe(setup.recipe) ? recipes[setup.recipe].topics : null;
+  const list =
+    fixed ?? topics.filter((t) => setup.subjects.includes(skills[t].subject));
+  const selected = !validSetup(setup)
+    ? []
+    : fixed
+      ? fixed.map((t) => selectPublic(state, setup.subjects, 1, t)[0])
+      : selectPublic(state, setup.subjects, setup.count);
   return {
     ...coverageFor(state, list),
     selected,
@@ -120,6 +144,7 @@ export function startMock(state: State, setup: Setup, id: string, now: number) {
   const mock: Mock = {
     id,
     preset: setup.preset,
+    ...(setup.recipe ? { recipe: setup.recipe } : {}),
     plan,
     index: 0,
     started: now,
@@ -156,6 +181,17 @@ export function validateMock(m: Mock, state: State) {
         integer((m.deadline - m.started) / 60000, 1, maxMinutes) &&
         (m.submitted ? m.lastAt <= m.deadline : m.lastAt < m.deadline)),
   );
+  if (m.recipe !== undefined) {
+    check(isRecipe(m.recipe) && m.preset === "custom");
+    const r = recipes[m.recipe];
+    check(
+      m.plan.length === r.topics.length &&
+        r.topics.every(
+          (t, i) => isItem(m.plan[i]?.id) && question(m.plan[i].id).topic === t,
+        ),
+    );
+    check(m.deadline === null || m.deadline === m.started + r.minutes * 60000);
+  }
   const unique = new Set<ItemId>();
   for (const slot of m.plan) {
     check(

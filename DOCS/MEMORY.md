@@ -1,10 +1,16 @@
 # Project memory
 
+## 30 December 2026 · Phase 6
+
+- [Companies](PHASE-6.md) opens at /#companies. Five searchable paths, six original graded drills and ten private ungraded exercises. [Dated evidence](COMPANY-PREP.md) covers selected events in 2017–26. No actual past papers verified. Keep TCS recruitment and iON Cognitive separate.
+- Current bank has 112 active questions across 14 skills and 12 subjects. Seventy are public and 42 are reserved. Preserve old revisions, recipe IDs and pinned mocks. Profile v4, state v2, JSON format 1. Offline catalogue 6 uses 28 files and 1,167,166 bytes.
+- [Phase 7](NEXT-PROMPT.md) proposes six additional placement skills and a balanced diagnostic. Preserve the fixed challenge and independent delayed Review. Human review, physical devices, assistive technology and consented student outcomes remain open. No deployment.
+
 ## 30 December 2026 · Phase 5
 
 - [Phase 5](PHASE-5.md) supersedes earlier counts. Keep 96 active items across 12 skills and 10 subjects, 60 public and 36 reserved. Keep the fixed challenge, XP and all old revisions. Practice and mock counts reflect public exposure, including opened and abandoned prompts. Only a fresh independent delayed check can clear Review.
 - [Selection](../lib/coverage.ts) uses the existing ordered seen IDs and latest graded batch. No profile or backup version bump. Starter catalogue 5 is 28 files and 1,127,084 bytes. An interrupted Phase 4 upgrade with an open timed mock passed offline.
-- The owner wants five- and ten-year company coverage including TCS NQT, MNCs, startups, FAANG and changing placement rounds. Use the [source map](COMPANY-PREP.md) and [Phase 6 prompt](NEXT-PROMPT.md). No complete historical archive has been verified. Human review, real student outcomes and release approval remain pending.
+- The owner wants five- and ten-year company coverage including TCS NQT, MNCs, startups, FAANG and changing placement rounds. Use the [source map](COMPANY-PREP.md) and [Phase 6 prompt](PHASE-6-BRIEF.md). No complete historical archive has been verified. Human review, real student outcomes and release approval remain pending.
 
 ## 30 December 2026 · Phase 4
 

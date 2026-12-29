@@ -1,23 +1,41 @@
-# Company preparation evidence map
+# Company preparation · Source ledger
 
-Initial research on 30 December 2026 IST for [Phase 6](NEXT-PROMPT.md). These leads are planning material. The current mock presets are independent rehearsals.
+[Implementation and tests](PHASE-6.md) · [Editorial data and validation](../lib/companies.ts) · [Round definitions](../lib/recipes.ts)
 
-## What the archive can claim
+Reviewed 30 December 2026 IST. The archive covers 2017–26 or 2022–26. These dates describe the edition. Do not roll the window forward without reviewing it. Event year, publication date and student graduation year can differ. A gap means we did not establish a paper for that year. No complete exam paper was verified for these five paths. No question text was imported from publishers.
 
-For a lookback ending in 2026, five calendar years means 2022–26 and ten means 2017–26. Show evidence by assessment year and separately identify graduation cohort, role, region, drive and variant. A hiring announcement establishes that a process existed. Only identify a previous paper if its publisher documents actual use and year. Point to the publisher and check reuse terms before reproducing material. Keep an official sample distinct even when dated. Give Prepverse originals their own label and creation date. No complete continuous collection of actual papers was verified in this research. Unknown years should say “No verified paper found” without implying an exam was absent.
+## TCS All India NQT hiring
 
-## Initial sources to recheck before implementation
+- The [September 2018 announcement](https://www.tcs.com/who-we-are/newsroom/press-release/tcs-democratizes-recruitment-provide-equal-opportunity-young-engineers-across-india) documents a 90-minute test with four areas including programming and coding.
+- The [2026 India hiring page](https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring) covers specified programmes in graduation years 2024, 2025 and 2026. The listed sequence is Foundation (75 minutes) then Advanced (115 minutes, including 90 for coding). Advanced is required for Prime or Digital consideration. Do not use this as evidence for separate drives in 2024 and 2025. No change date is inferred between the two snapshots. A Smart Hiring sample found during research concerns another programme and was excluded.
 
-| Programme | Evidence and limits | Practice opportunity |
-| --- | --- | --- |
-| TCS India engineering recruitment | [2018 NQT announcement](https://www.tcs.com/who-we-are/newsroom/press-release/tcs-democratizes-recruitment-provide-equal-opportunity-young-engineers-across-india) describes recruitment. [2026 All India NQT drive](https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring) lists graduating batches 2024–26. Its Foundation section is 75 minutes and Advanced is 115. This format is specific to the drive. | Begin with an original short numerical, verbal and reasoning round. Explain the gap to the full exam including advanced coding. |
-| TCS iON | [2020 multi-employer announcement](https://www.tcs.com/who-we-are/newsroom/press-release/tcs-ion-open-its-national-qualifier-test-to-all-corporates) and [Cognitive Ability assessment and sample](https://www.tcsion.com/hub/national-qualifier-test/cognitive-ability/). Separate from any particular TCS recruitment drive. | Distinguish assessment variants and employer requirements. |
-| Infosys | [2025 HackWithInfy sample PDF](https://www.infosys.com/careers/hackwithinfy/2025/sample-questions_hwi.pdf) is explicitly sample material for a coding competition. | Rehearse problem decomposition and boundary tests on original tasks. |
-| Large tech | [Amazon software development](https://www.amazon.jobs/content/en-gb/how-we-hire/interview-prep/software-development-topics), [Microsoft technical interviews](https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing) and [Atlassian early careers](https://www.atlassian.com/company/careers/resources/applying/early-careers-interview-guide) are interview guides. Local hiring and seniority can differ. | Add coding, complexity, communication and design prompts according to role. |
-| Startup | [PostHog engineering SuperDay](https://posthog.com/handbook/people/hiring-process/engineering-superday) describes its own process. | A short work sample can practise debugging, explaining trade-offs and proposing tests. |
+## TCS iON NQT Cognitive
 
-## Delivery order
+- [2020 TCS announcement](https://www.tcs.com/who-we-are/newsroom/press-release/tcs-ion-open-its-national-qualifier-test-to-all-corporates) describes a shared assessment for multiple employers.
+- [Cognitive variant, sample entry and FAQ](https://www.tcsion.com/hub/national-qualifier-test/cognitive-ability/) describes numerical, verbal and reasoning sections and psychometric material. The FAQ treats March 2024 as a format boundary for score comparisons. Do not assign a year to the sample or assume any specific company will accept a score. Used publisher search excerpts because a direct research fetch of this page was unavailable. Verify sample access manually before launch. No registration or purchase is needed to practise in Prepverse.
 
-1. Start with a TCS drive and an accessible timeline of source links. Expose missing coverage before starting practice. Save only local progress. A date filter must never turn an original simulation into a past question.
-2. Add company and role paths with specific sources, then expand across MNCs, startups and FAANG employers as evidence permits. Check for newly introduced rounds each time a drive changes. Show changes only when both dated formats have evidence.
-3. Ask students in a consented pilot to tell apart a past paper, official sample and original drill. Check recall on an unseen example a day later. Avoid estimating placement odds.
+## Infosys HackWithInfy
+
+| Edition | What is documented |
+| --- | --- |
+| [2018](https://www.infosys.com/newsroom/features/2018/hackwithinfy-india-2018.html) | Two online individual rounds then a team finale. Selected 2019 graduates. |
+| [2019](https://www.infosys.com/newsroom/features/2019/hackwithinfy-2019.html) | Two online qualifiers then a team finale for 2020 graduates. |
+| [2020](https://www.infosys.com/newsroom/features/2020/hackwithinfy-2020.html) | Two online rounds and a virtual finale. Class of 2021. |
+| [2021](https://www.infosys.com/newsroom/features/2021/hackwithinfy-2021.html) | One qualifier then a finale for 2022 graduates. |
+| [2022](https://www.infosys.com/careers/hackwithinfy/2022.html) | Individual online round and finale. The 2023–25 dates refer to graduating classes. |
+| 2023 | No verified edition-specific entry here. |
+| [2024](https://www.infosys.com/newsroom/features/2024/hackwithinfy-2024.html) | AI-themed finale. [Official sample PDF](https://www.infosys.com/careers/hackwithinfy/2024/images/sample-questions_hwi.pdf). |
+| [2025](https://www.infosys.com/newsroom/features/2026/hackwithinfy-2025.html) | Team hackathon. Publisher URL includes 2026 but describes 2025. [Official sample PDF](https://www.infosys.com/careers/hackwithinfy/2025/sample-questions_hwi.pdf). |
+| [2026](https://www.infosys.com/careers/hackwithinfy.html) | Indian engineering class of 2027. Virtual contest, in-person contest and finale. [Official sample PDF](https://www.infosys.com/careers/hackwithinfy/2026/sample-questions_hwi.pdf). |
+
+## Role-specific guidance
+
+- [Amazon SDE interview preparation](https://www.amazon.jobs/content/en-gb/how-we-hire/interview-prep/software-development-topics) covers online coding, technical topics and behavioural preparation. The page links to a sample challenge. Keep the guide and sample undated. Confirm role and region with the recruiter.
+- [PostHog engineering SuperDay](https://posthog.com/handbook/people/hiring-process/engineering-superday) describes a project and check-in, with debugging for some roles. Do not assume everyone receives a paired session. No year-specific process is inferred.
+
+## Update procedure
+
+1. Check the original publisher before every drive and at least every 90 days. Record reviewer, date, scope and changes. Keep a local reference and the direct HTTPS link. Replace or withdraw stale claims. Older snapshots need their own supporting records before retention. No scraping, copying or automatic source requests from the app.
+2. Use published format for a dated round description, employer guidance for general role advice and official sample for illustrative material. Only mark an actual past paper with explicit publisher evidence of use and year. Record that evidence in `useEvidence`. Validation checks structure. An independent editor must verify the meaning and permitted use.
+3. Keep all graded drills and spoken tasks labelled Prepverse originals. The simulation timer is an editorial choice. Self-checks never create attempts. For additional MNC, startup and FAANG paths, start with the best dated sources for the specific region and role. Confirm the gaps before writing a practice round.
+4. Run the [acceptance checks](ACCEPTANCE.md) and compare starter bytes before adding new paths. Keep every current offline guide readable without following links.

@@ -4,7 +4,9 @@
 
 ## Combined student workspace
 
-[Phase 5 evidence](PHASE-5.md) · [Authoring](CONTENT.md) · [Phase 6 master prompt](NEXT-PROMPT.md) · [Two-group script](LAUNCH.md#two-group-script)
+[Phase 6 evidence](PHASE-6.md) · [Authoring](CONTENT.md) · [Phase 7 master prompt](NEXT-PROMPT.md) · [Two-group script](LAUNCH.md#two-group-script)
+
+Open [Companies](http://127.0.0.1:4382/#companies) and search for TCS, Infosys, Amazon or PostHog. Choose **Mocks**, **Rehearse** or **History**. [Directory](Company-hub.png) · [India hiring drill](Company-tcs.png) · [Source ledger](COMPANY-PREP.md)
 
 [Build a mock](http://127.0.0.1:4382/#mock) from Sprints or Planner. Choose placement, backend developer or custom subjects. Check the coverage and repeat count. Try a flag, skip and return before you submit. [Builder](Mock-builder.png) · [Phone exam](Mock-exam-phone.png) · [Private report](Mock-report.png)
 
@@ -16,7 +18,7 @@ For offline practice, run `npm.cmd run check` then `python -m http.server 4382 -
 
 Run `npm ci` and `npm run dev` from the project root, then open [the student workspace](http://localhost:3000/). The app combines the five selected concepts in one interface. Start a mix, use a hint and check Review. Submitted progress stays in this browser. The [original studies](http://localhost:3000/designs/) use sample data.
 
-Try [Placement challenge 01](http://localhost:3000/challenge/placement-01/) from Sprints or the [interactive SQL guide](http://localhost:3000/sql/count-after-left-join/) from Notes. Both routes are local previews. Search [Practice](Library.png) for CN or OOPS. The library covers 12 skills across 10 subjects, with five public practice examples and three reserved checks per skill. See [coverage](Coverage-dsa.png) and [repeated rounds](Mock-repeat.png).
+Try [Placement challenge 01](http://localhost:3000/challenge/placement-01/) from Sprints or the [interactive SQL guide](http://localhost:3000/sql/count-after-left-join/) from Notes. Both routes are local previews. Search [Practice](Library.png) for CN or OOPS. The library covers 14 skills across 12 subjects, with five public practice examples and three reserved checks per skill. See [coverage](Coverage-dsa.png) and [repeated rounds](Mock-repeat.png).
 
 [Phone screenshot](Workspace-390.png) · [Challenge](Challenge.png) · [Result](Challenge-result.png) · [Guide](SQL-guide.png)
 
@@ -58,7 +60,7 @@ Indicative schedule for one full-time builder with part-time technical review. S
 
 ### Original engineering backlog
 
-The [verification record](PHASE-3.md) covers the sage-green redesign, expanded library and offline upgrades. The [mock milestone](PHASE-4.md) adds configurable rehearsal. [Phase 5](PHASE-5.md) adds deeper practice and rotation. The [next milestone](NEXT-PROMPT.md) proposes [company paths with dated sources](COMPANY-PREP.md). Public release requires a separate decision.
+The [verification record](PHASE-3.md) covers the sage-green redesign, expanded library and offline upgrades. The [mock milestone](PHASE-4.md) adds configurable rehearsal. [Phase 5](PHASE-5.md) adds deeper practice and rotation. [Phase 6](PHASE-6.md) adds company paths. The [next milestone](NEXT-PROMPT.md) proposes deeper placement practice. Public release requires a separate decision.
 
 1. **Content** — define a skill, four variants, answer keys, hint, runnable fixture, short note and editorial review record for counting after a left join. Fail the build on broken references or wrong outputs.
 2. **Practice** — render a guest question immediately. Support keyboard, touch, untimed, optional clock, stuck, hint and first submission. Freeze the first result on refresh.

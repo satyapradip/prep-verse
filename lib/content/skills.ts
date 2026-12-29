@@ -8,6 +8,8 @@ export const subjects = {
   Networks: ["cn", "computer networks", "networking"],
   OOP: ["oops", "object oriented programming"],
   Java: ["jvm"],
+  Verbal: ["english", "comprehension"],
+  Reasoning: ["logical reasoning", "deduction"],
   Python: ["py"],
 } as const;
 export type Subject = keyof typeof subjects;
@@ -24,9 +26,27 @@ export const topics = [
   "override",
   "strings",
   "mutable",
+  "reading",
+  "logic",
 ] as const;
 export type Topic = (typeof topics)[number];
 export const skills = {
+  reading: {
+    id: "reading",
+    subject: "Verbal",
+    name: "Evidence in a passage",
+    rule: "Check who, when and how many. A plausible explanation needs evidence before it can be stated as a fact.",
+    say: "Why can a survey of volunteers misrepresent a class?",
+    answer: "People who chose to reply may differ from those who did not.",
+  },
+  logic: {
+    id: "logic",
+    subject: "Reasoning",
+    name: "Conditional reasoning",
+    rule: "If A requires B, the absence of B rules out A. Seeing B alone cannot establish A.",
+    say: "If every export is logged, does every log prove an export?",
+    answer: "No. A login could also produce a log entry.",
+  },
   sql: {
     id: "sql",
     subject: "SQL",
@@ -146,6 +166,8 @@ export const skills = {
   };
 };
 export const goals: Record<Topic, string> = {
+  reading: "Separate a supported claim from an assumption.",
+  logic: "Test a conclusion against the stated rules.",
   sql: "Count real matches without losing empty groups.",
   aptitude: "Track the changing base across percentage steps.",
   dsa: "Keep valid candidates as the search interval shrinks.",
@@ -160,6 +182,8 @@ export const goals: Record<Topic, string> = {
   mutable: "Trace shared objects through mutations and copies.",
 };
 export const keywords: Record<Topic, string> = {
+  reading: "passage comprehension inference verbal",
+  logic: "if then deduction conditional logic",
   sql: "count left join null aggregate",
   aptitude: "percent discounts",
   dsa: "low high mid binary search",

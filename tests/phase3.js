@@ -40,8 +40,8 @@ async page=>{
   });
   assert(Math.min(...ratios)>=4.5,'low button contrast');
   await nav('Practice');
-  await show('12 skills');
-  assert(await p.locator('.catalogue .task').count()===12,'incomplete library');
+  await show('14 skills');
+  assert(await p.locator('.catalogue .task').count()===14,'incomplete library');
   assert(!await p.locator('.warmup').count(),'fake weak topics');
   await shot("Library");
   await search.focus();
@@ -84,7 +84,7 @@ async page=>{
   await resize(1280);await shot('Last-minute');
   await click('Practise 1 skill');await show('AB and then CD');
   await click('Exit set');await nav("Notes");
-  assert(await p.locator('.quickSheet article').count()===12,'notes coverage');
+  assert(await p.locator('.quickSheet article').count()===14,'notes coverage');
   await p.emulateMedia({media:'print'});
   assert(await p.locator('.warmup').isHidden(),'print controls');
   await p.emulateMedia({media:'screen'});
@@ -110,7 +110,7 @@ async page=>{
     await p.locator('.week button').nth(i).click();
     for(const n of await p.locator('.planGrid .task strong').allInnerTexts())names.add(n);
   }
-  assert(names.size===12,'planner coverage');
+  assert(names.size===14,'planner coverage');
   await p.goto(root+'sql/count-after-left-join/');
   assert(await gradient(p.locator('article .cta'))===primary,'guide action');
   await p.goto(root+'challenge/placement-01/');

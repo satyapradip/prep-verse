@@ -1,26 +1,37 @@
 # Authoring a Prepverse skill
 
-[Current library](PHASE-5.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
+[Current library](PHASE-6.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
 
 ## Add a skill
 
 1. Pick a stable, short ID in [skills](../lib/content/skills.ts). Keep subject labels, search aliases and keywords separate from identity. Include a concise learning goal, one printable rule, a question to answer aloud and an answer that states the reasoning. Add the ID to every [base plan](../lib/practice.ts). Check the seven-day coverage test.
 2. Write at least eight original items using [item](../lib/content/author.ts) in [systems](../lib/content/systems.ts), [languages](../lib/content/languages.ts) or [reasoning](../lib/content/reasoning.ts). Include new modules in the catalogue. Use a unique lowercase slug, a first-step hint, a worked answer and optional code as plain text. Supply exactly four choice and rationale pairs. Mark only the correct rationale null. Give each other choice a distinct explanation of the misconception.
 3. Use at least five public practice contexts and three reserved follow-ups. Change the reasoning context for transfer. Avoid cosmetic substitutions that give away the method. Never expose a reserved question through search, a guide, an early warm-up or a challenge. A static bundle can be inspected. These boundaries apply to the learner interface.
-4. Add author-owned fixtures or reproducible reasoning checks. Test the wrong options, mobile rendering and keyboard flow. Run `npm.cmd run check` and the [browser checks](PHASE-5.md). Review any digest change against the actual additions. A new baseline must retain regression coverage for the older revision.
+4. Add author-owned fixtures or reproducible reasoning checks. Test the wrong options, mobile rendering and keyboard flow. Run `npm.cmd run check` and the [browser checks](PHASE-6.md). Review any digest change against the actual additions. A new baseline must retain regression coverage for the older revision.
 5. Keep independent editorial approval pending until someone checks ambiguity, assumptions, correctness, fairness and originality. Record who reviewed which revision, when and what changed with their consent. A passing test does not confer approval.
 
 ## Mock eligibility
 
-Only public examples (currently five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 60 items. The round limit stays at 24. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
+Only public examples (currently five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 70 items. The round limit stays at 24. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
 
 ## Preserve history
 
 Keep [the original questions](../lib/content/legacy.ts), the [legacy feedback](../lib/content/feedback.ts) and [v1 mappings](../lib/storage.ts) readable. Append a revision to the catalogue in increasing order for wording changes. Keep ID, skill and role stable. Open sets display and grade their exact revision. Imported attempts preserve their original result. For example, os.order revision 2 states the unique lock ordering explicitly. The key is unchanged. If a grading defect appears, pause use of the item until a correction and migration policy is tested. Never silently rescore old results or recycle a retired ID.
 
+## Phase 6 verification ledger
+
+[Placement items](../lib/content/placement.ts) add 16 original questions at revision 1. Each row lists five public suffixes followed by three delayed checks. All 112 active questions have three distractor explanations each. Independent editorial review is pending. [Tests](../tests/phase6.test.mts) pin the expanded catalogue. [Historical digest](../tests/phase5.test.mts) covers the exact original 96.
+
+| Skill | Public | Reserved | How to check |
+| --- | --- | --- | --- |
+| reading | survey, exception, delay, contrast, scope | forecast, comparison, policy | Compare 12/20 with 12/80. Check the Friday exception without assuming weekends. Identify reduced traffic as a confounder. Contrast speed with postponement. At least six open leaves at most four shut. Preserve forecast and upper bound. Track the same intake in both quantities. Separate promised travel from conditional lodging. |
+| logic | badge, review, shift, order, audit | backup, mentor, keys | Enumerate consistent truth assignments and test task permutations. Check converse, chained implication, exclusive alternatives, precedence, counterexamples, disjunction, an existential witness and a two-key condition. |
+
+The [ten original rehearsals](../lib/companies.ts) are ungraded. Check the ₹120 base and 20% reduction, lower bound index 1, sample share 75%, possible issuance delay, three buses for five people, conditional claim update, half-open range count 3, honest behavioural evidence, two distinct accounts and visible refresh state. Checklists offer possible approaches without universal answer keys. See [publisher evidence](COMPANY-PREP.md) separately.
+
 ## Phase 5 verification ledger
 
-[Checks](../tests/phase5.test.mts) cover all 48 additions at revision 1. Combine the skill ID with each suffix using a dot. The first three are public and the fourth is reserved. The full bank has 96 active questions and 288 distractor explanations. Independent editorial approval is pending on all items.
+[Checks](../tests/phase5.test.mts) cover all 48 additions at revision 1. Combine the skill ID with each suffix using a dot. The first three are public and the fourth is reserved. At Phase 5 the bank had 96 active questions and 288 distractor explanations. Independent editorial approval is pending on all items.
 
 | Skill | Suffixes in authoring order | Reproducible check or reasoning |
 | --- | --- | --- |

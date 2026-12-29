@@ -8,6 +8,7 @@ import "./public.css";
 import "./device.css";
 import "./student.css";
 import "./mock.css";
+import "./companies.css";
 
 export const metadata = {
   title: "Prepverse • Interview practice",

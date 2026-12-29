@@ -12,6 +12,9 @@
 
 - For mocks, pin a unique public plan, withhold all coaching until submission, honour the absolute deadline and write the entire grade atomically. Recheck simultaneous expiry, backwards clocks and offline restart. A blank answer carries no evidence about skill. Keep the report private and distinguish skips from timeouts.
 
+- Validate company source links, event years, evidence type and check dates. Never infer a paper from a published pattern. Require explicit publisher evidence of actual use for that year. Keep publisher links user-initiated. Keep rehearsal self-checks out of attempts, XP, exports and recommendations.
+- Preserve company mock IDs and ordered topics in stored drafts and reports. Create a new recipe ID when the definition changes. Label editorial timers separately from employer timing.
+
 ## Design and content
 
 - Reuse the shared sage action token on student surfaces. Recheck contrast along gradients, visible keyboard focus, narrow layouts, print and 200% zoom. Keep the archive isolated.

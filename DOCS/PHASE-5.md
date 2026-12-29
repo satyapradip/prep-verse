@@ -1,6 +1,6 @@
 # Phase 5 · Deeper practice and varied mocks
 
-30 December 2026 IST · [Archived brief](PHASE-5-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Next brief](NEXT-PROMPT.md)
+30 December 2026 IST · [Archived brief](PHASE-5-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Next brief](PHASE-6-BRIEF.md)
 
 ## Try the build
 
@@ -56,4 +56,4 @@ Starter `1d9759e478ef` grew by 31,445 bytes (2.87%). A single pack stays within 
 - Leave installed packs intact during an interrupted update. Reconnect, close stale tabs and retry Offline & backup. Timers continue while away. Keep the original browser profile for unfinished work. JSON format 1 carries committed progress, excluding drafts and reports. Undo preserves exposures. Never reset a profile as a migration step.
 - For code rollback retain catalogue 5 and its reader including every new ID and revision, v3/v4 profile support and cache validation. An unmodified Phase 4 reader cannot interpret new IDs. Revert the affected interaction in a compatible build, rerun upgrade and rollback checks on copies and replace the pack only after validation.
 - Three reserved checks per skill are finite. Static answers can be inspected. No supervised testing claim. Java examples were checked by reasoning without a compiler. Native Python checks were separate from the automated model. Independent subject review, assistive technology, physical phones, native zoom, other browser engines and student learning outcomes remain open.
-- Pilot the repeat and recovery flows with consent before launch. [Phase 6](NEXT-PROMPT.md) should prioritise [verified company-specific evidence](COMPANY-PREP.md) and clearly labelled original rehearsals.
+- Pilot the repeat and recovery flows with consent before launch. [Phase 6](PHASE-6-BRIEF.md) should prioritise [verified company-specific evidence](COMPANY-PREP.md) and clearly labelled original rehearsals.

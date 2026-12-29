@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
+  Building2,
   BookOpen,
   CalendarDays,
   CircleCheck,
@@ -18,6 +19,8 @@ import {
   ChevronRight,
   ArrowUpRight,
 } from "lucide-react";
+import { Companies } from "../components/Companies";
+import { recipes, type Company } from "../lib/recipes";
 import { OrbitArt, Hills, Mascot } from "../components/Artwork";
 import {
   Planner,
@@ -56,6 +59,7 @@ const sections = [
   ["Code lab", Code2],
   ["Recall", BookOpen],
   ["Sprints", Trophy],
+  ["Companies", Building2],
   ["Planner", CalendarDays],
   ["Review", RotateCcw],
   ["Notes", Lightbulb],
@@ -67,6 +71,7 @@ export default function Workspace() {
   const round = study.active ? (study.finished ?? study.session) : null;
   const [now, setNow] = useState(0);
   const [section, select] = useState<Section>("Today");
+  const [company, chooseCompany] = useState<Company | null>(null);
   const [building, build] = useState(false);
   const [first, setFirst] = useState<Topic>("sql");
   const [seconds, pace] = useState(0);
@@ -76,6 +81,7 @@ export default function Workspace() {
       select("Sprints");
       build(true);
     }
+    if (location.hash === "#companies") select("Companies");
     if (location.hash === "#review") select("Review");
     if (location.hash === "#practice") select("Practice");
     setNow(Date.now());
@@ -137,7 +143,10 @@ export default function Workspace() {
     study.displayMock(false);
     build(false);
     if (location.hash === "#mock") history.replaceState(null, "", "/");
-    navigate("Sprints");
+    if (study.showMock && study.mock?.recipe) {
+      chooseCompany(recipes[study.mock.recipe].company);
+      navigate("Companies");
+    } else navigate("Sprints");
   };
   if (study.draft)
     return (
@@ -223,18 +232,20 @@ export default function Workspace() {
             <h1>{section === "Today" ? "Today’s practice" : section}</h1>
           </div>
           <div className="row settings">
-            <label className="row">
-              <Timer size={17} />
-              <select
-                aria-label="Time per question"
-                value={seconds}
-                onChange={(e) => pace(Number(e.target.value))}
-              >
-                <option value="0">Untimed</option>
-                <option value="60">60s / question</option>
-                <option value="90">90s / question</option>
-              </select>
-            </label>
+            {section !== "Companies" && (
+              <label className="row">
+                <Timer size={17} />
+                <select
+                  aria-label="Time per question"
+                  value={seconds}
+                  onChange={(e) => pace(Number(e.target.value))}
+                >
+                  <option value="0">Untimed</option>
+                  <option value="60">60s / question</option>
+                  <option value="90">90s / question</option>
+                </select>
+              </label>
+            )}
             <span className="xp row">
               <Zap size={16} fill="currentColor" />
               <CountUp key={points} to={points} duration={0.35} suffix=" XP" />
@@ -362,6 +373,14 @@ export default function Workspace() {
               </button>
             </div>
           </div>
+        )}
+        {section === "Companies" && (
+          <Companies
+            current={company}
+            choose={chooseCompany}
+            study={study}
+            now={now}
+          />
         )}
         {section === "Notes" && (
           <section className="quickSheet">

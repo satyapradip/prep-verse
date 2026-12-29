@@ -28,6 +28,8 @@ Use [the transactional adapter](../lib/database.ts) for mutations. The localStor
 
 8. Follow [Phase 5](PHASE-5.md) for [coverage tests](../tests/phase5.test.mts), [browser rotation](../tests/phase5.js) and a real Phase 4 offline upgrade. Preserve the starter budget, pinning and ordered exposures. Consult [company evidence](COMPANY-PREP.md) before adding employer paths.
 
+9. Read [the source ledger](COMPANY-PREP.md) and [Phase 6](PHASE-6.md) before changing Companies. Preserve [issued round definitions](../lib/recipes.ts) and old mock plans. Test search, history, rubrics and a timed round via [the company walkthrough](../tests/phase6.js). Add `node tests/offline.cjs --phase5` to previous upgrade checks.
+
 ## Milestone handoff
 
 The owner wants a copy-ready next-step master prompt at the end of every Prep-verse milestone. Keep [the current brief](NEXT-PROMPT.md) aligned with verified progress, open issues, cost constraints and acceptance checks. Ask only for information or authorisation that materially blocks the next step. A proposed future prompt is not an instruction to start that work in the current turn.

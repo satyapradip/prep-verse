@@ -7,7 +7,7 @@ import {
   Flag,
 } from "lucide-react";
 import { skills, type Topic } from "../lib/catalogue";
-import { debrief, presets, type Mock } from "../lib/mock";
+import { debrief, mockName, type Mock } from "../lib/mock";
 import { clock } from "./MockRound";
 
 export function MockReport({
@@ -33,7 +33,7 @@ export function MockReport({
       <div className="mockTop">
         <button className="row" onClick={back}>
           <ArrowLeft size={17} />
-          Back to Sprints
+          {mock.recipe ? "Back to Companies" : "Back to Sprints"}
         </button>
         <button className="row" onClick={() => window.print()}>
           <Printer size={16} />
@@ -43,7 +43,7 @@ export function MockReport({
       <section className="reportBanner">
         <span className="eyebrow row">
           <LockKeyhole size={15} />
-          Private report · {presets[mock.preset].name}
+          Private report · {mockName(mock)}
         </span>
         <h1 ref={heading} tabIndex={-1}>
           {r.correct} of {r.rows.length} correct

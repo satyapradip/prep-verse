@@ -1,0 +1,306 @@
+@media (max-width: 900px) and (min-width: 811px) {
+  .workspace .rail nav button {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 810px) {
+  .workspace .rail nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.companies {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  overflow-wrap: anywhere;
+}
+.companies .srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.companies h2:focus {
+  outline: none;
+}
+.companies .between {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.companies > .textLink {
+  justify-self: start;
+  margin: -14px 0;
+}
+.companies p {
+  margin: 6px 0 0;
+  line-height: 1.55;
+  color: var(--sub);
+  font-size: 15px;
+}
+.companies small {
+  color: var(--sub);
+  font-size: 14px;
+}
+.companies .matchCount {
+  min-height: 48px;
+}
+.pathGrid,
+.pathPractice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pathCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  text-align: left;
+  padding: 22px;
+  background: #fcfdfb;
+  color: var(--ink);
+  font-size: 15px;
+}
+.pathCard:hover {
+  border-color: var(--accent);
+}
+.pathCard .emblem {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--light);
+  color: var(--accent);
+  align-self: start;
+}
+.pathCard .infy {
+  background: #e4eef4;
+  color: #255169;
+}
+.pathCard .ion {
+  background: #fff0db;
+  color: #884116;
+}
+.pathCard .amazon {
+  background: #f3efd9;
+  color: #70570e;
+}
+.pathCard .posthog {
+  background: #def2ed;
+  color: #176051;
+}
+.pathCard small,
+.pathCard strong {
+  display: block;
+}
+.pathCard small:first-child {
+  color: var(--accent);
+  font-weight: 700;
+}
+.pathCard strong {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  margin: 4px 0;
+}
+.pathCard small:last-child {
+  margin-top: 12px;
+}
+.pathHero {
+  padding: 26px 30px;
+  background: #e2efdf;
+  border-radius: var(--radius);
+  border: 1px solid #c5dbc2;
+}
+.companies .pathHero h2 {
+  margin: 6px 0;
+  font-size: clamp(24px, 3vw, 32px);
+}
+.pathHero small,
+.pathHero p {
+  color: #345542;
+  max-width: 80ch;
+}
+.companies a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #174734;
+}
+.pathHero a {
+  margin-top: 7px;
+}
+.pathModes {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.pathModes button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 18px;
+  gap: 8px;
+  border-radius: 12px;
+  color: var(--sub);
+  font-weight: 650;
+}
+.pathModes [aria-pressed="true"] {
+  background: var(--primary);
+  color: white;
+}
+.pathPractice {
+  grid-template-columns: minmax(0, 1.65fr) minmax(255px, 1fr);
+  gap: 24px;
+}
+.pathPractice > div,
+.rehearsal {
+  min-width: 0;
+}
+.pathPractice .drill {
+  margin-top: 15px;
+}
+.companies h3 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+.drill ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+.drill li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 15px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.companies :is(.archive, .drill) select {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #728c7c;
+  border-radius: 10px;
+  color: var(--ink);
+  background: white;
+}
+.companies .model {
+  background: var(--light);
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.model h3 {
+  margin-top: 10px;
+}
+.model .quiet {
+  margin-top: 16px;
+}
+.pathPractice aside p + p {
+  margin-top: 16px;
+}
+.rehearsal summary {
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 15px 0;
+}
+.rehearsal label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.rehearsal input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex: none;
+}
+.rehearsal .model {
+  margin: 16px 0;
+}
+.yearRow {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.reference small {
+  display: block;
+  margin-top: 7px;
+}
+.reference + .reference {
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .pathPractice,
+  .pathGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 570px) {
+  .pathCard {
+    padding: 14px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .pathCard strong {
+    font-size: 18px;
+  }
+  .pathCard .emblem {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .pathCard .emblem svg {
+    width: 19px;
+  }
+  .pathCard > svg {
+    display: none;
+  }
+  .pathCard {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .pathHero,
+  .companies .box {
+    padding: 16px;
+  }
+  .yearRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .pathModes button {
+    flex: 1;
+    padding: 6px 4px;
+    font-size: 14px;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@media print {
+  .companies :is(.pathModes, .searchTools, select, .drill label, summary) {
+    display: none;
+  }
+  .companies .yearRow,
+  .companies article {
+    break-inside: avoid;
+  }
+  .companies .pathPractice {
+    display: block;
+  }
+}

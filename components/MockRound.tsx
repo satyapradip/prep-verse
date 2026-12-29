@@ -12,7 +12,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { question, skills } from "../lib/catalogue";
-import { due, presets, type Mock } from "../lib/mock";
+import { due, mockName, type Mock } from "../lib/mock";
 import { Device } from "./Continuity";
 import type { StudyControls } from "./useStudy";
 
@@ -96,7 +96,7 @@ export function MockRound({ study, m }: { study: StudyControls; m: Mock }) {
   useEffect(() => {
     if (stale || expired || backwards || study.message) ask(false);
   }, [stale, expired, backwards, study.message]);
-  const name = presets[m.preset].name;
+  const name = mockName(m);
   const timing = deadline ? (
     <div className="mockTime">
       <span className="row" role="timer">

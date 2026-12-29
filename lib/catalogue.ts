@@ -5,6 +5,7 @@ import { languages } from "./content/languages.ts";
 import { reasoning } from "./content/reasoning.ts";
 import { dataCases } from "./content/dataCases.ts";
 import { runtimeCases } from "./content/runtimeCases.ts";
+import { placement } from "./content/placement.ts";
 import { logicCases } from "./content/logicCases.ts";
 import { goals, skills, topics, subjects } from "./content/skills.ts";
 import type { Authored } from "./content/author.ts";
@@ -24,6 +25,7 @@ const additions = [
   ...dataCases,
   ...runtimeCases,
   ...logicCases,
+  ...placement,
 ];
 export type ItemId =
   (typeof legacy)[number]["id"] | (typeof additions)[number]["id"];

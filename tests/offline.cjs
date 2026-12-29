@@ -7,15 +7,19 @@ const { createServer } = require("node:http");
 const assert = require("node:assert/strict");
 const pack = JSON.parse(readFileSync("out/starter.json"));
 const phase3 = process.argv.includes("--phase3");
+const phase5 = process.argv.includes("--phase5");
 const phase4 = process.argv.includes("--phase4");
-const upgrade = phase4 || phase3 || process.argv.includes("--upgrade");
-let dir = phase4
-  ? "output/phase4-baseline"
-  : phase3
-    ? "output/phase3-baseline"
-    : upgrade
-      ? "output/phase2-baseline"
-      : "out";
+const pinnedUpgrade = phase4 || phase5;
+const upgrade = pinnedUpgrade || phase3 || process.argv.includes("--upgrade");
+let dir = phase5
+  ? "output/phase5-baseline"
+  : phase4
+    ? "output/phase4-baseline"
+    : phase3
+      ? "output/phase3-baseline"
+      : upgrade
+        ? "output/phase2-baseline"
+        : "out";
 const baseline = JSON.parse(readFileSync(dir + "/starter.json"));
 const files = new Set([
   ...baseline.files.map((f) => f.url.split("?")[0]),
@@ -134,16 +138,19 @@ async function run() {
     await page.getByText("Question 2 of 5", { exact: true }).waitFor();
   };
   if (upgrade) {
-    assert.equal(baseline.catalog, phase4 ? 4 : phase3 ? 3 : undefined);
+    assert.equal(
+      baseline.catalog,
+      phase5 ? 5 : phase4 ? 4 : phase3 ? 3 : undefined,
+    );
     const download = p.waitForEvent("download");
     await click(p, "Export JSON");
     const backup = await (await download).path();
     const { parseBackup } = await import("../lib/backup.ts");
     const prior = parseBackup(readFileSync(backup, "utf8"));
     assert.equal(prior.attempts[0].itemId, "os.order");
-    assert.equal(prior.attempts[0].revision, phase3 || phase4 ? 2 : 1);
+    assert.equal(prior.attempts[0].revision, phase3 || pinnedUpgrade ? 2 : 1);
     await click(p, "Close device settings");
-    if (phase4) {
+    if (pinnedUpgrade) {
       await startMock(p);
       await click(p, "Resume later");
       await button(p, "Resume mock").waitFor();
@@ -159,9 +166,10 @@ async function run() {
     }
     dir = "out";
     await p.reload();
-    await button(p, phase4 ? "Resume mock" : "Resume set").waitFor();
+    await button(p, pinnedUpgrade ? "Resume mock" : "Resume set").waitFor();
     await click(p, "Offline & backup");
-    if (phase4) assert.equal(await button(p, "Import JSON").isDisabled(), true);
+    if (pinnedUpgrade)
+      assert.equal(await button(p, "Import JSON").isDisabled(), true);
     await p.getByText("Earlier pack", { exact: false }).waitFor();
     await p.getByText("Update available", { exact: false }).waitFor();
   } else await p.screenshot({ path: "DOCS/Offline-ready.png" });
@@ -173,10 +181,10 @@ async function run() {
     // Exercise the intact old application offline before retrying the update.
     await context.setOffline(true);
     await p.reload();
-    if (phase4) {
+    if (pinnedUpgrade) {
       await button(p, "Resume mock").waitFor();
       assert.deepEqual(await readMock(p), pinned);
-      assert.equal(await button(p, "Offline & backup").count(), 0);
+      assert.equal(await button(p, "Offline & backup").count(), phase5 ? 1 : 0);
     } else {
       await button(p, "Resume set").waitFor();
       await click(p, "Offline & backup");
@@ -224,7 +232,7 @@ async function run() {
     });
   watchResponses(p);
   await p.goto(root);
-  if (phase4) {
+  if (pinnedUpgrade) {
     assert.deepEqual(await readMock(p), pinned);
     await button(p, "Resume mock").waitFor();
   } else {
@@ -240,7 +248,7 @@ async function run() {
   p = await start(true);
   watchResponses(p);
   await p.goto(root);
-  if (phase4) assert.deepEqual(await readMock(p), pinned);
+  if (pinnedUpgrade) assert.deepEqual(await readMock(p), pinned);
   await click(p, "Resume mock");
   await p.getByText("Question 2 of 5", { exact: true }).waitFor();
   await p.getByText("1 answered · 4 unanswered").waitFor();
@@ -251,9 +259,23 @@ async function run() {
   await click(p, "Confirm submission");
   await p.locator(".reportBanner").waitFor();
   await click(p, "Back to Sprints");
-  await click(p, "Practice");
+  await click(p, "Companies");
+  await p.locator(".pathCard").filter({ hasText: "TCS All India" }).click();
+  await click(p, "History");
+  await p.getByLabel("History window").selectOption("10");
+  assert.equal(await p.locator(".yearRow").count(), 10);
+  await p.locator(".pathModes button").first().click();
+  await click(p, "Start TCS · Foundation skills");
+  await p.getByText("Question 1 of 3", { exact: true }).waitFor();
+  await click(p, "Submit mock");
+  await click(p, "Confirm submission");
+  await click(p, "Back to Companies");
   await p
-    .getByText(/60 available/)
+    .locator("nav")
+    .getByRole("button", { name: "Practice", exact: true })
+    .click();
+  await p
+    .getByText(/70 available/)
     .first()
     .waitFor();
   await p.getByRole("searchbox").fill("cn");
@@ -296,6 +318,7 @@ async function run() {
     upgrade,
     phase3,
     phase4,
+    phase5,
     mockColdRestart: true,
     offlineColdRestart: true,
     serverStopped: true,

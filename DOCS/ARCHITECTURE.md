@@ -6,9 +6,17 @@
 
 **Current implementation.** The [stack decision](STACK.md) powers a unified guest workspace at `/`. The comparison gallery lives at `/designs/` and retains five static concept routes. The offline starter runs locally. Accounts and production hosting remain planned work.
 
+### Phase 6 company guides
+
+[Editorial paths](../lib/companies.ts) reference [stable recipes](../lib/recipes.ts). Keep evidence and exercise content outside the grading module. Per-path owner checks enforce HTTPS hosts, no credentials or query, valid date and year bounds, distinct sources, known evidence kinds and documented use for any past paper. Null years stay outside dated rows. Build verification imports and tests the data. These structural checks cannot verify the truth of publisher claims.
+
+The directory indexes text once and uses a Map for path lookup. Search is local, bounded to 80 input characters and linear in indexed text. Display 12 matches at a time. Render only the chosen guide, exercise view or 5–10 year window. The current bundle holds all five paths. For hundreds, retain a compact search index and introduce separately downloadable, versioned packs by measured need. Pin all installed content needed for draft recovery before switching the cache pointer. Retain issued recipe definitions in compatible readers.
+
+Company drills use the existing optional timer and grading transaction. The additional recipe field pins the selected path and enforces the expected topic order, size and duration when reading a v4 mock. For each specified skill take one unseen-first public item. A familiar skill cannot disappear from the round. Track repeat counts and preview actual unseen totals. The recommendation uses only topics in that path. Self-checks live solely in React component state. Pack catalogue 6 recognises all previous manifests and requires version 6 on new downloads.
+
 ### Phase 5 coverage and recovery
 
-[Coverage](../lib/coverage.ts) filters the public catalogue. Seen IDs retain set semantics. Opening moves an ID to the end of the ordered set, providing recency without a new field. Earlier profiles retain their existing order. Exact past revisits cannot be reconstructed. For each slot prefer unseen, then balance subject use, rotate by last exposure and break ties by configured order. Within the subject balance skills, avoid the most recent graded batch and prefer less recently used skills and IDs. Remove each selection from the remaining candidates. Bound work to 24 scans of at most 60 candidates today. The fixed shared challenge remains stable.
+[Coverage](../lib/coverage.ts) filters the public catalogue. Seen IDs retain set semantics. Opening moves an ID to the end of the ordered set, providing recency without a new field. Earlier profiles retain their existing order. Exact past revisits cannot be reconstructed. For each slot prefer unseen, then balance subject use, rotate by last exposure and break ties by configured order. Within the subject balance skills, avoid the most recent graded batch and prefer less recently used skills and IDs. Remove each selection from the remaining candidates. Bound work to 24 scans of at most 70 current candidates. The fixed shared challenge remains stable.
 
 [Recommendations](../lib/discovery.ts) work inside the current search. Prefer a skill with unseen examples. Within that group prioritise unresolved misses, then assisted or late correct answers, older pending work, more unseen options and lower recency. Mock results target the skill with most mistakes. Blanks do not count as errors. Public success cannot resolve a pending check.
 

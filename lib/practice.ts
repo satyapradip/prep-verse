@@ -21,6 +21,8 @@ export const tracks = {
     "override",
     "strings",
     "mutable",
+    "reading",
+    "logic",
   ],
   TCS: [
     "aptitude",
@@ -35,6 +37,8 @@ export const tracks = {
     "tcp",
     "override",
     "mutable",
+    "reading",
+    "logic",
   ],
   Amazon: [
     "dsa",
@@ -49,6 +53,8 @@ export const tracks = {
     "atomicity",
     "ratios",
     "strings",
+    "reading",
+    "logic",
   ],
 } as const satisfies Record<string, readonly Topic[]>;
 export type Track = keyof typeof tracks;

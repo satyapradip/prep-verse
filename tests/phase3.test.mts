@@ -29,9 +29,9 @@ function answer(id: ItemId) {
   const q = question(id);
   return q.choices[q.key];
 }
-test("12 skills span 10 subjects and every wrong choice has a distinct explanation", () => {
-  assert.equal(topics.length, 12);
-  assert.equal(Object.keys(subjects).length, 10);
+test("14 skills span 12 subjects and every wrong choice has a distinct explanation", () => {
+  assert.equal(topics.length, 14);
+  assert.equal(Object.keys(subjects).length, 12);
   for (const topic of topics) {
     for (const role of ["practice", "followup"])
       assert.equal(

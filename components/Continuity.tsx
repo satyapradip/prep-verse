@@ -261,7 +261,8 @@ function Starter() {
       </h3>
       <p>
         Keep all {topics.length} skills, mocks, the placement challenge and the
-        SQL guide on this device. Removing the pack keeps your progress.
+        SQL guide and company rehearsals on this device. Publisher links need
+        internet access. Removing the pack keeps your progress.
       </p>
       {canUse ? (
         <>
@@ -273,9 +274,14 @@ function Starter() {
                   Ready offline
                 </strong>
                 {label(saved)}
-                {saved.catalog !== 5 && (
+                {saved.catalog !== 6 && (
                   <p>
-                    Earlier pack · {saved.catalog === undefined ? 20 : 48}{" "}
+                    Earlier pack ·{" "}
+                    {saved.catalog === undefined
+                      ? 20
+                      : saved.catalog === 5
+                        ? 96
+                        : 48}{" "}
                     questions. Update before using the expanded library offline.
                   </p>
                 )}

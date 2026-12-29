@@ -1,0 +1,58 @@
+import { skills, type Topic } from "./content/skills.ts";
+
+// Keep issued IDs and topic order immutable for saved mocks. Add a new ID for a revised mix.
+export const recipes = {
+  foundation: {
+    company: "tcs",
+    name: "TCS · Foundation skills",
+    minutes: 5,
+    topics: ["aptitude", "reading", "logic"],
+  },
+  advanced: {
+    company: "tcs",
+    name: "TCS · Advanced warm-up",
+    minutes: 7,
+    topics: ["ratios", "logic", "dsa"],
+  },
+  cognitive: {
+    company: "ion",
+    name: "iON · Cognitive skills",
+    minutes: 5,
+    topics: ["ratios", "reading", "logic"],
+  },
+  qualifier: {
+    company: "infy",
+    name: "HackWithInfy · Algorithm trace",
+    minutes: 6,
+    topics: ["dsa", "pointers"],
+  },
+  developer: {
+    company: "amazon",
+    name: "Amazon · Coding foundations",
+    minutes: 8,
+    topics: ["pointers", "dsa", "os"],
+  },
+  debugging: {
+    company: "posthog",
+    name: "PostHog · Debugging basics",
+    minutes: 6,
+    topics: ["js", "sql", "atomicity"],
+  },
+} as const satisfies Record<
+  string,
+  { company: string; name: string; minutes: number; topics: readonly Topic[] }
+>;
+export type Recipe = keyof typeof recipes;
+export type Company = (typeof recipes)[Recipe]["company"];
+export const isRecipe = (id: unknown): id is Recipe =>
+  typeof id === "string" && Object.hasOwn(recipes, id);
+export function companySetup(recipe: Recipe, timed: boolean) {
+  const r = recipes[recipe];
+  return {
+    preset: "custom" as const,
+    recipe,
+    subjects: [...new Set(r.topics.map((t) => skills[t].subject))],
+    count: r.topics.length,
+    minutes: timed ? r.minutes : 0,
+  };
+}

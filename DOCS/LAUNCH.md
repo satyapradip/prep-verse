@@ -2,9 +2,13 @@
 
 [Plan](README.md) · [Product](PRODUCT.md) · [Architecture](ARCHITECTURE.md)
 
+## Phase 6 release gates
+
+Validate [the evidence ledger](COMPANY-PREP.md) with an independent reviewer, especially the TCS iON sample entry. Recheck before each drive and within 90 days. Ask pilot participants to distinguish a previous paper from a sample, a dated format and an independent rehearsal. Check the year and cohort labels and the distinction between iON and TCS recruitment. Test publisher navigation and assistive technology on real devices. No affiliate links, employer endorsement, ranking or hiring guarantees. Keep indexing disabled until separately approved.
+
 ## Phase 5 release gates
 
-[Verification](PHASE-5.md) covers synthetic profiles. All 96 questions still need independent review. Before release observe students choosing a new example, explaining why a repeat appears, and returning for an independent check. Confirm keyboard and screen reader use and offline recovery on real devices. Keep indexing disabled. Review [company evidence](COMPANY-PREP.md) separately before presenting an employer-specific path.
+[Verification](PHASE-5.md) covers synthetic profiles. All 112 current questions still need independent review. Before release observe students choosing a new example, explaining why a repeat appears, and returning for an independent check. Confirm keyboard and screen reader use and offline recovery on real devices. Keep indexing disabled. Review [company evidence](COMPANY-PREP.md) separately before presenting an employer-specific path.
 
 ## Choose a reason to return
 

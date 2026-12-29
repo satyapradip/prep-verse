@@ -26,7 +26,11 @@ The [expanded library](PHASE-3.md) has 48 active prompts, 12 skills and 10 subje
 
 ## Phase 5 scope
 
-[Deeper practice](PHASE-5.md) supplies five public examples and three reserved transfer checks per skill. Let a learner compare unseen counts by subject and skill, understand the goal, practise an unresolved skill, and distinguish new and repeated questions before a mock. Use history to vary rounds. Disclose omitted subjects and short pools. Keep earlier attempts, drafts, saved answers, deadlines and XP intact across offline upgrades. [Company paths](COMPANY-PREP.md) are proposed next.
+[Deeper practice](PHASE-5.md) supplies five public examples and three reserved transfer checks per skill. Let a learner compare unseen counts by subject and skill, understand the goal, practise an unresolved skill, and distinguish new and repeated questions before a mock. Use history to vary rounds. Disclose omitted subjects and short pools. Keep earlier attempts, drafts, saved answers, deadlines and XP intact across offline upgrades.
+
+## Phase 6 scope
+
+[Company paths](COMPANY-PREP.md) let students find a role, compare five or ten years of records, inspect gaps and choose an original rehearsal. Six graded drills offer an optional overall clock and draw from public skills. Ten spoken or practical exercises offer private checklists. Show a relevant next action and explain the limits of each simulation. Keep publisher links optional and online. Recover previously started work offline.
 
 Pilot criteria below also include future work. Human editorial sign-off and on-device student testing remain open.
 

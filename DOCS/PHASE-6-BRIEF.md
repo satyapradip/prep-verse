@@ -1,0 +1,19 @@
+# Phase 6 archived brief · Company and placement preparation
+
+[Phase 5 evidence](PHASE-5.md) · [Source map and gaps](COMPANY-PREP.md)
+
+~~~text
+Start Phase 6 of Prepverse in D:\Prep-verse. Act as a full-stack engineer, curriculum author, assessment specialist, product designer, offline-first architect and QA engineer. Read DOCS/NEXT-PROMPT.md completely. Follow AGENTS.md, RULES.md, MEMORY.md, PRD.md, PRODUCT.md, STACK.md, ARCHITECTURE.md, DESIGN.md, ACCEPTANCE.md, LAUNCH.md, CONTENT.md, COMPANY-PREP.md and PHASE-5.md inside DOCS. Inspect the repository and run npm.cmd run check before editing. Preserve existing user work.
+
+1. Build a free, searchable company and placement hub within the existing sage workspace. Start with TCS India NQT hiring, TCS iON NQT as a separate assessment, Infosys HackWithInfy, a large technology employer such as Amazon and a startup with public engineering guidance. Recheck primary sources. Show applicable country, role, eligibility cohort, recruitment year, round order where known, source link, evidence type and last verified date. Avoid unsupported claims about current openings, selection odds, frequency or cutoffs.
+
+2. Make a five- and ten-year historical view. Find primary or explicitly licensed papers and sample material for individual years. Clearly distinguish verified previous papers, official samples, published formats and original Prepverse simulations. Link to original publishers. Never copy banks, leak confidential content, fabricate questions from past years or imply endorsement. Show documented gaps honestly. Do not extrapolate formats between cohorts. Keep dates separate from graduation years. Keep editorial evidence local, validated and easy to update.
+
+3. Make each company path actionable. Map documented rounds to real practice, show coverage and missing components, offer a short original round with a transparent duration and scoring rule and a personalised next step. Prioritise TCS numerical, verbal and reasoning preparation, coding walkthroughs, technical explanations and behavioural or practical work samples where supported. Allow keyboard-accessible untimed rehearsal. Use private self-check rubrics for open answers. Do not execute learner code, conflate self-ratings with graded evidence or claim full exam coverage from a short rehearsal.
+
+4. Extend the bank with original transfer problems for gaps. Apply the five-public and three-reserved minimum for each new graded skill. Include hints, worked solutions, misconception feedback, trusted checks and an editorial ledger. Preserve all prior IDs, revisions, 24-hour Review, XP, challenge, guide, mock pinning, unseen selection, v1–v4 history, backup and undo. Keep external sources optional online references. No automatic third-party requests, accounts, analytics, paid APIs, private data in URLs or live test help.
+
+5. Preserve static export and offline recovery within 1,300,000 bytes and 40 starter files. Measure costs and split optional packs only if necessary. Test source validation, year gaps, filters, fresh and exhausted plans, timers, conflicts, failed writes, backup and a real interrupted Phase 5 upgrade with a pinned mock. Run npm.cmd run check, all applicable browser scripts, cold Chrome restarts with the server stopped, accessibility, mobile, print, keyboard, reduced motion, zoom and request checks. Fix failures and capture screenshots. Separate synthetic checks from human review and student evidence.
+
+Work autonomously. Ask only for genuine blockers. No public deployment, indexing or external messages. Update relevant DOCS including evidence, limitations, costs, recovery instructions and memory. Archive this brief and write the next one. After verification commit and push to satyapradip/prep-verse and verify the GitHub main commit. Show local links, screenshots, actual results, remaining source gaps, costs and recommendations. Finish with a copy-ready Phase 7 master prompt.
+~~~

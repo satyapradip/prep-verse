@@ -28,6 +28,10 @@ Compare [before](Before-sage.png) and [after](Workspace-1360.png), plus the [old
 
 The [library](Library.png) has a labelled search box, subject filter and visible count. Clearing filters restores keyboard focus. Keep [feedback](Feedback-phone.png) beside the submitted answer and other choices in an expandable section. The [dark code panel](Code-sage.png) preserves local typography. See [student styles](../app/student.css) for wrapping, focus and print behaviour.
 
+## Companies
+
+The ninth rail entry opens [a searchable directory](Company-hub.png). Smaller screens use three rows of three labelled destinations. [Mobile filters](Company-filter-phone.png) keep an explicit clear action. The [path header](Company-tcs.png) separates sourced facts from the original exercises below it. Use Mocks for scored drills, Rehearse for [ungraded checklists](Company-rehearse-phone.png), and History for the [dated source ledger](Company-history.png). Keep text labels alongside icons and set keyboard focus on the new heading.
+
 ## Mock assessment
 
 [Setup](Mock-builder.png) places the live preview alongside the subject controls. On [phones](Mock-custom-phone.png) it follows the settings. Keep the per-question practice timer outside this surface. [The exam](Mock-exam.png) uses a plain header, quiet hideable clock, native radio choices, an amber flag and a numbered map. On [phones](Mock-exam-phone.png) the map follows the question. Selection uses the same neutral treatment for every option. Display missed answers and worked explanations only in [the submitted report](Mock-report.png). Use the shared sage action token and keep animations out of timed work. Print the summary and skill evidence without solutions.
