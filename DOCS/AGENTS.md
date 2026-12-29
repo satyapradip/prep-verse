@@ -1,0 +1,27 @@
+# Contributor and agent guide
+
+Start with [Memory](MEMORY.md), [Rules](RULES.md), [Requirements](PRD.md) and [Stack](STACK.md). This file lives in DOCS at the owner's request. Tools relying on root-level instruction discovery may need an explicit reference to this file when editing app code.
+
+## Map
+
+- [app/page.tsx](../app/page.tsx) is the combined workspace. [Rounds](../components/Round.tsx), [study modes](../components/StudyModes.tsx), [workspace styles](../app/workspace.css) and [practice logic](../lib/practice.ts) implement the student flow. [The archive](../app/designs/page.tsx) lists design previews.
+- The dynamic design route in `app/[design]/page.tsx` prebuilds each concept. [Studio](../components/Studio.tsx) renders the interaction and [Artwork](../components/Artwork.tsx) contains the custom illustrations.
+- [Shared styles](../app/styles.css) and [direction styles](../app/directions.css) contain responsive rules. Keep the scopes independent while designs are under review.
+- [Student catalogue](../lib/catalogue.ts) owns stable IDs and roles. Preserve the [legacy mapping](../lib/storage.ts) and immutable revisions. The HTML demo and design archive still use [the original bank](../prototype/bank.js). [CountUp](../components/CountUp.tsx) is vendored upstream source.
+- [Challenge](../app/challenge/placement-01/Challenge.tsx) and workspace share [the study hook](../components/useStudy.ts). Reserve fresh checks before display. Never log student answers or append progress to links. [Guide](../app/sql/count-after-left-join/page.tsx) and challenge use [the same release policy](../lib/publicPages.ts). Keep release variables unset locally.
+- [Architecture](ARCHITECTURE.md) describes the intended production system. Check actual imports and the [manifest](../package.json) for what exists now.
+
+## Verification
+
+Use [the transactional adapter](../lib/database.ts) for mutations. The localStorage keys are recovery sources. [Session transitions](../lib/session.ts), [validated imports](../lib/backup.ts) and [offline downloads](../lib/offline.ts) are separate. Preserve absolute deadlines, hint use, version checks and previously opened questions. Never put student records in the starter pack.
+
+1. From the repository root run `npm.cmd run check`. Follow [Acceptance](ACCEPTANCE.md) for browser and manual cases. Use a separate browser profile for [workspace tests](../tests/workspace.js) because they change browser storage.
+2. Serve the export locally. Check desktop and mobile preview toggles, route links, timer-free answering, notes, close, retry and company selection. The [browser script](../output/playwright/designs.js) uses Playwright CLI with the static export served on 127.0.0.1 port 4382.
+3. Regenerate changed previews from the actual running app into `public/previews/` and rebuild before showing the gallery. Check the browser console and narrow-width layout.
+4. Run the [Phase 1 browser checks](../tests/phase1.js) in a disposable profile. Use [the verification record](PHASE-1.md) to repeat the export and browser checks. Verify each script's result and console.
+5. Follow [Phase 2 checks](PHASE-2.md) for the storage and continuity browser scripts and the persistent cold restart. Run the static export via the npm build script so the manifest and worker are present.
+6. Record decisions and remaining limitations in [Memory](MEMORY.md). The user chose a combined workspace. Preserve the shared interaction rules when changing an individual mode.
+
+## Milestone handoff
+
+The owner wants a copy-ready next-step master prompt at the end of every Prep-verse milestone. Keep [the current brief](NEXT-PROMPT.md) aligned with verified progress, open issues, cost constraints and acceptance checks. Ask only for information or authorisation that materially blocks the next step. A proposed future prompt is not an instruction to start that work in the current turn.

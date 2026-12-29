@@ -1,0 +1,44 @@
+# Prep-verse · Product requirements
+
+**Status** · Combined design selected. The [workspace acceptance matrix](ACCEPTANCE.md) separates implemented interactions from the fuller pilot requirements below. [Design decision](DESIGN.md) · [Learning design](PRODUCT.md).
+
+## Audience and outcome
+
+Start with college students preparing for a technical placement assessment, online coding interview or in-person explanation. A student who recognises a topic but freezes on a fresh problem needs a safe first step, targeted feedback and a second chance to apply it independently.
+
+Measure the fraction of previously missed student-skill pairs solved unaided on a fresh problem 24 hours to seven days later. Report follow-up participation alongside it. The [pilot protocol](LAUNCH.md) describes the denominator and comparison.
+
+## Phase 1 scope
+
+The [local implementation](PHASE-1.md) includes 20 prompts, a fixed guest challenge, opt-in result sharing and the printable SQL guide. A missed, assisted or late attempt starts a 24-hour review. Show the learner why it is pending. A timely independent success on a previously unopened reserved item clears it. Display repeats honestly when all checks have been used. Count only first independent delayed solves within the stated measurement window for pilot reporting. A later recovery may still help a learner.
+
+## Phase 2 scope
+
+The [local implementation](PHASE-2.md) offers a resumable set, conflict detection, backup merge with preview and undo, and optional offline starter download. Students can resume on the same browser with the original deadline. Backups move committed progress across devices. A downloaded pack includes the five current skills, challenge and SQL guide.
+
+Pilot criteria below also include future work. Human editorial sign-off and on-device student testing remain open.
+
+## Pilot acceptance criteria
+
+| Priority | User need | Acceptance check |
+| --- | --- | --- |
+| P0 | Begin quickly | A guest can select a topic or start a three-prompt session on a phone without signing in. |
+| P0 | Recover from a blank | One hint reveals a first step. A correct assisted answer never appears as independent. |
+| P0 | Understand mistakes | A wrong choice gets a short explanation and a relevant counterexample. The learner can identify why they struggled. |
+| P0 | Practise at an appropriate pace | Offer untimed by default and a configurable paced mode. Expiry keeps work and records the timed outcome separately. |
+| P0 | Revisit weak topics | A new problem checks the same skill, with a separate due check after a day. Explain why the question is due. |
+| P0 | Retain progress | Reload after a submission without double credit. Export, restore and remove local history. Download a selected pack for offline use. |
+| P0 | Prepare in person | Offer a printable sheet, spoken prompt, worked answer and rubric. Self-assessed evidence remains distinct. |
+| P1 | Target a round | Configure time, subjects and role. Display employer sources, review date, coverage and unsupported sections. |
+| P1 | Revise before an assessment | Select a short session with missed rules and one familiar example. Allow finishing early. |
+| P1 | Celebrate recovery | Award delayed independent solves. No lost progress for missing a day. Allow hiding rewards. |
+
+## Content and rollout
+
+Start with twelve skills and 48 reviewed prompts across SQL, DSA, aptitude, OS and networks, OOP and JavaScript. See [the full curriculum](PRODUCT.md) for all subject tracks. Review the prototype with five students, run a 30-student pilot, then prioritise gaps using observed confusion, errors and follow-up results.
+
+The design gallery demonstrates interaction patterns using sample metrics. It does not implement the pilot data model. The original [HTML demo](../prototype/index.html) demonstrates simple review and local XP. Neither qualifies as a production grading system.
+
+## Release boundaries
+
+Use original material, free core practice and mobile-first controls. Avoid leaked questions, live-assessment assistance, opaque readiness grades and unsourced company claims. Do not require paid model calls. Test keyboard navigation, device storage failure, mobile widths and offline resume before the pilot.

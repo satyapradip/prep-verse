@@ -1,0 +1,501 @@
+"use client";
+import { useState, useEffect, useRef } from "react";
+import {
+  Archive,
+  ArrowRight,
+  CheckCircle2,
+  Download,
+  HardDrive,
+  Upload,
+  WifiOff,
+  X,
+} from "lucide-react";
+import type { StudyControls } from "./useStudy";
+import {
+  exportJSON,
+  maxBytes,
+  mergeProgress,
+  parseBackup,
+} from "../lib/backup";
+import {
+  available,
+  installed,
+  supported,
+  download,
+  remove,
+  type Pack,
+} from "../lib/offline";
+import { challengePath } from "../lib/share";
+import { xp, type State } from "../lib/practice";
+
+function Export({ state }: { state: State }) {
+  const [error, tell] = useState(false);
+  function save() {
+    try {
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(
+        new Blob([exportJSON(state)], { type: "application/json" }),
+      );
+      link.href = url;
+      link.download =
+        "prepverse-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch {
+      tell(true);
+    }
+  }
+  return (
+    <>
+      <button className="quiet row" onClick={save}>
+        <Download size={16} />
+        Export JSON
+      </button>
+      {error && (
+        <p role="alert">Download unavailable. Check browser permissions.</p>
+      )}
+    </>
+  );
+}
+
+export function Continuity({
+  study,
+  challenge = false,
+}: {
+  study: StudyControls;
+  challenge?: boolean;
+}) {
+  const {
+    session: s,
+    expired,
+    active,
+    busy,
+    stale,
+    message,
+    status,
+    refresh,
+    discard,
+    step,
+  } = study;
+  const [now, tick] = useState(0);
+  useEffect(() => {
+    if (!s || active || expired) return;
+    tick(Date.now());
+    const timer = setInterval(() => tick(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [s, active, expired]);
+  const temporary = status === "temporary";
+  const wrongRoute = s && s.challenge !== challenge;
+  return (
+    <>
+      {(stale || message || temporary) && (
+        <div role="alert" className="warning deviceWarning">
+          {temporary &&
+            "Temporary session. Progress here will be lost on reload. "}
+          {stale
+            ? "Another tab changed progress. Refresh before continuing or taking over."
+            : message}
+          <div className="row">
+            <button
+              disabled={busy}
+              onClick={() => {
+                if (
+                  !temporary ||
+                  confirm(
+                    "Reload saved progress and leave this temporary session?",
+                  )
+                )
+                  void refresh();
+              }}
+            >
+              Refresh progress
+            </button>
+            {message && !stale && <Export state={study.state} />}
+          </div>
+        </div>
+      )}
+      {!active && s && !stale && (
+        <section className="resumeCard">
+          <div>
+            <span className="eyebrow">Saved on this browser</span>
+            <h2>
+              {expired
+                ? "This set uses invalid or expired content"
+                : s.title +
+                  " · Question " +
+                  (s.index + 1) +
+                  " of " +
+                  s.plan.length}
+            </h2>
+            <p>
+              {expired ? (
+                "Discard this set to continue. Your valid history will stay here."
+              ) : (
+                <>
+                  {s.results.length > s.index
+                    ? "Answer saved."
+                    : s.deadline
+                      ? now >= s.deadline
+                        ? "Time’s up. You can still finish."
+                        : "Timer continues · due " +
+                          new Date(s.deadline).toLocaleString() +
+                          "."
+                      : "Untimed."}{" "}
+                  {s.helped && "Hint used. "}Resuming takes over from other
+                  tabs.
+                  {now > 0 &&
+                    now < s.lastAt &&
+                    " Your clock moved backwards. Correct it before resuming."}
+                </>
+              )}
+            </p>
+          </div>
+          <div className="row">
+            {!expired &&
+              (wrongRoute ? (
+                <a className="cta" href={s.challenge ? challengePath : "/"}>
+                  Open saved set
+                </a>
+              ) : (
+                <button
+                  className="cta"
+                  disabled={busy}
+                  onClick={() => step({ type: "resume" })}
+                >
+                  Resume set <ArrowRight size={16} />
+                </button>
+              ))}
+            <button
+              disabled={busy}
+              onClick={() => {
+                if (
+                  confirm(
+                    "Discard this set? Submitted answers and opened checks will stay recorded.",
+                  )
+                )
+                  void discard();
+              }}
+            >
+              Discard set
+            </button>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+function Starter() {
+  const [pack, offer] = useState<Pack | null>(null);
+  const [saved, ready] = useState<Pack | null>(null);
+  const [busy, lock] = useState(true);
+  const [error, warn] = useState("");
+  const [progress, count] = useState(0);
+  const [broken, repair] = useState(false);
+  const canUse = supported();
+  async function inspect() {
+    lock(true);
+    warn("");
+    count(0);
+    try {
+      try {
+        ready(await installed());
+        repair(false);
+      } catch {
+        ready(null);
+        repair(true);
+      }
+      if (navigator.onLine) offer(await available());
+      else offer(null);
+    } catch {
+      offer(null);
+      warn("Connect to check for a new version.");
+    } finally {
+      lock(false);
+    }
+  }
+  useEffect(() => {
+    if (canUse) void inspect();
+  }, [canUse]);
+  async function change(deleting: boolean) {
+    lock(true);
+    warn("");
+    count(0);
+    try {
+      if (deleting) {
+        await remove();
+        ready(null);
+      } else if (pack) ready(await download(pack, count));
+      repair(false);
+    } catch {
+      warn(
+        deleting
+          ? "Removal failed. Retry when browser storage is available."
+          : "Download failed. Check space and connection, then retry. Any working copy stays active.",
+      );
+    } finally {
+      lock(false);
+    }
+  }
+  const label = (p: Pack) =>
+    Math.ceil(p.size / 1024) +
+    " KiB · " +
+    p.files.length +
+    " files · v" +
+    p.version;
+  return (
+    <section>
+      <h3 className="row">
+        <WifiOff size={19} />
+        Offline starter
+      </h3>
+      <p>
+        Keep all five skills, the placement challenge and the SQL guide on this
+        device. Removing the pack keeps your progress.
+      </p>
+      {canUse ? (
+        <>
+          <div className="packInfo" role="status">
+            {saved ? (
+              <>
+                <strong className="row">
+                  <CheckCircle2 size={16} />
+                  Ready offline
+                </strong>
+                {label(saved)}
+              </>
+            ) : broken ? (
+              "Offline copy incomplete. Download again to repair."
+            ) : busy ? (
+              "Checking files…"
+            ) : (
+              "No offline copy"
+            )}
+            {pack && pack.version !== saved?.version && (
+              <p>
+                {saved ? "Update available" : "Download"} · {label(pack)}
+              </p>
+            )}
+            {busy && progress > 0 && (
+              <p>
+                Checking file {progress} of {pack?.files.length}
+              </p>
+            )}
+            {error && <p>{error}</p>}
+          </div>
+          <div className="row">
+            {pack && (
+              <button
+                className="cta"
+                disabled={busy}
+                onClick={() => change(false)}
+              >
+                {error
+                  ? "Retry download"
+                  : saved
+                    ? "Update pack"
+                    : "Download pack"}
+              </button>
+            )}
+            <button className="quiet" disabled={busy} onClick={inspect}>
+              {pack ? "Check for updates" : "Retry check"}
+            </button>
+            {(saved || broken) && (
+              <button disabled={busy} onClick={() => change(true)}>
+                Remove pack
+              </button>
+            )}
+          </div>
+        </>
+      ) : (
+        <p>
+          Offline downloads require a static build on HTTPS or localhost, with
+          service workers, cache storage and browser locks enabled.
+        </p>
+      )}
+    </section>
+  );
+}
+function Backups({ study }: { study: StudyControls }) {
+  const { state, status, rollback, busy, session, stale } = study;
+  const input = useRef<HTMLInputElement>(null);
+  const [incoming, preview] = useState<{ source: State; merged: State } | null>(
+    null,
+  );
+  const [message, tell] = useState("");
+  const [reading, read] = useState(false);
+  async function select(file: File) {
+    read(true);
+    preview(null);
+    tell("");
+    try {
+      if (file.size > maxBytes) throw Error("File exceeds 500 KiB.");
+      const source = parseBackup(await file.text());
+      const merged = mergeProgress(state, source);
+      if (JSON.stringify(merged) === JSON.stringify(state))
+        tell("This progress is already saved.");
+      else preview({ source, merged });
+    } catch (e) {
+      tell(
+        (e instanceof Error && e.message.startsWith("Conflicting")
+          ? "Conflicting attempts."
+          : file.size > maxBytes
+            ? "File exceeds 500 KiB."
+            : "Invalid or incompatible backup.") + " No changes made.",
+      );
+    } finally {
+      read(false);
+    }
+  }
+  return (
+    <section>
+      <h3 className="row">
+        <Archive size={19} />
+        Private backup
+      </h3>
+      <p>
+        Save your target, last 500 attempts, review queue and opened questions.
+        Open sets and offline files stay on this device. JSON is readable by
+        anyone with the file. Keep it private.
+      </p>
+      <div className="row">
+        <Export state={state} />
+        <input
+          type="file"
+          aria-label="Choose backup"
+          hidden
+          ref={input}
+          accept=".json,application/json"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (file) void select(file);
+          }}
+        />
+        <button
+          className="quiet row"
+          disabled={busy || reading || !!session || stale || status !== "local"}
+          onClick={() => input.current?.click()}
+        >
+          <Upload size={16} />
+          Import JSON
+        </button>
+        {rollback && (
+          <button
+            disabled={busy || stale}
+            onClick={async () => {
+              if (
+                confirm(
+                  "Undo the last restore? All previously opened checks will stay marked as seen.",
+                ) &&
+                (await study.undo())
+              ) {
+                preview(null);
+                tell("Restore undone.");
+              }
+            }}
+          >
+            Undo restore
+          </button>
+        )}
+      </div>
+      {session && <p>Finish or discard the saved set before importing.</p>}
+      {incoming && (
+        <div className="packInfo">
+          <strong>Restore preview</strong>
+          <p>
+            Merge {incoming.source.attempts.length} incoming{" "}
+            {incoming.source.attempts.length === 1 ? "attempt" : "attempts"}{" "}
+            with {state.attempts.length} saved here. Keep the latest 500 unique
+            attempts and all opened checks. Use the backup target.
+          </p>
+          <p>
+            After restore · {incoming.merged.track} ·{" "}
+            {incoming.merged.attempts.length}{" "}
+            {incoming.merged.attempts.length === 1 ? "attempt" : "attempts"} ·{" "}
+            {xp(incoming.merged.attempts)} XP · {incoming.merged.pending.length}{" "}
+            {incoming.merged.pending.length === 1 ? "review" : "reviews"}
+          </p>
+          <p>
+            Undo is available until you start a set, change target, restore
+            again or reset.
+          </p>
+          <div className="row">
+            <button
+              className="cta"
+              disabled={stale || busy}
+              onClick={async () => {
+                if (await study.restore(incoming.source)) {
+                  preview(null);
+                  tell("Progress restored.");
+                } else tell("Restore failed. Refresh and check your storage.");
+              }}
+            >
+              Confirm restore
+            </button>
+            <button
+              disabled={busy}
+              onClick={() => {
+                preview(null);
+                tell("Restore cancelled.");
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+      <p role="status">{reading ? "Validating backup…" : message}</p>
+    </section>
+  );
+}
+export function Device({ study }: { study: StudyControls }) {
+  const modal = useRef<HTMLDialogElement>(null);
+  const [opened, show] = useState(false);
+  return (
+    <>
+      <button
+        className="deviceButton row"
+        onClick={() => {
+          show(true);
+          modal.current?.showModal();
+        }}
+      >
+        <HardDrive size={16} />
+        Offline & backup
+      </button>
+      <dialog
+        className="deviceModal"
+        aria-labelledby="device-title"
+        ref={modal}
+        onClose={() => show(false)}
+      >
+        <div className="between">
+          <h2 id="device-title">On this device</h2>
+          <button
+            aria-label="Close device settings"
+            onClick={() => modal.current?.close()}
+          >
+            <X />
+          </button>
+        </div>
+        <p>
+          Clearing site data or private browsing can erase progress. Back up
+          before switching devices.
+        </p>
+        {study.stale && (
+          <p role="alert">
+            Another tab changed your progress. Close this panel and refresh
+            progress.
+          </p>
+        )}
+        {opened && (
+          <>
+            <Starter />
+            <Backups study={study} />
+          </>
+        )}
+      </dialog>
+    </>
+  );
+}

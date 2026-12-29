@@ -1,0 +1,51 @@
+# Project rules
+
+## Learning experience
+
+- Start with a usable exercise. Make setup optional. Show one clear action when a learner gets stuck.
+- Preserve the first outcome. Separate hints, independent answers, timeouts and self-reports. Never turn practice metrics into a hiring prediction.
+- Keep sample metrics labelled and isolated from learner history. Do not infer a medical condition from timing or mistakes.
+- Annotate the source, role, cohort, region and review date for company claims. Label editorial simulations. Keep job descriptions and private notes local by default.
+
+## Design and content
+
+- The selected design combines all five concepts. Give each task a clear entry in one workspace. Preserve the comparison gallery separately at `/designs/`. See [visibility and acceptance checks](ACCEPTANCE.md).
+- Support keyboard focus, readable contrast, zoom and reduced motion. Keep animation out of timed questions. Test at phone, tablet and desktop widths.
+- Write original questions with verified keys, explanations and meaningful variants. Include a correction path. Keep the licenses for third-party code.
+- Treat released item IDs as permanent. Require fixtures or reviewed reasoning for each key. Record technical checks separately from human approval. Preserve history when correcting content. Never put reserved questions in public sets, guides, notes or challenge metadata.
+- Require a deliberate action for sharing. Default to a fixed public URL. Require separate consent for a score. Keep answer choices, identifiers, target and history local. Keep local builds and unapproved pages noindex.
+
+## Engineering and cost
+
+- Default to static output, local assets and user-controlled data. Keep secrets out of client code and published files.
+- Keep the practice and scheduling logic testable without the UI. Use clear types for new data contracts.
+- Commit exposure before display. Save hint use and choices before showing success. Store the original deadline and first submission. A refresh, takeover, backup merge or undo must never make a seen check fresh again.
+- Compare the current profile token inside every write transaction. Keep a failed operation retryable. Validate backups and show a preview before explicit confirmation. Check restoration against corrupt, concurrent and repeated imports.
+- Offer offline installation only on request. Verify the full allowlisted pack before switching versions. Keep caches independent of personal history. Test a stopped server and a cold profile restart after worker changes.
+- Keep project-authored Markdown in `DOCS/`. Keep app code, package manifests, build output and tooling configuration in their required locations.
+- Review separately billed services and the account plan before deployment. The design review requires no external deployment or paid API.
+- Make changes against the current workspace. Preserve unrelated work. Run type checks and a production build, then verify the affected behavior in a browser.
+
+## Coding standards
+
+Apply the checks relevant to the change. Document exceptions, their impact and the test or follow-up needed. A passing build alone cannot establish that a student can finish the task.
+
+| Standard | Required practice | Evidence before calling work complete |
+| --- | --- | --- |
+| Completeness | Trace every visible action from entry to result and back. Include first use, empty, loading, success, failure, retry and exit where applicable. Remove dead controls, silent failures, unfinished branches and unlabeled sample metrics. | Acceptance case for each changed flow, including one failure or boundary case. Clearly list any remaining scope. |
+| Correctness | Use strict types, stable IDs and explicit input contracts. Derive displayed totals from stored results. Preserve first submissions, deduplicate retries, compute timers from timestamps and keep self-assessment separate. | Unit tests for normal, repeated, invalid and boundary inputs. Grading changes need independently checked examples and expected results. |
+| Scalability | Bound collection reads, writes, DOM rows and memory. Specify what happens at the limit. Index common lookups before expanding the bank. Batch sync, paginate long lists and lazy-load expensive runtimes. Avoid fetching an entire bank for one prompt. | Test an empty set and the supported upper bound. For larger features report data size, requests and measured time on a named device or browser before raising limits. |
+| Security | Validate shape, allowed values, length and version at every trust boundary. Treat browser data, URL parameters and imported decks as untrusted. Render text safely. Never evaluate learner code in the app origin. Keep credentials out of the browser, repository, output and logs. | Exercise malformed and oversized data, denied access and failed writes. For future cloud access check owner, other user and anonymous access on every operation. |
+| Privacy and data integrity | Collect only fields needed for study. Explain storage scope and retention. Confirm destructive resets. Avoid overwriting unreadable data. Version migrations, test restore and handle quota failures visibly. | Reload after submission, simulate storage failure, test reset cancellation and verify sample records never reach student stats. |
+| Reliability | Make retries idempotent. Clean up listeners, timers and pending work. Disable duplicate actions in flight. Preserve committed results when navigating away. Use actionable errors. | Test rapid submission, interruption and return. Report concurrency limitations. |
+| Accessibility and visibility | Use semantic headings, keyboard-operable controls, visible focus, text labels for status and accessible names for icon actions. Keep the next action discoverable on small screens. Avoid motion during timed work and respect reduced motion. | Inspect both narrow and wide layouts, keyboard order, zoom and contrast. Announce feedback once, never every timer tick. |
+| Maintainability | Isolate scoring, scheduling and validation from presentation. Reuse shared controls and tokens when behavior matches. Prefer small typed modules. Explain non-obvious constraints. Avoid untracked dependencies and broad type suppressions. | Review the diff, remove unused imports, keep the lockfile current and update affected docs and tests in the same change. |
+| Performance and cost | Keep the student path usable without accounts, paid AI or background polling for remote data. Measure new bundles and network calls. Check free-plan headroom before deploying. | Verify static export, inspect the browser network log and document added recurring charges or hosting limits before rollout. |
+
+## Definition of done
+
+1. Define the student outcome, entry point and visible feedback. Link each requirement to a test or a repeatable manual check in [Acceptance](ACCEPTANCE.md).
+2. Implement the complete vertical flow. Preserve unrelated features, original content attribution and local data compatibility. Add a regression test for any corrected defect.
+3. Run `npm run check` from the root with Node 24. This runs unit tests, TypeScript, the Next.js static build and metadata checks on the export. Run the affected browser checks separately on the exported site.
+4. Review any new dependency for necessity, provenance, license, bundle cost and security advisories. Before public release review the resolved dependency tree and remediate or document outstanding risks. Never apply a breaking dependency upgrade blindly.
+5. Record what passed, what was skipped and why, any remaining user-visible limitations and the rollback path. If a required acceptance case fails, keep that feature out of the release until corrected or explicitly scoped down.

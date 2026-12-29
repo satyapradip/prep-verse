@@ -1,0 +1,59 @@
+# Student workspace acceptance checks
+
+[Rules](RULES.md) · [Pilot requirements](PRD.md) · [Current design](DESIGN.md)
+
+Use an isolated browser profile and the production export. Keep the original gallery and HTML demo outside the test profile. The checks below cover the current 20-question version. A pilot requirement stays open until all of its conditions are met.
+
+| ID | Entry point and visibility | Observable acceptance condition | Evidence |
+| --- | --- | --- | --- |
+| W01 | Today opens directly at / | No account prompt. The current three subjects, timer setting, start button, plan, weekly answers and review count are visible. A new student starts with zero answers and XP. | Browser, desktop and phone screenshots |
+| W02 | Practice and Today | Choose one question or a three-question mix. Check is disabled until selection. Submission locks the answer, shows the key and explanation, and leads to a finite summary. Exit returns to the previous section. | Browser and manual keyboard pass |
+| W03 | Code lab | Select SQL, JavaScript or DSA. The exercise displays code when supplied and labelled choices beside it on desktop. On narrow screens the content stacks without clipping. No execution or editor is implied. | Browser and visual check |
+| W04 | Recall and Notes | Reveal and hide a spoken answer. Moving to another card resets the reveal. Notes list missed skills first. Print preview excludes navigation and buttons. Spoken answers do not change automatic scores. | Browser plus print preview |
+| W05 | Sprints | Start the three-prompt challenge or one of three topics. Use the same scoring and review rules as daily practice. XP is capped at ten per example in retained history. | Browser and unit tests |
+| W06 | Planner | Choose General, TCS or Amazon and any of seven dates. Display an unofficial plan. Save the target across reloads. After the first attempt the base plan rotates by local date. A due review can take priority today. | Browser and unit tests |
+| W07 | Review | A hint, wrong answer or timeout creates a review. Show every applicable reason, the next due time and an early practice action. Only a timely, independent first submission on an unopened reserved check at least 24 hours later clears the topic. Opening consumes the example even on abandonment. Label exhausted repeats. | Browser with simulated elapsed time and unit tests |
+| W08 | Time per question | Untimed by default. Select 60 or 90 seconds before a set. At zero the question remains answerable. The original elapsed outcome survives late submission. | Browser with simulated timeout |
+| W09 | Storage status and reset | After reload, previously submitted outcomes remain. Corrupt data gives a temporary-session warning and is preserved. Cancelled reset keeps data. Confirmed reset clears the guest profile and both migration keys. Unrelated keys and offline files remain. | Browser, reset and unit tests |
+| W10 | Navigation and layout | Each section is reachable by keyboard. Focus is visible. At 320, 390, 768, 1024 and 1360 CSS pixels, inspect layouts and verify no horizontal page overflow. Check zoom and reduced motion separately. | Automated width checks plus manual inspection |
+| W11 | Data boundaries | After 501 attempts keep the most recent 500. Reject an invalid target, repeated ID, malformed JSON and oversized payload. A duplicate event cannot award points twice. Pending reviews and exposure persist beyond the window. | Unit tests |
+| P01 | Content and upgrades | Four examples per skill, two reserved. Repeated v1 migration preserves retained attempts, target, XP, pending state and original bytes. Broken or future data is preserved. | [Content](../tests/content.test.mts) and [engine](../tests/practice.test.mts) |
+| P02 | Sprints and direct challenge link | Fixed SQL, aptitude and DSA order. Timer optional. Results show three squares. Copy sends only the URL unless the score is selected. Blocked clipboard offers plain text. Cancellation sends nothing. A new profile receives the same round and no history. | [Browser](../tests/phase1.js) and [policy](../tests/public.test.mts) |
+| P03 | Notes and direct SQL link | View the answer, row trace, query, mistake, printable takeaway and practice link without JS. With JS change Pine to three tickets and check both counts. | Browser, print emulation and SQLite |
+| P04 | Discovery | Preview has no approved URLs. A production fixture indexes only the allowed guide and challenge. Every other HTML file stays noindex. | [Export](../tests/export.mjs) and [evidence](PHASE-1.md) |
+
+## Phase 2 acceptance
+
+| ID | Path | Expected result | Evidence |
+| --- | --- | --- | --- |
+| C01 | First load | Migrate v1 or v2 once. Keep recovery bytes. Survive interruption. Preserve corrupt and future data. | [Migration](../tests/phase1.js), [continuity](../tests/phase2.js), [storage](../tests/storage.js) |
+| C02 | Two tabs | One concurrent start succeeds. A takeover invalidates the other tab. A stale write fails without BroadcastChannel. Reset cannot be undone by stale state. | Continuity and storage |
+| C03 | Resume later or reopen browser | Preserve question, revision, choice, hint, deadline, first outcome and next question. Explain a backwards clock. Discard never makes a seen item fresh. | [Transitions](../tests/continuity.test.mts), continuity and storage |
+| C04 | Offline & backup | Validate, preview, confirm, cancel, merge and undo a private export in a second clean profile. Reject malformed, oversized and conflicting imports. Failed writes leave previous state. | Transitions and continuity |
+| C05 | Download pack | Show version, bytes and readiness. Reject a damaged update. After browser restart with the server stopped, resume a round, open the guide and challenge, remove files and verify Review. | [Persistent browser](../tests/offline.cjs) |
+| C06 | Static build | Validate all file digests, URLs, overall size, metadata and sitemap. Keep the developer server free of generated workers. | [Export](../tests/export.mjs) and [Phase 2 record](PHASE-2.md) |
+
+See [Phase 2 evidence](PHASE-2.md) for the current test run and reproduction steps.
+
+## Run and inspect
+
+1. Use Node 24. Run `npm run check` at the root. Verify the unit suite, typecheck and static export complete. The test suite uses Node's TypeScript stripping support.
+2. Serve `out/` on loopback port 4382, for example with `npm start -- -l tcp://127.0.0.1:4382`. Use an isolated Playwright CLI session. [Workspace checks](../tests/workspace.js) clear and replace the study key in that test session. Never run them in a student's personal profile.
+3. With Playwright CLI open a blank page, then run `playwright-cli run-code --filename=tests/workspace.js`. Inspect the returned PASS or errors. The script captures the desktop and phone home screens in DOCS. A CLI process exit alone is insufficient. Use [the gallery checks](../output/playwright/gallery.js) for comparison-page changes.
+4. For manual review, use Tab, Shift+Tab, Enter and Space. Inspect focus after switching sections and after grading. At 200% zoom check form labels, the answer key, timer and actions. Inspect printed notes. Try a denied storage write and a cancelled reset. Record browser version, viewport and failures with the release.
+5. If the new workspace regresses, restore the last known-good static artifact. Keep local data intact. Older gallery builds ignore the study key. Do not downgrade a stored schema in place.
+
+## Phase 1 verification record · 29 December 2026
+
+- 15 Node tests, TypeScript and the static export passed. The unit suite includes the 500-record cap, repeated IDs, simultaneous late and assisted outcomes, and next-day scheduling.
+- [Workspace checks](../tests/workspace.js) passed in headless Chrome on loopback. The run exercised all eight sections, reloaded progress, simulated expiry and a 24-hour delayed review, and checked the dashboard at five widths. The follow-up used a simulated clock. These checks do not establish learning outcomes.
+- [Access checks](../tests/access.js) passed using the same isolated session after the workspace test. They checked keyboard selection, reduced-motion mode, print visibility for all five notes, cancellation and confirmation of reset, and a simulated quota error. Run with `playwright-cli run-code --filename=tests/access.js` only on a disposable profile. This script confirms a reset.
+- The gallery navigation and preview toggle checks passed. The offline 21st.dev check of 11 UI files returned 24 colour findings. The existing palette remains. See [Phase 1](PHASE-1.md) for the new page checks and screenshots.
+- [Desktop capture](Workspace-1360.png) and [phone capture](Workspace-390.png) show an empty profile. Testing used simulated viewport widths, without physical devices or a full accessibility audit.
+
+## Still required before the wider pilot
+
+- Independent content review and additional reserved variants. Each skill currently has two unseen delayed checks per browser profile.
+- Test the Phase 2 continuity features on physical devices, including eviction, private browsing, interrupted upgrades and browser-specific storage restrictions.
+- Device and keyboard testing with students, contrast and assistive-technology review, and validation of the company-specific material.
+- Verify dependency advisories, hosting allowance, cache policies and rollback on a private deployment preview.

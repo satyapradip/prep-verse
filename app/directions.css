@@ -1,0 +1,628 @@
+/* Grove */
+.grove {
+  --accent: #235542;
+  --ink: #1d3e34;
+  --sub: #5c6c61;
+  --line: #dadfd3;
+  --light: #f1f5ec;
+  background: #f6f6ea;
+}
+.hills {
+  position: absolute;
+  width: 100%;
+  height: 66%;
+  bottom: 0;
+  z-index: -1;
+}
+.groveMain header button,
+.planner header button {
+  font-size: 15px;
+}
+.grove .logo,
+.deck h1,
+.deck h2 {
+  font-family: var(--serif);
+}
+.deck {
+  margin: auto;
+  padding: 3vh 0 8vh;
+  width: min(100%, 630px);
+  text-align: center;
+}
+.deck .eyebrow {
+  justify-content: center;
+  letter-spacing: 0.2em;
+}
+.deck h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 450;
+  margin: 14px 0 34px;
+}
+.deck article {
+  position: relative;
+  padding: 33px 40px 42px;
+  background: #fffef8;
+  border-radius: 20px;
+  box-shadow:
+    0 15px 60px #23443018,
+    0 0 0 1px #4d503319;
+}
+.deck article .between {
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  text-align: left;
+}
+.deck h2 {
+  font-size: clamp(23px, 2.25vw, 32px);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-weight: 450;
+  min-height: 123px;
+  display: grid;
+  align-items: center;
+  margin: 20px auto 14px;
+}
+.deck p {
+  font-size: 15px;
+}
+.deck .cta {
+  border-radius: 35px;
+  margin-top: 30px;
+}
+.controls {
+  margin: 24px auto 0;
+  width: min(100%, 256px);
+  background: #fffef8;
+  border-radius: 60px;
+  padding: 6px;
+}
+.controls button {
+  width: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.controls i {
+  width: 7px;
+  height: 7px;
+  background: #cdd4c1;
+  border-radius: 10px;
+}
+.controls i.active {
+  background: var(--accent);
+  width: 20px;
+}
+/* Sprint Club */
+.sprint {
+  --ink: #201d19;
+  --accent: #211f1c;
+  --light: #fff5bc;
+  --sub: #584f45;
+  --line: #cdc4b5;
+  background: #fff9ec;
+}
+.club {
+  max-width: 1050px;
+  padding-bottom: 55px;
+}
+.club header > .row {
+  gap: 24px;
+}
+.club .xp {
+  color: var(--ink);
+  border: 2px solid;
+  background: #ffdb47;
+}
+.club .xp svg {
+  color: inherit;
+}
+.billboard,
+.challenges button {
+  border: 2.5px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 5px 6px var(--ink);
+}
+.billboard {
+  background: #ff764d;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 21px 34px 21px 5%;
+  margin: 14px 0 46px;
+}
+.mascot {
+  width: 35%;
+}
+.club h1,
+.club h2,
+.challenges strong {
+  font-family: var(--display);
+  font-weight: 700;
+}
+.club h1 {
+  font-size: clamp(45px, 5.4vw, 78px);
+  letter-spacing: -0.075em;
+  margin: 11px 0 5px;
+}
+.club h1 em {
+  font-family: var(--serif);
+  font-weight: 800;
+}
+.billboard p {
+  color: var(--ink);
+  font-weight: 550;
+}
+.billboard .cta {
+  margin-top: 28px;
+  font-size: 16px;
+  border-radius: 50px;
+}
+.challenges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 22px;
+}
+.challenges button {
+  text-align: left;
+  padding: 24px;
+  font-size: 15px;
+  background: #ffde55;
+  border-radius: 18px;
+}
+.challenges button:nth-child(2) {
+  background: #bba1ff;
+}
+.challenges button:nth-child(3) {
+  background: #8de5bc;
+}
+.challenges strong {
+  display: block;
+  font-size: 26px;
+  letter-spacing: -0.05em;
+  margin: 23px 0 3px;
+}
+/* Agenda */
+.agenda {
+  --ink: #112947;
+  --sub: #59708a;
+  --accent: #1356db;
+  --line: #e0e8f1;
+  --light: #eef5ff;
+  background: #f5f9fc;
+}
+.planner {
+  max-width: 1030px;
+  padding-bottom: 45px;
+}
+.planner header {
+  border-bottom: 1px solid var(--line);
+}
+.planner header button {
+  color: var(--accent);
+}
+.planHead {
+  margin: 36px 0 26px;
+}
+.planHead span {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.planHead label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.planHead select {
+  display: block;
+  border: 1px solid #c4d3e5;
+  background: white;
+  padding: 10px 14px;
+  width: 180px;
+  color: var(--ink);
+  font-size: 16px;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+}
+.week button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 14px;
+  padding: 16px 0;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--sub);
+}
+.week b {
+  font-size: 26px;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+.week i {
+  width: 6px;
+  height: 6px;
+  border-radius: 4px;
+  background: #8eafe5;
+}
+.week button[aria-pressed="true"] {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 6px 15px #1356db31;
+}
+.week [aria-pressed="true"] b {
+  color: white;
+}
+.week [aria-pressed="true"] i {
+  background: white;
+}
+.planGrid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  margin-top: 25px;
+  gap: 23px;
+}
+.planGrid section {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 30px;
+  border-radius: 20px;
+}
+.planGrid .between span {
+  font-size: 14px;
+  color: var(--sub);
+}
+.planGrid h2 {
+  font-size: 24px;
+}
+.planGrid .blue {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #103979;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+.blue:before {
+  content: "";
+  position: absolute;
+  height: 260px;
+  width: 260px;
+  right: -155px;
+  bottom: -65px;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 8px,
+    #78bdea40 9px 10px
+  );
+  z-index: -1;
+}
+.blue h2 {
+  margin: 22px 0 10px;
+  font-size: 30px;
+}
+.blue p,
+.blue small {
+  color: #d5e7ff;
+}
+.blue .cta {
+  color: #133d81;
+}
+.blue small {
+  font-size: 12px;
+  margin-top: 16px;
+}
+@media (max-width: 1080px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+  .dashboard aside {
+    padding: 14px 4%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .side {
+    display: flex;
+    margin: 0;
+    gap: 2px;
+  }
+  .side > * {
+    padding: 0 10px;
+    gap: 6px !important;
+  }
+  .dashboard .profile,
+  .switch small {
+    display: none;
+  }
+  .dashboard main {
+    padding-top: 12px;
+  }
+  .orbitGrid {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .dashboard aside {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dashboard .logo {
+    padding: 0;
+  }
+  .shell .exercise {
+    grid-template-columns: 1fr;
+  }
+  .shell .prompt {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .shell .exercise > div {
+    padding: 22px;
+  }
+  .planGrid {
+    grid-template-columns: 1fr;
+  }
+  .challenges {
+    gap: 14px;
+  }
+  .challenges button {
+    padding: 16px;
+  }
+  .challenges strong {
+    font-size: 21px;
+  }
+  .orbitGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .banner,
+  .orbitGrid section:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .orbitGrid section:nth-child(3) {
+    grid-row: 2;
+  }
+  .art {
+    width: 43%;
+    right: 0;
+  }
+}
+@media (max-width: 720px) {
+  .switch a span {
+    display: none;
+  }
+  .switch a {
+    padding: 0;
+    min-width: 39px;
+    justify-content: center;
+    height: 39px;
+  }
+  .switch {
+    gap: 7px;
+  }
+  header {
+    min-height: 74px;
+  }
+  .logo {
+    font-size: 21px;
+    gap: 4px;
+  }
+  .logo svg {
+    width: 23px;
+  }
+  .galleryGrid,
+  .challenges,
+  .orbitGrid {
+    grid-template-columns: 1fr;
+  }
+  .galleryGrid h2 {
+    font-size: 20px;
+  }
+  .gallery {
+    padding-top: 18px;
+  }
+  .gallery h1 {
+    margin-top: 25px;
+  }
+  .dashboard aside {
+    padding-bottom: 3px;
+  }
+  .side {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .side > * {
+    display: flex;
+    flex-direction: column;
+    gap: 1px !important;
+    font-size: 12px;
+    justify-content: center;
+    padding: 4px 6px;
+    min-height: 52px;
+  }
+  .dashboard header {
+    flex-wrap: wrap;
+    margin: 10px auto 20px;
+  }
+  .dashboard header p {
+    font-size: 14px;
+  }
+  .dashboard h1 {
+    font-size: 23px;
+  }
+  .xp {
+    padding: 5px 9px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .banner {
+    padding: 23px;
+    min-height: 220px;
+  }
+  .banner p {
+    width: 62%;
+    font-size: 14px;
+  }
+  .banner h2 {
+    margin-top: 14px;
+    width: 64%;
+  }
+  .art {
+    width: 50%;
+    right: -6%;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .task {
+    font-size: 15px;
+    gap: 9px;
+  }
+  .task small {
+    font-size: 12px;
+  }
+  .tile {
+    width: 37px;
+    height: 37px;
+  }
+  .shell header > div {
+    display: none;
+  }
+  .labHeading {
+    margin: 18px 0;
+  }
+  .shell h1 {
+    font-size: 26px;
+  }
+  .shell .exercise > div {
+    padding: 18px;
+  }
+  pre {
+    font-size: 13px;
+    padding: 14px 10px;
+  }
+  .line {
+    gap: 7px;
+  }
+  .exercise h2 {
+    font-size: 20px;
+  }
+  .eyebrow {
+    font-size: 11px;
+  }
+  .deck article {
+    padding: 24px 20px 32px;
+  }
+  .deck h1 {
+    margin-bottom: 24px;
+  }
+  .deck h2 {
+    min-height: 128px;
+  }
+  .deck article .between span:last-child {
+    white-space: nowrap;
+  }
+  .groveMain header button,
+  .planner header button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .club header > .row {
+    font-size: 12px;
+    gap: 9px;
+  }
+  .club header .row {
+    gap: 5px;
+  }
+  .club header .row svg {
+    width: 15px;
+  }
+  .billboard {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 12px 16px 26px;
+    margin: 7px auto 32px;
+  }
+  .mascot {
+    width: 165px;
+  }
+  .billboard .eyebrow {
+    justify-content: center;
+  }
+  .billboard h1 {
+    font-size: clamp(34px, 10vw, 52px);
+  }
+  .billboard p {
+    font-size: 15px;
+  }
+  .billboard .cta {
+    margin-top: 17px;
+  }
+  .challenges {
+    gap: 18px;
+  }
+  .challenges strong {
+    margin-top: 10px;
+  }
+  .planHead {
+    margin: 24px 0;
+    flex-wrap: wrap;
+  }
+  .planHead select {
+    width: 120px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .planHead h1 {
+    font-size: 27px;
+  }
+  .week {
+    gap: 4px;
+  }
+  .week button {
+    padding: 10px 0;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+  .week b {
+    font-size: 18px;
+  }
+  .planGrid section {
+    padding: 18px;
+  }
+  .planGrid h2 {
+    font-size: 20px;
+  }
+  .planGrid .between {
+    flex-wrap: wrap;
+  }
+  dialog {
+    padding: 18px;
+  }
+  .responses .cta {
+    padding: 0 14px;
+    gap: 7px;
+  }
+}
+@media (max-width: 420px) {
+  .club header > .row > .row:last-child,
+  .dashboard header .xp {
+    display: none;
+  }
+  .dashboard .side > * {
+    font-size: 11px;
+    padding: 4px;
+  }
+}

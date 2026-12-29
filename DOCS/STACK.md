@@ -1,0 +1,42 @@
+# Frontend decision · 29 December 2026
+
+**Use Next.js App Router, React, strict TypeScript and static export.** This replaces the original Astro proposal. The user prefers Next.js, the selected components are React-based, and [Next.js static export](https://nextjs.org/docs/app/guides/static-exports) lets us serve a prebuilt file for every public route. The practice screen can still use browser state. A server is unnecessary for this design review.
+
+| Layer | Installed in the design study | Reason |
+| --- | --- | --- |
+| App | Next.js 16.5.3, React 19.3.1, TypeScript 5.9 | Typed routes and interactive UI with build-time rendering |
+| Styling | CSS variables, scoped concept classes, responsive layouts | Compare typography, density and palettes before standardising tokens |
+| Interaction | React Bits CountUp and Motion | Animated sample XP and minutes. Reduced-motion preference supported. |
+| Graphics | Lucide React, original SVG artwork | Crisp illustrations without external image requests |
+| Fonts | DM Sans, Space Grotesk and Fraunces via Fontsource | Local font assets, including offline build support |
+| Build | npm lockfile, Next.js static export to `out/` | Portable output for the proposed Amplify deployment |
+
+React Bits distributes individual source components through its [registry](https://www.reactbits.dev/get-started/installation). We installed [Count Up](https://www.reactbits.dev/text-animations/count-up) from the [TypeScript/CSS registry entry](https://reactbits.dev/r/CountUp-TS-CSS.json) in [components/CountUp.tsx](../components/CountUp.tsx) with its declared Motion dependency. See the [upstream notice](REACT-BITS-LICENSE.md). 21st.dev provided references and an offline design check. It has no runtime role.
+
+## Local commands
+
+Run commands from the repository root. Tested on Windows with Node 24 and npm 11. Substitute `npm` for `npm.cmd` on other platforms.
+
+~~~powershell
+npm.cmd ci
+npm.cmd run dev
+~~~
+
+Open [localhost port 3000](http://localhost:3000/). For a production-style local preview stop the dev process, run `npm.cmd run typecheck`, `npm.cmd run build` and `npm.cmd start`. Open the URL printed by the server. Serving the exported files over HTTP is required for the Next.js assets.
+
+## Phase 2 storage and offline support
+
+Use [native IndexedDB](../lib/database.ts) for the single guest profile. The bounded record and token comparison fit one transaction. A wrapper library adds little here. Cache Storage, Web Locks, Web Crypto and a service worker handle the optional static pack. All assets and scripts are local. No new dependency, server runtime or subscription was added.
+
+Run `npm.cmd run build` to generate `out/starter.json` and `out/prepverse-worker.js` after Next.js exports. Use a dedicated localhost port or HTTPS origin for offline installation. Use separate development and preview origins. See [test instructions](PHASE-2.md).
+
+## Baseline checks
+
+Run `npm.cmd run check` with Node 24. This covers Node's built-in SQLite for disposable author-owned fixtures, strict type checks, static export, metadata and pack verification. Use the [catalogue](../lib/catalogue.ts) and [legacy state decoder](../lib/storage.ts) to preserve original IDs. Browser tests run separately.
+
+## Constraints
+
+- List every concept slug in `generateStaticParams`. Server actions, request-time rendering and server-only secrets have no role in this export.
+- Keep the design review marked noindex. Publish study pages separately after naming and review.
+- The selected workspace combines the five concepts. Shared study logic lives in `lib/`. The comparison routes remain separate. Keep the archive out of the eventual public release unless it serves a student need.
+- Future storage, editing, testing and deployment choices are in [Architecture](ARCHITECTURE.md). Dexie, SQL runtime, AI APIs, accounts and a deployed backend are outside the installed gallery.

@@ -1,0 +1,30 @@
+{
+  "name": "prep-verse",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.mts",
+    "check": "npm test && npm run typecheck && npm run build && node tests/export.mjs",
+    "dev": "next dev",
+    "build": "next build && node scripts/pack.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "serve out"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "motion": "^12.23.12",
+    "lucide-react": "latest",
+    "@fontsource-variable/dm-sans": "latest",
+    "@fontsource-variable/fraunces": "latest",
+    "@fontsource-variable/space-grotesk": "latest"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^24",
+    "serve": "^14"
+  }
+}

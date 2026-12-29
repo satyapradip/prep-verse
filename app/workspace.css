@@ -1,0 +1,689 @@
+.loading {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  min-height: 85vh;
+}
+.workspace {
+  --ink: #1d1b36;
+  --sub: #65647b;
+  --accent: #5a3bd3;
+  --line: #e4e3ef;
+  --radius: 22px;
+  display: grid;
+  grid-template-columns: 222px minmax(0, 1fr);
+  min-height: 100svh;
+  color: var(--ink);
+}
+.workspace button {
+  min-height: 44px;
+}
+.workspace button:not(:disabled):hover {
+  opacity: 1;
+  filter: brightness(0.96);
+}
+.workspace button:focus-visible,
+.workspace select:focus-visible {
+  outline: 3px solid #bc5900;
+  outline-offset: 2px;
+}
+.workspace h1:focus,
+.workspace main:focus {
+  outline: none;
+}
+.rail {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: white;
+  padding: 36px 18px 22px;
+}
+.rail .logo {
+  margin-left: 13px;
+}
+.rail nav {
+  display: grid;
+  gap: 6px;
+  margin: 50px 0;
+}
+.rail nav button,
+.device {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 16px;
+  height: 49px;
+  color: var(--sub);
+  border-radius: 12px;
+  font-weight: 580;
+}
+.rail nav button:hover,
+.rail nav [aria-current] {
+  background: var(--light);
+  color: var(--accent);
+}
+.rail nav [aria-current] {
+  font-weight: 730;
+}
+.rail nav b {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--accent);
+}
+.device {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 13px;
+}
+.rail .xp {
+  display: none;
+}
+.workspace > main {
+  margin: 0 auto;
+  padding: 34px 4.6% 0;
+  width: min(100%, 1300px);
+  min-width: 0;
+}
+.workspace h1 {
+  font-size: clamp(30px, 2.85vw, 42px);
+}
+.workspace h2 {
+  font-size: 22px;
+  letter-spacing: -0.035em;
+}
+.studyHead {
+  margin-bottom: 27px;
+}
+.date {
+  display: block;
+  color: var(--sub);
+  font-weight: 550;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.settings label {
+  border-radius: 30px;
+  padding: 0 13px;
+  background: white;
+  border: 1px solid var(--line);
+}
+.settings select {
+  font-size: 14px;
+  min-height: 44px;
+  max-width: 100%;
+}
+.todayGrid,
+.reviewPage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.83fr) minmax(285px, 1fr);
+  gap: 22px;
+}
+.box,
+.launch,
+.shortcuts button,
+.labIntro,
+.recall {
+  border-radius: var(--radius);
+}
+.box {
+  padding: 24px 26px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 9px #1d1d3904;
+}
+.launch {
+  background: linear-gradient(118deg, #4b27bb, #6744df 64%, #9f88ff);
+  color: white;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  min-height: 250px;
+}
+.launch .art {
+  right: -4%;
+  width: 50%;
+  pointer-events: none;
+}
+.launch > div {
+  width: 65%;
+}
+.launch h2 {
+  font-size: clamp(27px, 2.3vw, 38px);
+  margin: 17px 0 8px;
+  letter-spacing: -0.045em;
+}
+.launch p {
+  color: #f6f5ff;
+  font-size: 15px;
+  font-weight: 500;
+}
+.launch .cta {
+  background: white;
+  color: #432490;
+  margin-top: 24px;
+  height: 48px;
+}
+.activity .metric {
+  margin: 13px 0 16px;
+}
+.activity .bars > div > div {
+  height: 73px;
+}
+.activity .bars > div:nth-child(6) i {
+  background: #7858e9;
+}
+.activity .bars > div:last-child {
+  font-weight: 800;
+  color: var(--accent);
+}
+.activity .bars > div:last-child i {
+  background: var(--accent);
+}
+.activity .bars > div:last-child > div {
+  outline: 1px solid #a58df2;
+}
+.textLink {
+  color: var(--accent);
+  font-size: 14px;
+  gap: 4px;
+}
+.daily {
+  padding-top: 14px;
+}
+.workspace .task {
+  padding: 15px 0;
+  gap: 13px;
+}
+.workspace .task:hover strong {
+  color: var(--accent);
+}
+.workspace .task > svg {
+  margin-left: auto;
+}
+.workspace .task strong {
+  margin: 0 0 3px;
+}
+.queueLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border-radius: 13px;
+  padding: 11px 15px;
+  color: #5134bd;
+  background: var(--light);
+  font-size: 14px;
+  margin-top: 3px;
+}
+.queueLink > svg:last-child {
+  margin-left: auto;
+}
+.shortcuts {
+  display: grid;
+  gap: 18px;
+  grid-template-rows: 1fr 0.86fr;
+}
+.shortcuts button {
+  text-align: left;
+  padding: 23px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.shortcuts strong {
+  font: 600 23px/1.15 var(--display);
+  letter-spacing: -0.045em;
+}
+.recallCard {
+  background: #eff1df;
+  color: #1e493e;
+  border: 1px solid #d6e1ce;
+}
+.recallCard .hills {
+  height: 57%;
+  left: 0;
+}
+.recallCard strong {
+  font-family: var(--serif);
+}
+.sprintCard {
+  background: #ffe0cd;
+  color: #5b260f;
+  border: 1px solid #ffccb1;
+}
+.sprintCard .mascot {
+  position: absolute;
+  width: 46%;
+  right: 0;
+  bottom: 6%;
+  z-index: -1;
+}
+.sprintCard > svg:last-child {
+  margin-top: 12px;
+}
+.studyFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 17px 0;
+  color: var(--sub);
+  font-size: 13px;
+}
+.studyFoot button {
+  white-space: nowrap;
+}
+.warning {
+  padding: 14px 16px;
+  background: #fff1cd;
+  color: #713e08;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.library p,
+.labIntro p,
+.box > p {
+  margin: 10px 0 14px;
+}
+.labIntro {
+  color: var(--ink);
+  padding: 32px;
+}
+.labIntro h2 {
+  font-size: 32px;
+  margin: 16px 0;
+}
+.labIntro > .cta {
+  margin: 10px 0 20px;
+}
+.recall {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  padding: 20px;
+}
+.recall h2 {
+  font-size: clamp(23px, 2.25vw, 32px);
+}
+.try {
+  margin: 14px auto 0;
+}
+.workspace .sprintPage,
+.workspace .planView {
+  background: transparent;
+}
+.sprintPage .club {
+  width: 100%;
+  padding-bottom: 12px;
+}
+.sprintPage .billboard {
+  padding: 28px;
+}
+.sprintPage .billboard h1 {
+  font-size: clamp(36px, 4.8vw, 68px);
+}
+.planView .planHead {
+  margin: 0 0 16px;
+}
+.planView .planHead h1 {
+  font-size: 24px;
+}
+.planView .week {
+  margin: 18px 0;
+}
+.planView .blue button.row {
+  margin-top: 10px;
+}
+.reviewPage {
+  align-items: start;
+}
+.reviewItem,
+.outcome {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.reviewItem p {
+  margin: 10px 0;
+}
+.outcome span {
+  font-size: 14px;
+  color: var(--sub);
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 42px 0;
+  color: var(--accent);
+}
+.reviewPage small {
+  margin-top: 8px;
+}
+.workspace.round {
+  display: block;
+  padding: 4vh 4%;
+}
+.round .labView {
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 12px 0;
+}
+.round .labView:not(.console) {
+  background: #f7f7fc;
+}
+.round .roundHead {
+  padding: 10px 0 22px;
+  font-size: 15px;
+}
+.round .shell h1 {
+  margin: 6px 0 30px;
+}
+.round .shell .exercise {
+  border-radius: 18px;
+}
+.round .choice {
+  min-height: 56px;
+}
+.round .choice span {
+  flex-shrink: 0;
+}
+.round .answerNote {
+  padding: 14px;
+  background: var(--light);
+  border-radius: 12px;
+}
+.answerNote p:last-child {
+  margin-bottom: 0;
+}
+.round .choice svg {
+  color: var(--accent);
+}
+.finish {
+  max-width: 620px;
+  margin: 6vh auto;
+}
+.finish h1 {
+  margin: 20px 0 30px;
+}
+.finish > .row,
+.reviewItem > .row {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.quiet {
+  color: var(--accent);
+}
+@media (max-width: 1160px) {
+  .workspace {
+    grid-template-columns: 182px minmax(0, 1fr);
+  }
+  .rail {
+    padding: 28px 10px;
+  }
+  .rail .logo {
+    font-size: 22px;
+    margin-left: 6px;
+  }
+  .rail nav button {
+    font-size: 15px;
+  }
+  .workspace > main {
+    padding: 28px 3.5% 0;
+  }
+  .todayGrid,
+  .reviewPage {
+    gap: 16px;
+  }
+  .launch {
+    padding: 24px;
+  }
+  .launch .art {
+    width: 47%;
+  }
+}
+@media (max-width: 960px) {
+  .workspace {
+    display: block;
+  }
+  .rail {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    min-height: 75px;
+    padding: 8px 3%;
+    overflow: visible;
+    border-bottom: 1px solid var(--line);
+  }
+  .rail nav {
+    display: flex;
+    gap: 3px;
+    margin: 0;
+  }
+  .rail nav button {
+    position: relative;
+    padding: 0 9px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    font-size: 13px;
+    height: 54px;
+  }
+  .rail nav b {
+    position: absolute;
+    top: 1px;
+    right: 0;
+  }
+  .device {
+    display: none;
+  }
+  .planView .planGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.quickSheet {
+  display: grid;
+  gap: 16px;
+}
+.quickSheet h3 {
+  margin: 6px 0 12px;
+}
+.quickSheet .box {
+  padding-block: 16px;
+}
+@media print {
+  .workspace {
+    display: block;
+  }
+  .workspace .rail,
+  .studyFoot,
+  .workspace button,
+  .studyHead {
+    display: none;
+  }
+  .workspace > main {
+    padding: 0;
+  }
+  .quickSheet .box {
+    break-inside: avoid;
+    padding: 10px;
+    border: 0;
+  }
+}
+@media (max-width: 810px) {
+  .rail {
+    display: block;
+    padding: 12px 4% 8px;
+  }
+  .rail nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 10px;
+  }
+  .rail .xp {
+    display: flex;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+  .rail nav button {
+    font-size: 12px;
+    height: 49px;
+    padding: 0 2px;
+  }
+  .rail nav b {
+    right: 10%;
+  }
+  .settings .xp {
+    display: none;
+  }
+  .workspace > main {
+    padding: 22px 4% 0;
+  }
+  .studyHead {
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .workspace h1 {
+    font-size: 26px;
+  }
+  .date {
+    font-size: 12px;
+  }
+  .settings label {
+    padding: 0 9px;
+    gap: 4px;
+  }
+  .settings select {
+    font-size: 13px;
+    width: 85px;
+  }
+  .todayGrid,
+  .reviewPage {
+    grid-template-columns: 1fr;
+  }
+  .activity {
+    grid-row: 4;
+  }
+  .launch {
+    padding: 22px;
+    min-height: 213px;
+  }
+  .launch h2 {
+    font-size: 26px;
+    margin-top: 10px;
+  }
+  .launch p {
+    font-size: 14px;
+  }
+  .launch .cta {
+    padding: 0 14px;
+    gap: 8px;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+  .launch .art {
+    width: 51%;
+    right: -7%;
+  }
+  .box,
+  .labIntro {
+    padding: 18px;
+  }
+  .daily {
+    padding-top: 10px;
+  }
+  .workspace h2 {
+    font-size: 20px;
+  }
+  .workspace .task {
+    padding: 12px 0;
+    font-size: 15px;
+  }
+  .shortcuts {
+    grid-template-rows: 180px 152px;
+  }
+  .sprintCard .mascot {
+    width: 145px;
+  }
+  .workspace.round {
+    padding: 10px 2.5%;
+  }
+  .round .shell {
+    width: 94%;
+    padding-bottom: 10px;
+  }
+  .round .shell .exercise > div {
+    padding: 16px;
+  }
+  .round .responses .cta {
+    font-size: 14px;
+  }
+  .round .shell h1 {
+    margin-bottom: 20px;
+  }
+  .round .roundHead {
+    font-size: 14px;
+  }
+  .recall,
+  .sprintPage .billboard {
+    padding: 14px;
+  }
+  .recall h2 {
+    font-size: 23px;
+  }
+  .planView .week {
+    gap: 5px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .library .between {
+    flex-wrap: wrap;
+  }
+  .studyFoot {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .launch {
+    padding: 17px;
+  }
+  .launch .art {
+    right: -9%;
+  }
+  .launch h2 {
+    font-size: 23px;
+  }
+  .sprintCard .mascot {
+    width: 117px;
+  }
+  .workspace h1 {
+    font-size: 23px;
+  }
+  .settings label svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace * {
+    transition: none;
+    animation: none;
+  }
+}

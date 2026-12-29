@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "project": {
+    "name": "Prep-verse",
+    "productType": "Interview practice and assessment preparation",
+    "stack": ["Next.js App Router", "TypeScript", "React", "CSS", "React Bits"]
+  },
+  "sources": {
+    "tokens": ["app/styles.css", "app/directions.css"],
+    "components": ["components/Studio.tsx", "components/Artwork.tsx", "components/CountUp.tsx"],
+    "assets": [],
+    "instructions": [
+      "DOCS/PRODUCT.md", "DOCS/DESIGN.md", "DOCS/RULES.md"
+    ]
+  },
+  "design": {
+    "colorMode": "unknown",
+    "colors": {},
+    "typography": {},
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": ["React Bits CountUp"],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": ["Combine all five directions in a shared student workspace. Orbit for Today, Console for code tracing, Grove for recall, Sprint Club for challenges and Agenda for planning."],
+  "evidence": [
+    {
+      "fact": "project.instructions",
+      "source": "DOCS/PRODUCT.md"
+    }
+  ],
+  "generatedAt": "2026-12-28T21:20:57.482Z"
+}

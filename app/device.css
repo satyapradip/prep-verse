@@ -1,0 +1,128 @@
+.studyFoot {
+  flex-wrap: wrap;
+}
+.deviceButton {
+  color: var(--accent);
+  font-size: 15px;
+}
+.deviceModal {
+  max-width: min(580px, 94vw);
+  width: 100%;
+  max-height: 90svh;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(18px, 4vw, 32px);
+  color: var(--ink);
+  font-size: 16px;
+  box-shadow: 0 20px 80px #20173c25;
+  overscroll-behavior: contain;
+}
+.deviceModal::backdrop {
+  background: #17172f65;
+}
+.deviceModal .between button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  flex: none;
+}
+.deviceModal section {
+  padding-top: 18px;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.deviceModal p,
+.resumeCard p {
+  margin: 8px 0 14px;
+  font-size: 15px;
+}
+.deviceModal p:empty {
+  margin: 0;
+}
+.deviceModal .row,
+.resumeCard .row,
+.deviceWarning .row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.packInfo {
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--light);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.packInfo strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+.packInfo p:last-child {
+  margin-bottom: 0;
+}
+.deviceModal button {
+  font-size: 14px;
+}
+.resumeCard {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  background: white;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 18px;
+  margin: 0 auto 20px;
+  overflow-wrap: anywhere;
+}
+.resumeCard h2 {
+  margin-top: 6px;
+  font-size: 22px;
+}
+.resumeCard p {
+  margin-bottom: 0;
+}
+.publicRound .resumeCard,
+.deviceWarning {
+  max-width: 820px;
+  margin: 0 auto 20px;
+}
+.saveInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 15px;
+}
+.saveInfo button {
+  color: var(--accent);
+  font-size: 14px;
+}
+.round .shell h1 {
+  margin-bottom: 8px;
+}
+@media (max-width: 600px) {
+  .studyFoot {
+    gap: 6px;
+  }
+  .studyFoot > span {
+    order: 3;
+    width: 100%;
+  }
+  .deviceButton {
+    font-size: 14px;
+  }
+  .deviceModal .quiet {
+    padding-inline: 12px;
+  }
+}
+@media print {
+  .resumeCard,
+  .deviceWarning,
+  .deviceModal,
+  .deviceButton {
+    display: none !important;
+  }
+}

@@ -1,0 +1,176 @@
+// Run with NODE_PATH pointing at the existing Playwright CLI node_modules.
+const { chromium } = require("playwright");
+const { mkdtempSync, readFileSync } = require("node:fs");
+const { tmpdir } = require("node:os");
+const { join } = require("node:path");
+const { createServer } = require("node:http");
+const assert = require("node:assert/strict");
+const pack = JSON.parse(readFileSync("out/starter.json"));
+const files = new Set([
+  ...pack.files.map((f) => f.url.split("?")[0]),
+  "/starter.json",
+  "/prepverse-worker.js",
+]);
+const profile = mkdtempSync(join(tmpdir(), "prepverse-offline-"));
+let corrupt = false;
+const server = createServer((req, res) => {
+  const path = req.url.split("?")[0];
+  if (!files.has(path)) {
+    res.writeHead(404);
+    res.end();
+    return;
+  }
+  const file = path.endsWith("/") ? path + "index.html" : path;
+  const mime = {
+    js: "text/javascript",
+    html: "text/html",
+    woff2: "font/woff2",
+    json: "application/json",
+    svg: "image/svg+xml",
+    css: "text/css",
+  }[file.split(".").pop()];
+  res.setHeader("Content-Type", mime);
+  res.setHeader("Cache-Control", "no-store");
+  res.end(
+    corrupt && path === "/challenge/placement-01/"
+      ? "bad update"
+      : readFileSync("out" + file),
+  );
+});
+let context;
+const errors = [];
+async function start(offline = false) {
+  context = await chromium.launchPersistentContext(profile, {
+    channel: "chrome",
+    headless: true,
+    offline,
+    viewport: { width: 1220, height: 900 },
+  });
+  const page = context.pages()[0] || (await context.newPage());
+  page.setDefaultTimeout(6000);
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  return page;
+}
+const button = (p, name) => p.getByRole("button", { name, exact: true });
+const click = (p, name) => button(p, name).click();
+async function run() {
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const root = "http://127.0.0.1:" + server.address().port + "/";
+  let p = await start();
+  await p.goto(root);
+  await click(p, "Offline & backup");
+  await click(p, "Download pack");
+  await p.getByText("Ready offline").waitFor();
+  const active = (page) =>
+    page.evaluate(
+      async () =>
+        (
+          await (
+            await caches.match("/starter.json", {
+              cacheName: "prepverse-index",
+            })
+          ).json()
+        ).cache,
+    );
+  const a = await active(p);
+  await p.screenshot({ path: "DOCS/Offline-ready.png" });
+  corrupt = true;
+  await click(p, "Update pack");
+  await p.getByText("Download failed.", { exact: false }).waitFor();
+  assert.equal(await active(p), a);
+  corrupt = false;
+  await click(p, "Retry download");
+  await p
+    .locator("button:enabled")
+    .filter({ hasText: "Update pack" })
+    .waitFor();
+  assert.notEqual(await active(p), a);
+  assert.equal(
+    await p.evaluate(
+      async () =>
+        (await caches.keys()).filter((k) => k.startsWith("prepverse-pack-"))
+          .length,
+    ),
+    1,
+  );
+  await click(p, "Close device settings");
+  await p.getByLabel("Time per question").selectOption("60");
+  await click(p, "Start practice");
+  await click(p, "I’m stuck");
+  await p.locator(".choice").nth(1).click();
+  await p.locator(".choice[aria-pressed=true]").waitFor();
+  await context.close();
+  await new Promise((r) => server.close(r));
+  p = await start(true);
+  const seen = new Set();
+  p.on("response", (r) => {
+    if (r.fromServiceWorker()) seen.add(r.url());
+  });
+  await p.goto(root);
+  await click(p, "Resume set");
+  await p.locator(".choice[aria-pressed=true]").waitFor();
+  await p.getByText("Hint used").waitFor();
+  await click(p, "Check answer");
+  await p.getByText("With a hint", { exact: false }).first().waitFor();
+  await click(p, "Exit set");
+  await click(p, "Notes");
+  await p.locator('a[href="/sql/count-after-left-join/"]').click();
+  await p.locator("select").selectOption("3");
+  await p.getByText("Both counts return 3.", { exact: false }).waitFor();
+  await p.locator("article a").click();
+  await click(p, "Start challenge");
+  await p.locator(".prompt h2").waitFor();
+  await click(p, "Exit set");
+  await p.goto(root);
+  await click(p, "Offline & backup");
+  await p.getByText("Ready offline").waitFor();
+  assert.ok(
+    seen.has(root) &&
+      seen.has(root + "challenge/placement-01/") &&
+      seen.has(root + "sql/count-after-left-join/"),
+  );
+  await click(p, "Remove pack");
+  await p.getByText("No offline copy").waitFor();
+  assert.equal(
+    await p.evaluate(
+      async () =>
+        (await caches.keys()).filter((k) => k.startsWith("prepverse-")).length,
+    ),
+    0,
+  );
+  await click(p, "Close device settings");
+  await p.locator("nav button").filter({ hasText: "Review" }).click();
+  await button(p, "Practise early").waitFor();
+  assert.deepEqual(errors, []);
+  console.log({
+    offlineColdRestart: true,
+    serverStopped: true,
+    cacheResponses: seen.size,
+    files: pack.files.length,
+    bytes: pack.size,
+    version: pack.version,
+    failedUpdatePreserved: true,
+    removed: true,
+    errors,
+  });
+}
+run()
+  .catch(async (error) => {
+    console.error(error);
+    if (context?.pages()[0])
+      console.error(
+        await context
+          .pages()[0]
+          .locator("body")
+          .innerText()
+          .catch(() => ""),
+      );
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    await context?.close();
+    server.close();
+  });

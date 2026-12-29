@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Prepverse · Practice studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%235c37cf' d='M2 12 20 3 38 12 20 21ZM2 18 20 27 38 18V26L20 35 2 26Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="bank.js"></script>
+  <script defer src="practice.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+        <path fill="#613be2" d="M3 11 21 2l17 8-18 9Z"/><path fill="#9672fe" d="m3 15 17 8 18-9v8l-18 9-17-8Z"/><path fill="#442698" d="m3 27 17 8v5L3 32Z"/>
+      </svg>Prepverse</div>
+      <nav aria-label="Study">
+        <button data-tab="practice">Practice</button>
+        <button data-tab="review">Review<span id="badge"></span></button>
+        <button data-tab="notes">Quick notes</button>
+      </nav>
+      <div class="points" title="10 XP for an independent answer, 5 with a hint. Each question awards points once.">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#ffbb31" stroke="#bb7011" stroke-linejoin="round" d="M14 1 3 14h8l-1 9 11-14h-8Z"/></svg>
+        <span id="points">0 XP</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1"></main>
+  <footer class="wrap"><span id="storage"></span><button id="reset">Reset demo</button></footer>
+  <template id="trail">
+    <svg class="trail" viewBox="0 0 336 134" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#eae5ff"/><stop offset="1" stop-color="#fff4dc"/></linearGradient>
+        <linearGradient id="hill" x2=".8" y2="1"><stop stop-color="#9076f2"/><stop offset="1" stop-color="#5a39bd"/></linearGradient>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h336v134H0z"/>
+      <circle cx="239" cy="61" r="37" fill="#ffcb65"/>
+      <g fill="#fffdf8"><path d="M0 45q14-13 26-6 15-24 32 0 17-3 27 6Z"/><path d="M268 28q9-8 16-6 12-18 24-1 10-1 18 7Z"/></g>
+      <path fill="#cec3fc" d="m0 65 36-14 48 30 65-44 51 39 36-13 32 11 54-30 14 6v84H0Z"/>
+      <path fill="#a793ef" d="m0 68 46 12 42-14 34 19 40-12 39 25 49-34 25 8 61-15v77H0Z"/>
+      <path fill="url(#hill)" d="M0 122Q102 106 161 75Q194 56 221 60Q253 64 336 104V134H0Z"/>
+      <path fill="#f8edca" d="M87 134Q91 109 176 103T202 83Q162 72 220 60Q179 72 214 79Q299 101 180 113Q118 119 128 134Z"/>
+      <path fill="#433184" d="M0 83q38 5 82 51H0Zm336 6q-42 3-104 45h104Z"/>
+      <path stroke="#382160" stroke-width="3" d="M220 61V15"/>
+      <path fill="#fe704f" d="M221 16q9-4 18 0t17 1l-5 8 5 10q-11 3-19-1t-16 0Z"/>
+      <path fill="none" stroke="#573ca2" stroke-width="1.8" stroke-linecap="round" d="M101 28q6-1 9 4 3-5 9-4m5-10q4-1 6 3 2-4 6-3"/>
+      <g fill="#302168"><path d="M10 108 24 71l13 37Zm18 11 15-35 15 35Zm255 7 11-30 12 30Zm15-15 14-45 16 45Z"/></g>
+    </svg>
+  </template>
+</body>
+</html>

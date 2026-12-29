@@ -1,0 +1,58 @@
+# Combined design for Prep-verse
+
+**Selected by the user** · Combine all five concepts according to the task. The student starts at Today. A persistent navigation area becomes a labelled grid on smaller screens. During a set, keep the prompt, timer, hint, exit and answer controls visible without the rest of the dashboard. Use shared DM Sans typography and violet primary actions. Limit stronger colour changes to the work area.
+
+[Current desktop](Workspace-1360.png) · [Current phone](Workspace-390.png) · [Visibility and acceptance](ACCEPTANCE.md)
+
+| Concept | Live surface | Purpose |
+| --- | --- | --- |
+| Orbit | Today, Practice and Review | See actual activity, begin a daily set and find follow-ups. |
+| Console | Code lab and code questions | Read snippets in a dark split layout. Stack on phones. |
+| Grove | Recall and Notes | Speak an answer before revealing the explanation. Print a revision sheet. |
+| Sprint Club | Sprints and shared XP | Try a short challenge. Credit the best result per example. |
+| Agenda | Planner | Choose a target and day. Due reviews take priority in today's set. |
+
+## Challenge and discovery
+
+Sprints links to a [one-screen invitation](Challenge.png) with [stacked mobile controls](Challenge-phone.png). The invitation uses the existing mascot, violet actions and an untimed default. The question view reuses the workspace interaction. The [result](Challenge-result.png) pairs three labelled symbols with a count, one practice action and an unchecked score option. [Review](Challenge-review.png) shows the reason and earliest retry.
+
+Notes links to the [SQL guide](SQL-guide.png). Use Grove typography, small annotated tables and a separate revision note. [Phone layout](SQL-phone.png) stacks the tables. The example stays readable without JavaScript. Print removes controls.
+
+## Continuity and palette direction
+
+The [saved set](Resume-set.png) appears above the normal starting action. Show the question number, deadline, hint status and takeover consequence. Keep saved progress, the [offline starter](Offline-ready.png) and [backup preview](Restore-phone.png) in one keyboard-accessible device dialog away from the timed exercise. Explain every destructive choice in text.
+
+The owner wants to replace the purple gradients in Phase 3. Use sage green as the starting direction. Try deeper evergreen behind white primary button labels, light sage surfaces with dark ink and a single shared gradient token. Test both ends and the centre of the gradient, focus rings, disabled controls, feedback states, print and dark code panels. Preserve the archived studies as historical references. The current phase keeps the existing palette.
+
+## Archived design studies
+
+[Desktop comparison](Desktop.png) · [Phone comparison](Phone.png) · [Run the interactive gallery](STACK.md) · [Requirements](PRD.md)
+
+The original studies at `/designs/` remain available for comparison. Their dates, metrics and XP are examples, isolated from workspace progress.
+
+| Concept | Try this | Strength | Trade-off | Screens |
+| --- | --- | --- | --- | --- |
+| A · Orbit | Start practice, then open a weak topic. | Clear next step with visible progress and weekly habits. | More information before the first question. | [Desktop](../public/previews/orbit.webp) · [Phone](../public/previews/orbit-phone.webp) |
+| B · Console | Switch SQL to JavaScript, trace the code and check your answer. | Keeps code and response together on a laptop. | On a phone they stack vertically. | [Desktop](../public/previews/console.webp) · [Phone](../public/previews/console-phone.webp) |
+| C · Grove | Say the answer aloud, reveal the explanation and move to another card. | Quiet recall with an explicit first step and space to think. | No planning or analytics on the card. | [Desktop](../public/previews/grove.webp) · [Phone](../public/previews/grove-phone.webp) |
+| D · Sprint Club | Pick one short challenge and use a hint. | Strong illustration and simple choices suit short breaks. | The reward-heavy presentation may distract in a mock. | [Desktop](../public/previews/sprint.webp) · [Phone](../public/previews/sprint-phone.webp) |
+| E · Agenda | Change company and day, then start a session. | Makes a deadline and the day's sessions easy to see. | Students without a date need a more open starting point. | [Desktop](../public/previews/agenda.webp) · [Phone](../public/previews/agenda-phone.webp) |
+
+Test whether a new student can start, recover from a blank and find the next review without prompting. Check both a short phone session and a keyboard-only code exercise.
+
+## Reference log
+
+- [Pinterest learning dashboards](https://www.pinterest.com/search/pins/?q=learning%20dashboard%20ui) showed illustrated study summaries, side navigation and grouped activity panels. The sign-in prompt limited inspection to the visible thumbnails.
+- [E-Learning Student Dashboard by Rahat Kabir for Nuvelabs](https://dribbble.com/shots/27281051-E-Learning-Student-Dashboard) informed the separation of activity history from the next task.
+- [Learning Streak Tracker by Code And Chill on 21st.dev](https://21st.dev/@codeandchill/components/ardeo-streak) informed Orbit’s weekly bar chart with one highlighted day.
+- [Flashcard Deck by terra vidhal on 21st.dev](https://21st.dev/@infiniterraetincelle/components/flashcard-deck) informed Grove’s single recall prompt, position indicator and navigation.
+- [Progress Tracker by flohoeller on 21st.dev](https://21st.dev/@flohoeller/components/progress-tracker) informed the short, ordered tasks in Orbit and Agenda.
+- [React Bits Count Up](https://www.reactbits.dev/text-animations/count-up) animates the sample totals. The source and dependency are documented in [Stack](STACK.md).
+
+The 21st.dev CLI reported no initialised Taste and required login for search. Public previews supplied the references. No account was connected and nothing was published. The canvas, illustrations, layouts and copy are local. The final choice is open.
+
+## Design check
+
+The offline 21st.dev check found 123 informational colour suggestions for the independent palettes and SVGs, one uppercase styling suggestion in [styles.css](../app/styles.css) at line 111 and a Motion warning for the React Bits import in [CountUp.tsx](../components/CountUp.tsx) at line 3. The gallery intentionally keeps five palettes for review. Consolidate the chosen palette into shared tokens and weigh the runtime cost of Motion before production. No automated fixes were applied.
+
+Browser checks covered the core question flow, notes, reveal, day and company changes, and narrow widths. Review the real device experience before treating a concept as production-ready.

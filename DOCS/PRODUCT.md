@@ -1,0 +1,133 @@
+# What a student does in Prep-verse
+
+[Plan](README.md) · [Try the design](../prototype/index.html) · [Implementation](ARCHITECTURE.md)
+
+## Try the current learning loop
+
+Start in Sprints and open Placement challenge 01. Try explaining the first step aloud before choosing a hint. After submission, read the explanation and return time. Finish the three questions. The result shows three marks and independent solves. The optional invitation always reopens the same set. To work on a weakness, open Review on the original browser. Early practice uses public examples. After 24 hours select Retry. Leaving an opened check consumes one of the two available examples. Once exhausted, repeats are still useful for rehearsal.
+
+Five skills are available now. Choose **Resume later** during a set or close the tab after saving. Reopen in the same browser and choose **Resume set**. Timers keep running. **Exit set** ends the round. **Discard set** removes the checkpoint after confirmation and keeps submitted answers and question exposures.
+
+Before travelling, open **Offline & backup** from the workspace footer, download the starter and check readiness. Before switching devices, export a private file. Import it on the new device, check the target and totals, then confirm. [Phase 2 evidence](PHASE-2.md) covers these flows. The journey and curriculum below describe the larger product.
+
+## One session, start to finish
+
+**Monday, on the bus.** A student chooses “Placement assessment”, 15 minutes and a test date. Skip is always available. A new student sees three short questions spanning their goal. A returning student sees one specific reason for the first question, such as “Yesterday you counted an unmatched row. Try a different table.” Three answers give a starting point, never a grade for an entire subject.
+
+| Minute | Student experience | What the product learns |
+| --- | --- | --- |
+| 0–2 | Predict the result of a SQL query. Think first, then reveal choices or type an answer. | Record a first attempt and optional confidence before revealing the solution. |
+| 2–4 | Tap **I'm stuck**. Choose “Can't start”, “Forgot the rule”, “Misread it” or “Need more time”. Try one small cue. | Separate a self-reported block from correctness. The learner can skip the label. |
+| 4–6 | Trace two sample rows. Explain the rule in one sentence. | Mark supported work as assisted. Keep the original result. |
+| 6–10 | Switch subjects for a brief retrieval question, then try a new SQL example unaided. | Check immediate understanding. Save another variant for tomorrow. |
+| 10–14 | Explain a coding approach out loud, trace an edge case and compare against a rubric. | Self-review stays visibly separate from graded answers. No microphone required. |
+| 14–15 | See “One independent solve, one helped solve, one explanation to rehearse”. Choose the next review time. | Give credit for completing the plan and returning to a difficult concept. |
+
+**Tuesday, at a laptop.** A different dataset asks for the number of deliveries per shop, including shops with zero deliveries. The student writes a query. If an unaided solution works, offer a short paced follow-up. If it fails, show the smallest counterexample and schedule a new check. Keep a record of what changed.
+
+**Friday, before an in-person interview.** Print the prompts without answers. A friend asks a follow-up and uses the separate rubric. The student records the result as peer feedback and opens a five-minute revision sheet on their phone.
+
+## A worked example for the first skill
+
+**Question.** Every club should appear in a report. Chess has two members. Music has none. After a left join from clubs to members, the report groups by club and selects `COUNT(*)`. What number appears for Music?
+
+**First cue.** Draw what survives the join before counting anything.
+
+| club | member_id |
+| --- | --- |
+| Chess | 4 |
+| Chess | 9 |
+| Music | NULL |
+
+**Answer.** Music shows **1**. The unmatched club still has one row. To report zero members, count a member column that is guaranteed to be present for every real match, such as a non-null primary key.
+
+~~~sql
+SELECT c.id, COUNT(m.id) AS member_count
+FROM clubs AS c
+LEFT JOIN members AS m ON m.club_id = c.id
+GROUP BY c.id;
+~~~
+
+**Different mistakes need different responses**
+
+| Evidence | Response | Next question |
+| --- | --- | --- |
+| Guessed zero, felt confident | Show the row with NULL and count it by hand. | Which of two counts returns zero for an empty order? |
+| Right after a cue | Acknowledge the step that worked. | Produce the query without answer choices. |
+| Timed out, then right unaided on comparable untimed items | Offer a pace drill and allow a hidden clock. | Read the grouping key first and name the output grain. |
+| Can write it, cannot explain it | Show a three-part response structure. | Say which rows survive, what gets counted and one edge case. |
+| Two independent delayed wins | Move the next check farther out. | Mix in filtering on the right side of a join. |
+
+**Pocket note** · A left join keeps each left row. Count rows with `COUNT(*)`. Count matches with a non-null key from the right table. Check an unmatched row before you submit.
+
+**Spoken rubric** · Can I describe the surviving row? Explain why its key is NULL? Defend the choice of key if a member has a missing email? Each item has a model phrase and a retry. Avoid scoring accent, mood or eye contact.
+
+## Three levels of pressure
+
+1. **Explore** gives unlimited time, small hints and worked examples. An “I went blank” action offers a reusable first step. For coding, restate the input, make the smallest example and describe a correct slow solution.
+2. **Paced** uses an adjustable target and an optional visible clock. At zero, capture the timed outcome, then let the student finish. Ask before increasing pressure. Compare only similar tasks under similar settings.
+3. **Mock** shows the section rules, duration, navigation, allowed resources and accommodations before starting. No coaching during the simulation. Autosave, flag, skip, return and submit. Offer a calm retry on a comparable item before revealing explanations. Label interruptions and self-reported paper attempts.
+
+A student can always step back. A pause or accessibility adjustment should preserve their work. Never infer a psychological diagnosis from a timer. A correct answer after a revealed solution cannot count as an unassisted retry.
+
+## Screen map and visual direction
+
+| Surface | Primary action | Useful detail |
+| --- | --- | --- |
+| Practice | Answer the next prompt | One dominant question. Switch pack, pace and session length. Resume unfinished work. |
+| Review | Retry a skill | Show the evidence, last mistake, next due date and “Why this?” link. Offer “This was a typo”. |
+| Quick notes | Recall then reveal | Rule, tiny example, trap, spoken answer and one practice link. Save or print selected notes. |
+| Library | Find a topic | Search aliases such as OOP/OOPS and CN. Filter by subject, duration, level, language and format. |
+| Rounds | Build a mock | Company guides, job role, time budget, custom weights, paper layout and peer mode. |
+| Progress | Pick the next goal | Coverage, recent unaided accuracy, pace and retention by skill. Show sample size and unknowns. |
+
+The [selected design](DESIGN.md) combines all five Next.js studies. Today shows the plan before practice. Code questions and choices sit side by side on desktop and stack on phones. Put setup and rewards outside the timed task. Keep the main action in the same place across questions.
+
+**Original prototype design tokens.** Use warm white, dark ink, a deep violet primary action, pale lavender selections, teal success and amber review. Use text with each status, tabular timers, a system sans for reading and monospace for code. A small illustrated trail marks progress. Keep it still during a timed round. Use 44 px or larger tap targets, visible focus, logical headings, reduced motion, keyboard radio groups, no per-second screen reader announcements and tested contrast at 200% zoom.
+
+**Rewards.** Offer an optional trail of weekly milestones. Give a summit marker for the first delayed, unaided solve of a previously missed skill. Give separate credit for explaining an edge case. Cap repeat credit per variant, make missed days harmless and let students hide all rewards. A share card can contain a public challenge link and a chosen achievement. Default to no personal data.
+
+## Curriculum
+
+Start with **12 skills**. Each gets an original diagnostic, a guided example, an independent variation and a held-back problem. Include two difficulty levels, one misconception per distractor, a spoken follow-up and a printable note. The first 48 prompts are a small pilot bank. Expand successful skills to at least eight variants before claiming repeatable mock coverage.
+
+| Track | First 12 skills across five tracks | Expansion |
+| --- | --- | --- |
+| SQL and DBMS | Count after left join, WHERE vs HAVING, transaction atomicity | Keys, normalisation, indexing, isolation, execution plans, windows, subqueries |
+| Coding and DSA | Frequency maps, two pointers, binary search boundaries | Arrays, strings, stacks, lists, queues, trees, heaps, graphs, greedy, recursion, DP, complexity |
+| Aptitude | Successive percentages, work rates | Ratios, averages, probability, data interpretation, logical puzzles, verbal reasoning |
+| OS and computer networks | Deadlock conditions, TCP byte streams | Scheduling, paging, processes, threads, DNS, HTTP, TLS, subnetting, latency |
+| OOP and JavaScript | Runtime dispatch, closures | Composition, interfaces, object identity, promises, event loop, async errors |
+
+| Next track | First topics | Practice format |
+| --- | --- | --- |
+| C | Pointers, arrays, lifetime, allocation | Trace memory, identify undefined behaviour without predicting a fixed output |
+| Java | Collections, equality, exceptions, generics, concurrency | Compile or explain, debug a contract, implement an interface |
+| Python | Mutability, scope, iteration, dictionaries, generators | Predict output, fix shared state, write tests |
+| HTML and CSS | Semantics, forms, accessibility, cascade, flex and grid | Fix a keyboard path or layout and explain the cause |
+| JavaScript and Node.js | Modules, event loop, streams, APIs, error handling | Order events, debug a handler, reason about backpressure |
+| React | State snapshots, keys, effects, rendering and forms | Repair a stale update, explain a render, review a component |
+| Interview communication | Project decisions, trade-offs, failure stories, behavioural questions | Peer prompts, short recorded-by-self notes, follow-up rubrics |
+
+For another subject, let a student add a private deck of prompt, answer, explanation and tags. A personal deck is self-assessed until it has a verified key. Give students a portable JSON format and cloning from public templates. Public contributions require editorial review.
+
+## Company and role preparation
+
+For any employer, start from an editable recipe. Enter a company label, role, available days and round types. Pick subjects manually or match a pasted job description to a local dictionary and confirm the matches. Discard the pasted text after selection. An unknown company generates a private custom plan. Do not imply inside knowledge.
+
+| Example | Verified signal | What to build |
+| --- | --- | --- |
+| TCS NQT, specific 2024–26 hiring cohort | [TCS describes foundation and advanced sections](https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring) covering numerical, verbal, reasoning and coding topics. | A short arithmetic and coding rehearsal first. Mark missing verbal and reasoning sections. Enable full simulation only when the applicable cohort and all sections are verified. |
+| Amazon software development | [Amazon lists technical areas and coding preparation](https://www.amazon.jobs/content/en-gb/how-we-hire/interview-prep/software-development-topics). | One original coding task, edge-case discussion and a design follow-up. Identify our chosen duration as practice guidance. |
+| Local startup, frontend intern | Student selects JavaScript, CSS and React from a job post. | A private 20-minute debugging and explanation round when those skills exist. Display missing skills and offer a custom deck. |
+
+Store role, region, cohort, date checked, source links, coverage and labels **Employer guidance**, **Editorial practice** or **Personal plan** per section. Review within 90 days and before each hiring drive. Retire outdated timing claims. Always tell students to check their own invitation. Never present a generated question as one a company asked.
+
+## Last-minute mode
+
+- **One week left** — start with a matched baseline, repair two high-priority gaps each day, revisit yesterday's errors, then take one comparable mixed mock.
+- **One day left** — show up to three previously missed rules, one familiar code trace, an answer structure and a logistics checklist. Leave new difficult topics optional.
+- **15 minutes left** — three minutes to check the invite and setup, five for personal traps, five for a familiar example, two to get ready. Offer an offline sheet with code edge cases, SQL NULLs and the student's own notes.
+- **Five minutes left** — one favourite example, one first sentence to say when stuck and the stop button. No countdown pressure or new practice queue.
+
+The design draws on evidence for [retrieval on new questions](https://pubmed.ncbi.nlm.nih.gov/20804289/) and [spacing study sessions](https://pubmed.ncbi.nlm.nih.gov/16719566/). Timing thresholds, rewards and review intervals are product hypotheses to test with students.

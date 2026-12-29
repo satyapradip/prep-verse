@@ -1,0 +1,30 @@
+import { readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+const digest = (data) => createHash("sha256").update(data).digest("hex");
+const routes = ["/", "/sql/count-after-left-join/", "/challenge/placement-01/"];
+const paths = new Set(routes);
+const files = [];
+for (const url of paths) {
+  const name = url.split("?")[0];
+  const data = readFileSync(
+    "out" + name + (name.endsWith("/") ? "index.html" : ""),
+  );
+  files.push({ url, size: data.length, hash: digest(data) });
+  if (routes.includes(url)) {
+    for (const [, asset] of data
+      .toString()
+      .matchAll(/(?:href|src)="(\/_next\/static\/[^"]+|\/icon\.svg[^"]*)"/g))
+      paths.add(asset);
+  }
+  if (name.endsWith(".css")) {
+    for (const [, font] of data
+      .toString()
+      .matchAll(/url\(["']?(\.\.\/media\/[^"')]+\.woff2)/g))
+      paths.add(new URL(font, "http://localhost" + name).pathname);
+  }
+}
+const version = digest(JSON.stringify(files)).slice(0, 12);
+const size = files.reduce((n, f) => n + f.size, 0);
+writeFileSync("out/starter.json", JSON.stringify({ version, size, files }));
+copyFileSync("scripts/worker.js", "out/prepverse-worker.js");
+console.log("Offline starter", version, files.length, "files", size, "bytes");
