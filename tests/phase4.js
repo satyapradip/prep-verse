@@ -45,7 +45,7 @@ async page=>{
  await show("Java · DBMS");
  await a.getByRole("button",{name:/Custom mock/}).click();
  assert(await button("Start mock").isDisabled(),"empty mock enabled");
- await click("SQL");await show("Only 2 fit");
+ await click("SQL");await a.getByRole("combobox",{name:"Questions",exact:true}).selectOption("8");await show("Only 5 fit");
  await a.getByLabel("Round timer").selectOption("timed");
  await a.getByLabel("Minutes").fill("0");
  assert(await button("Start mock").isDisabled(),"zero minutes");
@@ -120,7 +120,7 @@ async page=>{
  await a.getByRole("combobox",{name:"Questions",exact:true}).selectOption("24");
  const exposures=(await read(a)).state.seen.length;
  assert(exposures===7,"visited exposure count "+exposures);
- await show("24 questions · "+exposures+" repeats");
+ await show("24 questions · 0 repeats");
  await click("Start mock");await show("Question 1 of 24");
  await layout("full map");await click("Question 24, Unvisited");await show("Question 24 of 24");
  await click("Finish mock");await click("Confirm submission");await show("0 of 24 correct");

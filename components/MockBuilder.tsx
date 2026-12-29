@@ -18,7 +18,14 @@ import {
   maxMinutes,
   type Preset,
 } from "../lib/mock";
-import { subjects, type Subject } from "../lib/content/skills";
+import { coverageFor } from "../lib/coverage";
+import {
+  subjects,
+  skills,
+  topics,
+  goals,
+  type Subject,
+} from "../lib/content/skills";
 import type { StudyControls } from "./useStudy";
 
 export function MockEntry({
@@ -83,7 +90,7 @@ export function MockBuilder({
     (!Number.isInteger(config.minutes) ||
       config.minutes < 1 ||
       config.minutes > maxMinutes);
-  const { selected, available, repeats, coverage } = preview(
+  const { selected, available, unseen, repeats, coverage } = preview(
     study.state,
     config,
   );
@@ -221,7 +228,15 @@ export function MockBuilder({
                 <b>{length}</b> {length === 1 ? "question" : "questions"} ·{" "}
                 {repeats} {repeats === 1 ? "repeat" : "repeats"}
               </div>
-              <p>{available} unique questions available</p>
+              <p>
+                {available} available · {unseen} unseen
+              </p>
+              {available > 0 && !unseen && (
+                <p className="mockNotice">
+                  You’ve seen this pool. Add subjects for more variety or
+                  revisit earlier questions.
+                </p>
+              )}
               {!setup.subjects.length ? (
                 <p className="mockNotice">Choose at least one subject.</p>
               ) : !invalid && length < setup.count ? (
@@ -233,6 +248,16 @@ export function MockBuilder({
                 <>
                   <strong>In this round</strong>
                   <p>{coverage.join(" · ")}</p>
+                  {coverage.length < setup.subjects.length && (
+                    <p className="mockNotice">
+                      Outside this round ·{" "}
+                      {setup.subjects
+                        .filter((s) => !coverage.includes(s))
+                        .join(", ")}
+                      . Unseen questions come first. Increase the length or
+                      narrow your selection.
+                    </p>
+                  )}
                   {timed && (
                     <p>
                       About {Math.round((config.minutes * 60) / length)} seconds
@@ -242,6 +267,32 @@ export function MockBuilder({
                 </>
               )}
             </div>
+            {!!available && (
+              <details className="skillPreview">
+                <summary>Subjects &amp; learning goals</summary>
+                {setup.subjects.map((subject) => {
+                  const list = topics.filter(
+                    (t) => skills[t].subject === subject,
+                  );
+                  const stats = coverageFor(study.state, list);
+                  return (
+                    <div key={subject}>
+                      <strong>
+                        {subject} · {stats.unseen} unseen of {stats.available}
+                      </strong>
+                      {list.map((t) => (
+                        <small key={t}>
+                          <b>{skills[t].name}</b> ·{" "}
+                          {coverageFor(study.state, [t]).unseen} unseen
+                          <br />
+                          {goals[t]}
+                        </small>
+                      ))}
+                    </div>
+                  );
+                })}
+              </details>
+            )}
             <p>
               Skip, flag and return before submitting. Blanks earn no points and
               create no reviews. Submitting marks every question seen.

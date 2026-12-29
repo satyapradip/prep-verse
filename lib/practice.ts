@@ -1,4 +1,11 @@
-import { items, question, type ItemId, type Topic } from "./catalogue.ts";
+import { expose, selectPublic } from "./coverage.ts";
+import {
+  skills,
+  items,
+  question,
+  type ItemId,
+  type Topic,
+} from "./catalogue.ts";
 export { topics, type Topic } from "./catalogue.ts";
 export const tracks = {
   General: [
@@ -155,27 +162,8 @@ export function openItem(
     if (review?.due && review.unused.length) {
       itemId = review.unused[0];
       reviewId = review.id;
-    } else if (review && !review.unused.length) {
-      // The reserve is exhausted. Revisit an exposed public prompt without claiming a new check.
-      const prior = items.find(
-        (q) =>
-          q.topic === topic &&
-          q.role === "practice" &&
-          state.seen.includes(q.id),
-      );
-      itemId = prior?.id ?? review.itemId;
     } else {
-      const publicItems = items.filter(
-        (q) => q.topic === topic && q.role === "practice",
-      );
-      const last = state.attempts.find(
-        (a) => a.topic === topic && question(a.itemId).role === "practice",
-      );
-      const index = publicItems.findIndex((q) => q.id === last?.itemId);
-      itemId = (
-        publicItems.find((q) => !state.seen.includes(q.id)) ??
-        publicItems[(index + 1) % publicItems.length]
-      ).id;
+      itemId = selectPublic(state, [skills[topic].subject], 1, topic)[0].id;
     }
   }
   const seen = state.seen.includes(itemId);
@@ -188,7 +176,7 @@ export function openItem(
   };
   return {
     opening,
-    state: seen ? state : { ...state, seen: [...state.seen, itemId] },
+    state: expose(state, [itemId]),
   };
 }
 export function grade(

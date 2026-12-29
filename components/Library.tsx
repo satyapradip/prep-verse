@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { Search, ArrowRight, Timer, SearchX } from "lucide-react";
 import { subjects, skills } from "../lib/content/skills";
-import { matchingTopics, lastMinute } from "../lib/discovery";
+import { coverageFor } from "../lib/coverage";
+import { matchingTopics, lastMinute, recommend } from "../lib/discovery";
 import type { State, Topic } from "../lib/practice";
 import { Topics, type Start } from "./StudyModes";
 
@@ -43,6 +44,9 @@ export function Library({
   const [subject, filter] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const list = matchingTopics(query, subject);
+  const { available, unseen } = coverageFor(state, list);
+  const next = recommend(state, list);
+  const broaden = !unseen && coverageFor(state).unseen > 0;
   function reset() {
     search("");
     filter("");
@@ -83,14 +87,41 @@ export function Library({
               {Object.keys(subjects)
                 .sort()
                 .map((name) => (
-                  <option key={name}>{name}</option>
+                  <option key={name} value={name}>
+                    {name} ·{" "}
+                    {coverageFor(state, matchingTopics("", name)).unseen} unseen
+                  </option>
                 ))}
             </select>
           </label>
         </div>
+        {next && (
+          <section className="nextSkill">
+            <div>
+              <span className="eyebrow">{next.title}</span>
+              <h3>{skills[next.topic].name}</h3>
+              <p>{next.reason}</p>
+            </div>
+            <div className="nextActions">
+              <button
+                className="quiet row"
+                onClick={() => start("Suggested practice", [next.topic])}
+              >
+                {next.repeat ? "Try a repeat" : "Try an unseen question"}
+                <ArrowRight size={16} />
+              </button>
+              {broaden && (
+                <button className="textLink" onClick={reset}>
+                  Explore other subjects
+                </button>
+              )}
+            </div>
+          </section>
+        )}
         <div className="between matches">
           <span role="status">
-            {list.length} {list.length === 1 ? "skill" : "skills"}
+            {list.length} {list.length === 1 ? "skill" : "skills"} · {available}{" "}
+            available · {unseen} unseen
           </span>
           {(query || subject) && (
             <button className="quiet" onClick={reset}>
@@ -99,7 +130,7 @@ export function Library({
           )}
         </div>
         {list.length ? (
-          <Topics list={list} start={start} />
+          <Topics list={list} start={start} state={state} />
         ) : (
           <div className="empty">
             <SearchX size={32} />

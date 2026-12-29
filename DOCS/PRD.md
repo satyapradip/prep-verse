@@ -24,6 +24,10 @@ The [expanded library](PHASE-3.md) has 48 active prompts, 12 skills and 10 subje
 
 [Mock rounds](PHASE-4.md) let a student choose a preset or subjects, inspect actual coverage and known repeats, then practise pacing without hints. Confirm submission with outstanding answers visible. Support autosave, flagging, revisiting, an optional hideable total timer, offline recovery, a printable private summary and one untimed practice action. Distinguish unanswered items from observed errors and never predict hiring success.
 
+## Phase 5 scope
+
+[Deeper practice](PHASE-5.md) supplies five public examples and three reserved transfer checks per skill. Let a learner compare unseen counts by subject and skill, understand the goal, practise an unresolved skill, and distinguish new and repeated questions before a mock. Use history to vary rounds. Disclose omitted subjects and short pools. Keep earlier attempts, drafts, saved answers, deadlines and XP intact across offline upgrades. [Company paths](COMPANY-PREP.md) are proposed next.
+
 Pilot criteria below also include future work. Human editorial sign-off and on-device student testing remain open.
 
 ## Pilot acceptance criteria

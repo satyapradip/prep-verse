@@ -7,6 +7,7 @@ out/
 output/CountUp.json
 output/phase2-baseline/
 output/phase3-baseline/
+output/phase4-baseline/
 output/playwright/ref*
 output/playwright/*-view.png
 output/playwright/*-sm.png

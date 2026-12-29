@@ -352,3 +352,88 @@
     display: none;
   }
 }
+.nextSkill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: var(--light);
+  padding: 18px 20px;
+  border-radius: 16px;
+  margin: 8px 0;
+}
+.nextSkill > div:first-child {
+  flex: 1 1 260px;
+}
+.nextSkill h3 {
+  font-size: 20px;
+  margin: 5px 0;
+}
+.nextSkill p {
+  font-size: 14px;
+  color: #385244;
+}
+.nextSkill .eyebrow,
+.skillPreview summary {
+  color: var(--accent);
+}
+.nextActions {
+  display: grid;
+  gap: 6px;
+}
+.nextActions .quiet {
+  background: white;
+  color: var(--accent);
+  border: 1px solid #b4ccba;
+  border-radius: 12px;
+  padding: 10px 14px;
+  justify-content: center;
+}
+.skillMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 10px;
+}
+.skillMeta b {
+  font-weight: 700;
+}
+.skillGoal {
+  font-weight: 450;
+}
+.catalogue .task > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.skillPreview summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  padding-block: 11px;
+}
+.skillPreview > div {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.skillPreview small {
+  margin: 4px 0;
+}
+@container (max-width:450px) {
+  .workspace .catalogue .task {
+    gap: 8px;
+    padding: 12px;
+  }
+  .catalogue .task .tile {
+    display: none;
+  }
+  .nextSkill {
+    padding: 14px;
+  }
+  .nextActions {
+    width: 100%;
+  }
+}

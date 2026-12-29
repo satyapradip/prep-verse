@@ -273,10 +273,10 @@ function Starter() {
                   Ready offline
                 </strong>
                 {label(saved)}
-                {saved.catalog !== 4 && (
+                {saved.catalog !== 5 && (
                   <p>
-                    Earlier pack · {saved.catalog === 3 ? 12 : 5} skills. Update
-                    before using mocks offline.
+                    Earlier pack · {saved.catalog === undefined ? 20 : 48}{" "}
+                    questions. Update before using the expanded library offline.
                   </p>
                 )}
               </>
@@ -390,7 +390,14 @@ function Backups({ study }: { study: StudyControls }) {
         />
         <button
           className="quiet row"
-          disabled={busy || reading || !!session || stale || status !== "local"}
+          disabled={
+            busy ||
+            reading ||
+            !!session ||
+            !!study.draft ||
+            stale ||
+            status !== "local"
+          }
           onClick={() => input.current?.click()}
         >
           <Upload size={16} />
@@ -415,7 +422,9 @@ function Backups({ study }: { study: StudyControls }) {
           </button>
         )}
       </div>
-      {session && <p>Finish or discard the saved set before importing.</p>}
+      {(session || study.draft) && (
+        <p>Finish or discard the saved set before importing.</p>
+      )}
       {incoming && (
         <div className="packInfo">
           <strong>Restore preview</strong>

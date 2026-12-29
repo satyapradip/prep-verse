@@ -3,7 +3,10 @@ import { feedback } from "./content/feedback.ts";
 import { systems } from "./content/systems.ts";
 import { languages } from "./content/languages.ts";
 import { reasoning } from "./content/reasoning.ts";
-import { skills, topics, subjects } from "./content/skills.ts";
+import { dataCases } from "./content/dataCases.ts";
+import { runtimeCases } from "./content/runtimeCases.ts";
+import { logicCases } from "./content/logicCases.ts";
+import { goals, skills, topics, subjects } from "./content/skills.ts";
 import type { Authored } from "./content/author.ts";
 export { skills, topics, type Topic } from "./content/skills.ts";
 export type { Question } from "./content/author.ts";
@@ -14,7 +17,14 @@ const original = legacy.map((q) => ({
     i === q.key ? null : feedback[q.id][i < q.key ? i : i - 1],
   ),
 }));
-const additions = [...systems, ...languages, ...reasoning];
+const additions = [
+  ...systems,
+  ...languages,
+  ...reasoning,
+  ...dataCases,
+  ...runtimeCases,
+  ...logicCases,
+];
 export type ItemId =
   (typeof legacy)[number]["id"] | (typeof additions)[number]["id"];
 type Entry = Authored & { id: ItemId };
@@ -94,11 +104,15 @@ export function validateContent(bank: readonly Authored[]) {
     if (
       !Object.hasOwn(subjects, skills[t].subject) ||
       skills[t].id !== t ||
+      !goals[t]?.trim() ||
       Object.values(skills[t]).some((v) => !v.trim())
     )
       throw Error("Invalid skill " + t);
     for (const role of ["practice", "followup"]) {
-      if (bank.filter((q) => q.topic === t && q.role === role).length < 2)
+      if (
+        bank.filter((q) => q.topic === t && q.role === role).length <
+        (role === "practice" ? 5 : 3)
+      )
         throw Error("Incomplete " + t + " " + role + " bank");
     }
   }
@@ -109,6 +123,7 @@ export function validateContent(bank: readonly Authored[]) {
 validateContent([...original, ...additions]);
 validateContent(items);
 
+export const publicItems = items.filter((q) => q.role === "practice");
 export const isTopic = (id: unknown): id is (typeof topics)[number] =>
   topics.some((t) => t === id);
 export const isItem = (id: unknown): id is ItemId =>

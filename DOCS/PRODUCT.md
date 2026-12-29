@@ -99,7 +99,9 @@ The [selected design](DESIGN.md) combines all five Next.js studies. Today shows 
 
 ## Curriculum
 
-Start with **12 skills**. Each gets an original diagnostic, a guided example, an independent variation and a held-back problem. Include two difficulty levels, one misconception per distractor, a spoken follow-up and a printable note. The first 48 prompts are a small pilot bank. Expand successful skills to at least eight variants before claiming repeatable mock coverage.
+[Phase 5](PHASE-5.md) now offers eight examples per skill. Show how many public items remain unseen before the learner starts, and explain when the next example will be familiar. When a student makes several errors, give a concrete first step for the most frequently missed skill. The [next proposal](COMPANY-PREP.md) adds company-specific preparation alongside the subject path.
+
+The initial pilot plan was to start with **12 skills**. Each gets an original diagnostic, a guided example, an independent variation and a held-back problem. Include two difficulty levels, one misconception per distractor, a spoken follow-up and a printable note. The first 48 prompts are a small pilot bank. Expand successful skills to at least eight variants before claiming repeatable mock coverage.
 
 | Track | First 12 skills across five tracks | Expansion |
 | --- | --- | --- |

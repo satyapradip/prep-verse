@@ -36,7 +36,7 @@ test("12 skills span 10 subjects and every wrong choice has a distinct explanati
     for (const role of ["practice", "followup"])
       assert.equal(
         items.filter((q) => q.topic === topic && q.role === role).length,
-        2,
+        role === "practice" ? 5 : 3,
       );
     assert.ok(skills[topic].say.endsWith("?"));
   }
@@ -56,7 +56,9 @@ test("12 skills span 10 subjects and every wrong choice has a distinct explanati
 });
 test("prior catalogue, saved OS round, backups and revisions remain readable", () => {
   assert.equal(
-    createHash("sha256").update(JSON.stringify(items)).digest("hex"),
+    createHash("sha256")
+      .update(JSON.stringify(items.slice(0, 48)))
+      .digest("hex"),
     "3b2918999733f78670745887eac7b9855836709b49fd65c59f653d477ec1121d",
   );
   assert.equal(
@@ -146,7 +148,7 @@ test("last-minute practice uses actual unresolved skills and protects all reserv
       101 + dayMs,
     );
     assert.equal(question(warmup.session.opening.itemId).role, "practice");
-    assert.equal(reviewQueue(warmup.state, 101 + dayMs)[0].unused.length, 2);
+    assert.equal(reviewQueue(warmup.state, 101 + dayMs)[0].unused.length, 3);
     const fresh = openItem(
       warmup.state,
       { mode: "review", topic },

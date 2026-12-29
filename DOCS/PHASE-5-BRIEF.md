@@ -1,0 +1,19 @@
+# Phase 5 archived brief · Deeper practice and varied mocks
+
+[Phase 4](PHASE-4.md) demonstrated a real coverage constraint. A Java-only or SQL-only mock can draw just two unique public questions. Two delayed checks per skill can also run out. Expand the existing skills before broadening the product. This is a recommendation based on pool size, with student impact still to be tested.
+
+~~~text
+Start Phase 5 of Prepverse in D:\Prep-verse. Act as a curriculum author, learning science specialist, full-stack engineer, product designer, offline-first architect and QA engineer. Read DOCS/NEXT-PROMPT.md completely. Follow AGENTS.md, RULES.md, MEMORY.md, PRD.md, PRODUCT.md, STACK.md, ARCHITECTURE.md, DESIGN.md, ACCEPTANCE.md, LAUNCH.md, CONTENT.md and PHASE-4.md inside DOCS. Inspect the source, preserve existing user work and run npm.cmd run check before editing.
+
+1. Measure current subject, skill, public and reserve coverage. Expand the 12 existing skills from 48 to at least 96 original active prompts, with at least five public and three reserved examples per skill. Preserve every existing item, revision, role, exposure and challenge ID. Author genuinely different reasoning scenarios, including transfer and boundary cases. Include a first-step hint, worked solution and a misconception-specific explanation for each wrong choice. Use trusted fixtures or independently checkable reasoning for every key. Keep human editorial status honest. Never copy question banks or run learner code.
+
+2. Improve repeat practice. Make the mock selector prefer unseen questions, cover the requested subjects fairly and vary familiar selections using actual history. Avoid immediate repeats when alternatives exist. Pin the preview at start. Explain any coverage shortfall, preserve known-repeat labels and protect every reserved example across search, practice, warm-ups, mocks and sharing. A correct public answer must never clear delayed Review.
+
+3. Make coverage understandable in Practice and the mock preview. Show available and unseen public counts, concise learning goals and a useful next action when a pool runs out. Preserve the sage design, accessible controls, all eight sections, private debrief and original challenge and guide. Avoid claims of mastery or hiring predictions.
+
+4. Preserve v1–v4 history, private JSON backup, undo, active sets and pinned mock drafts. Test reopening an actual Phase 4 mock after an interrupted offline update. Retain the timing, exact-once grading and storage conflict rules. Keep Next.js static export, strict TypeScript, local assets and the 1,300,000-byte and 40-file starter budget. Measure the effect of new assets. Split optional content only where measurements justify it and keep installed content usable offline.
+
+5. Add automated coverage for accuracy, content validation, old revisions, reserve isolation, pool exhaustion, mixed-skill coverage, repeated rounds, clock changes, failed writes, conflicting tabs, backup and rollback. Run npm.cmd run check, all applicable browser scripts, real stopped-server cold restarts and update checks on loopback. Inspect phone, tablet, desktop, keyboard, focus, contrast, print, reduced motion, 200% zoom, console errors, requests and pack bytes. Fix failures. Separate simulated checks from human review and student outcomes.
+
+Work autonomously. Ask only for genuine blockers. No accounts, trackers, paid services, fake metrics, placeholders, live assessment assistance, external messages or public deployment. Keep indexing off. Update relevant DOCS files, MEMORY.md, acceptance evidence, screenshots, authoring ledger, rollback instructions and the Phase 5 record. Archive this prompt and write a Phase 6 brief based on the evidence. After verification commit and push to satyapradip/prep-verse on GitHub and confirm the remote commit. Report local links, results, limitations, costs and recommendations. Finish with the copy-ready Phase 6 master prompt.
+~~~

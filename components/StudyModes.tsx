@@ -21,14 +21,18 @@ import {
   type Topic,
   type State,
 } from "../lib/practice";
+import { goals } from "../lib/content/skills";
+import { coverageFor } from "../lib/coverage";
 import { skill, iconFor } from "../lib/questions";
 import { Hills, Mascot } from "./Artwork";
 
 export type Start = (title: string, list: readonly Topic[]) => void;
 export function Topics({
+  state,
   list,
   start,
 }: {
+  state?: State;
   list: readonly Topic[];
   start: Start;
 }) {
@@ -36,6 +40,7 @@ export function Topics({
     <div>
       {list.map((id) => {
         const Icon = iconFor(id);
+        const stats = state ? coverageFor(state, [id]) : null;
         return (
           <button
             key={id}
@@ -47,7 +52,19 @@ export function Topics({
             </span>
             <span>
               <strong>{skill(id).name}</strong>
-              <small>{skill(id).subject}</small>
+              {stats ? (
+                <>
+                  <small className="skillGoal">{goals[id]}</small>
+                  <span className="skillMeta">
+                    <b>{skill(id).subject}</b>
+                    <span>
+                      {stats.unseen} unseen of {stats.available}
+                    </span>
+                  </span>
+                </>
+              ) : (
+                <small>{skill(id).subject}</small>
+              )}
             </span>
             <ChevronRight size={19} />
           </button>

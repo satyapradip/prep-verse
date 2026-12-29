@@ -4,6 +4,8 @@
 
 [Current desktop](Workspace-1360.png) · [Current phone](Workspace-390.png) · [Visibility and acceptance](ACCEPTANCE.md)
 
+In [Practice](Library.png), put the recommendation and its reason near the filters. Pair a plain-language goal with public availability and unseen counts. When a pool runs out, offer [familiar practice or another subject](Coverage-exhausted.png). The [mock preview](Mock-repeat.png) keeps repeat and shortfall notices visible, with detailed skill goals in a disclosure. Keep keyboard focus visible when clearing filters and avoid using colour alone to communicate coverage.
+
 | Concept | Live surface | Purpose |
 | --- | --- | --- |
 | Orbit | Today, Practice and Review | See actual activity, begin a daily set and find follow-ups. |

@@ -2,6 +2,9 @@
 
 ## Learning experience
 
+- Follow [the authoring ledger](CONTENT.md). Keep at least five public and three reserved examples per graded skill. Derive available and unseen counts from public IDs and local exposure. An unseen count is never a measure of mastery.
+- Keep verified papers, official samples, documented patterns and original simulations distinct. Record gaps in historical evidence and avoid implying that a sample appeared in a specific exam.
+
 - Start with a usable exercise. Make setup optional. Show one clear action when a learner gets stuck.
 - Preserve the first outcome. Separate hints, independent answers, timeouts and self-reports. Never turn practice metrics into a hiring prediction.
 - Keep sample metrics labelled and isolated from learner history. Do not infer a medical condition from timing or mistakes.

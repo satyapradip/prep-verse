@@ -145,6 +145,20 @@ export const skills = {
     answer: string;
   };
 };
+export const goals: Record<Topic, string> = {
+  sql: "Count real matches without losing empty groups.",
+  aptitude: "Track the changing base across percentage steps.",
+  dsa: "Keep valid candidates as the search interval shrinks.",
+  js: "Trace which bindings a callback keeps.",
+  os: "Distinguish a blocked chain from a deadlock.",
+  atomicity: "Predict which changes survive a rollback.",
+  pointers: "Justify each move before discarding a candidate.",
+  ratios: "Convert proportional parts to actual quantities.",
+  tcp: "Recover message boundaries across stream reads.",
+  override: "Resolve calls using signatures and runtime types.",
+  strings: "Choose a safe content comparison in Java.",
+  mutable: "Trace shared objects through mutations and copies.",
+};
 export const keywords: Record<Topic, string> = {
   sql: "count left join null aggregate",
   aptitude: "percent discounts",

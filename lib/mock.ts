@@ -1,5 +1,5 @@
 import {
-  items,
+  topics,
   question,
   isItem,
   skills,
@@ -7,6 +7,7 @@ import {
   type Topic,
 } from "./catalogue.ts";
 import { subjects, type Subject } from "./content/skills.ts";
+import { coverageFor, selectPublic, expose } from "./coverage.ts";
 import { grade, dayMs, type State } from "./practice.ts";
 
 export const presets = {
@@ -90,42 +91,18 @@ function validSetup(s: Setup) {
     integer(s.minutes, 0, maxMinutes)
   );
 }
-// Rotate subjects, then skills within a subject. Unseen items always go first.
+// Selection is deterministic against the profile token checked by the write transaction.
 export function preview(state: State, setup: Setup) {
-  const pool = items.filter(
-    (q) =>
-      q.role === "practice" && setup.subjects.includes(skills[q.topic].subject),
-  );
-  const seen = new Set(state.seen);
-  const order: typeof pool = [];
-  for (const repeat of [false, true]) {
-    const groups = setup.subjects.map((subject) => {
-      const qs = pool.filter(
-        (q) => skills[q.topic].subject === subject && seen.has(q.id) === repeat,
-      );
-      const counts = new Map<Topic, number>();
-      const ranks = new Map<ItemId, number>();
-      for (const q of qs) {
-        const rank = counts.get(q.topic) ?? 0;
-        ranks.set(q.id, rank);
-        counts.set(q.topic, rank + 1);
-      }
-      return qs.sort((a, b) => ranks.get(a.id)! - ranks.get(b.id)!);
-    });
-    for (let row = 0; groups.some((group) => row < group.length); row++) {
-      for (const group of groups) if (group[row]) order.push(group[row]);
-    }
-  }
-  const selected = validSetup(setup) ? order.slice(0, setup.count) : [];
+  const list = topics.filter((t) => setup.subjects.includes(skills[t].subject));
+  const selected = validSetup(setup)
+    ? selectPublic(state, setup.subjects, setup.count)
+    : [];
   return {
-    available: pool.length,
+    ...coverageFor(state, list),
     selected,
-    repeats: selected.filter((q) => seen.has(q.id)).length,
+    repeats: selected.filter((q) => state.seen.includes(q.id)).length,
     coverage: [...new Set(selected.map((q) => skills[q.topic].subject))],
   };
-}
-function expose(state: State, ids: ItemId[]): State {
-  return { ...state, seen: [...new Set([...state.seen, ...ids])] };
 }
 export function startMock(state: State, setup: Setup, id: string, now: number) {
   check(validSetup(setup));
@@ -327,10 +304,14 @@ export function debrief(m: Mock) {
       correct: answers.filter((r) => r.outcome === "Correct").length,
     };
   });
+  // Prioritise repeated errors over isolated misses. Ties preserve round order.
+  const weakest = evidence.reduce((a, b) =>
+    b.answered - b.correct > a.answered - a.correct ? b : a,
+  );
   const target: Topic =
-    rows.find((r) => r.outcome === "Incorrect")?.q.topic ??
-    rows.find((r) => r.slot.choice === null)?.q.topic ??
-    rows[0].q.topic;
+    weakest.correct < weakest.answered
+      ? weakest.topic
+      : (rows.find((r) => r.slot.choice === null)?.q.topic ?? rows[0].q.topic);
   return {
     rows,
     expired,

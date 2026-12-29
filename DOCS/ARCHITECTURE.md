@@ -6,6 +6,14 @@
 
 **Current implementation.** The [stack decision](STACK.md) powers a unified guest workspace at `/`. The comparison gallery lives at `/designs/` and retains five static concept routes. The offline starter runs locally. Accounts and production hosting remain planned work.
 
+### Phase 5 coverage and recovery
+
+[Coverage](../lib/coverage.ts) filters the public catalogue. Seen IDs retain set semantics. Opening moves an ID to the end of the ordered set, providing recency without a new field. Earlier profiles retain their existing order. Exact past revisits cannot be reconstructed. For each slot prefer unseen, then balance subject use, rotate by last exposure and break ties by configured order. Within the subject balance skills, avoid the most recent graded batch and prefer less recently used skills and IDs. Remove each selection from the remaining candidates. Bound work to 24 scans of at most 60 candidates today. The fixed shared challenge remains stable.
+
+[Recommendations](../lib/discovery.ts) work inside the current search. Prefer a skill with unseen examples. Within that group prioritise unresolved misses, then assisted or late correct answers, older pending work, more unseen options and lower recency. Mock results target the skill with most mistakes. Blanks do not count as errors. Public success cannot resolve a pending check.
+
+[Offline](../lib/offline.ts) recognises installed manifests with absent catalogue or versions 3, 4 or 5. New downloads require catalogue 5. The paused mock can open pack management. Restore stays disabled during the draft. Keep database schema 1, profiles v3/v4, state v2 and backup format 1. See [upgrade and rollback](PHASE-5.md).
+
 ### Phase 4 mock state and scoring
 
 [The engine](../lib/mock.ts) selects public IDs using unseen-first subject rotation. It spreads a subject’s examples across skills. Preview and start use the same ordering. The write transaction compares the profile token before constructing the final plan. Pin all IDs, revisions and repeat flags at start, expose only visited slots during the assessment and expose every solution on submission. Bound the plan at 24. Draft fields include choice, explicit skip, flag, visit, current index, start, optional deadline, last event time and resumption.
@@ -14,11 +22,11 @@
 
 [The hook](../components/useStudy.ts) checks an absolute deadline on wake, at intervals and when writing a draft. Time at the transaction boundary decides eligibility. The first expiry or submission commits grading, review updates, exposure and the submitted marker together. Attempt IDs derive from the round UUID and slot index. A repeated finalisation cannot append another attempt. Conflicting tabs refresh. Submission uses the deadline timestamp if expired, even when reopened much later. Answers saved before expiry receive normal public grading with no per-question deadline. Unanswered slots never call grade. Review retains the independent delayed requirement. See [behaviour and rollback](PHASE-4.md).
 
-Offline catalogue 4 preserves the prior digest and cache pointer protocol. Readers detect older manifests lacking the catalogue field or carrying 3. Updates accept only catalogue 4. Download before disconnecting. The shared starter includes the mock interface without any learner records.
+At Phase 4, offline catalogue 4 preserved the prior digest and cache pointer protocol. Readers detect older manifests lacking the catalogue field or carrying 3. At that milestone updates required catalogue 4. Download before disconnecting. The shared starter includes the mock interface without any learner records.
 
 ### Phase 3 catalogue and delivery
 
-[Authoring](CONTENT.md) separates stable IDs from display names. The [catalogue](../lib/catalogue.ts) indexes current items by ID and history by ID and revision. An open set renders and grades the pinned revision. Attempts reference it. Exposure and XP remain keyed by ID. The first 20 prompts remain addressable at revision 1. There are 48 current records and one superseded wording. A new subject never becomes a valid v1 variant by accident.
+[Authoring](CONTENT.md) separates stable IDs from display names. The [catalogue](../lib/catalogue.ts) indexes current items by ID and history by ID and revision. An open set renders and grades the pinned revision. Attempts reference it. Exposure and XP remain keyed by ID. The first 20 prompts remain addressable at revision 1. At Phase 3 there were 48 current records and one superseded wording. A new subject never becomes a valid v1 variant by accident.
 
 [Discovery](../lib/discovery.ts) indexes public skill metadata locally. The last-minute selection uses pending attempts and the existing public practice path. Each target rotates three skills per local day. Today's due checks can override the base rotation.
 

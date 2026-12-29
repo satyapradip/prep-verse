@@ -2,6 +2,10 @@
 
 [Plan](README.md) · [Product](PRODUCT.md) · [Architecture](ARCHITECTURE.md)
 
+## Phase 5 release gates
+
+[Verification](PHASE-5.md) covers synthetic profiles. All 96 questions still need independent review. Before release observe students choosing a new example, explaining why a repeat appears, and returning for an independent check. Confirm keyboard and screen reader use and offline recovery on real devices. Keep indexing disabled. Review [company evidence](COMPANY-PREP.md) separately before presenting an employer-specific path.
+
 ## Choose a reason to return
 
 | Students can already find | What Prep-verse should demonstrate in the first visit |
@@ -65,7 +69,7 @@ Report first delayed submissions / eligible learner-skill pairs and fresh wins /
 
 ## Library rehearsal before recruiting
 
-[Phase 3 verification](PHASE-3.md) used synthetic profiles. Independent review is still pending for all 48 items. On a consented device ask a learner to find a skill using a familiar abbreviation, explain a wrong choice, then choose a short warm-up. Ask when the separate review is due. On return, record first independent transfer separately from repeat practice. Report participant and item counts with any findings. No pilot has run.
+[Phase 3 verification](PHASE-3.md) used synthetic profiles. That milestone covered the first 48 items. On a consented device ask a learner to find a skill using a familiar abbreviation, explain a wrong choice, then choose a short warm-up. Ask when the separate review is due. On return, record first independent transfer separately from repeat practice. Report participant and item counts with any findings. No pilot has run.
 
 ## Continuity rehearsal before recruiting
 

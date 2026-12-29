@@ -70,7 +70,7 @@ test("early, regular and challenge questions cannot expose reserved checks or cl
   s = play(s, early, due).state;
   s = play(s, { mode: "challenge", itemId: "sql.club" }, due + 1).state;
   assert.equal(s.pending.length, 1);
-  assert.equal(s.seen.length, 2);
+  assert.equal(s.seen.length, 3);
   assert.throws(() =>
     openItem(s, { mode: "challenge", itemId: "sql.repairs" }, "unsafe", due),
   );
@@ -102,12 +102,19 @@ test("exposure and unresolved reviews survive abandoned questions, reload and 50
   let s = decode(JSON.stringify(first.state));
   const second = openItem(s, retry, "abandon2", due + 1);
   assert.notEqual(first.opening.itemId, second.opening.itemId);
-  s = second.state;
+  const third = openItem(second.state, retry, "abandon3", due + 2);
+  assert.equal(third.opening.itemId, "sql.names");
+  s = third.state;
   for (let i = 0; i < 501; i++)
     s = play(s, { mode: "practice", topic: "js" }, due + 2 + i).state;
   assert.equal(s.attempts.length, 500);
   s = decode(JSON.stringify(s));
   assert.equal(reviewQueue(s, due + 999)[0].unused.length, 0);
+  assert.equal(
+    openItem(s, retry, "unseen", due + 999).opening.kind,
+    "practice",
+  );
+  for (let i = 0; i < 4; i++) s = play(s, retry, due + 999).state;
   const repeat = openItem(s, retry, "third", due + 999);
   assert.equal(repeat.opening.kind, "repeat");
   const again = play(s, retry, due + 999);

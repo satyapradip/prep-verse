@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { question, skills } from "../lib/catalogue";
 import { due, presets, type Mock } from "../lib/mock";
+import { Device } from "./Continuity";
 import type { StudyControls } from "./useStudy";
 
 export function clock(ms: number) {
@@ -188,6 +189,7 @@ export function MockRound({ study, m }: { study: StudyControls; m: Mock }) {
             </>
           )}
         </div>
+        {!expired && <Device study={study} />}
       </section>
     );
   const status = (p: typeof current) =>

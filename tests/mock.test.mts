@@ -50,10 +50,14 @@ test("complete pool, presets, scarcity and unseen preference protect the reserve
     assert.equal(p.selected.length, config.count);
   }
   const full = preview(initial, all);
-  assert.equal(full.available, 24);
+  assert.equal(full.available, 60);
   assert.equal(new Set(full.selected.map((q) => q.id)).size, 24);
   assert.ok(full.selected.every((q) => q.role === "practice"));
-  const seen = full.selected.slice(0, 20).map((q) => q.id);
+  const seen = items
+    .filter(
+      (q) => q.role === "practice" && !full.selected.slice(20).includes(q),
+    )
+    .map((q) => q.id);
   const next = preview({ ...initial, seen }, { ...all, count: 6 });
   assert.equal(next.repeats, 2);
   assert.deepEqual(
@@ -69,7 +73,7 @@ test("complete pool, presets, scarcity and unseen preference protect the reserve
   assert.equal(
     startMock(initial, { ...all, subjects: ["Java"] }, "x", 100).mock.plan
       .length,
-    2,
+    5,
   );
   for (const config of [
     { subjects: [] },
@@ -158,9 +162,9 @@ test("untimed submission, choice revision, error evidence, XP caps and delayed r
     }
     s = act(s, { type: "submit" }, dayMs + 1600);
   }
-  assert.equal(xp(s.state.attempts), 20);
+  assert.equal(xp(s.state.attempts), 50);
   const [pending] = reviewQueue(s.state, 2 * dayMs);
-  assert.equal(pending.unused.length, 2);
+  assert.equal(pending.unused.length, 3);
   assert.equal(pending.due, true);
 });
 test("empty submission, all answers, report retention and backup/undo invariants", () => {

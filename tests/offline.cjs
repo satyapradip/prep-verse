@@ -7,12 +7,15 @@ const { createServer } = require("node:http");
 const assert = require("node:assert/strict");
 const pack = JSON.parse(readFileSync("out/starter.json"));
 const phase3 = process.argv.includes("--phase3");
-const upgrade = phase3 || process.argv.includes("--upgrade");
-let dir = phase3
-  ? "output/phase3-baseline"
-  : upgrade
-    ? "output/phase2-baseline"
-    : "out";
+const phase4 = process.argv.includes("--phase4");
+const upgrade = phase4 || phase3 || process.argv.includes("--upgrade");
+let dir = phase4
+  ? "output/phase4-baseline"
+  : phase3
+    ? "output/phase3-baseline"
+    : upgrade
+      ? "output/phase2-baseline"
+      : "out";
 const baseline = JSON.parse(readFileSync(dir + "/starter.json"));
 const files = new Set([
   ...baseline.files.map((f) => f.url.split("?")[0]),
@@ -98,27 +101,67 @@ async function run() {
         ).cache,
     );
   const a = await active(p);
+  const readMock = (page) =>
+    page.evaluate(
+      () =>
+        new Promise((resolve, reject) => {
+          const req = indexedDB.open("prepverse-study");
+          req.onsuccess = () => {
+            const db = req.result;
+            const get = db
+              .transaction("profiles")
+              .objectStore("profiles")
+              .get("guest");
+            get.onsuccess = () => {
+              db.close();
+              resolve(JSON.parse(get.result).mock);
+            };
+            get.onerror = () => reject(get.error);
+          };
+        }),
+    );
+  let pinned;
+  const startMock = async (page) => {
+    await click(page, "Sprints");
+    await click(page, "Build a mock");
+    await page.getByLabel("Round timer").selectOption("timed");
+    await click(page, "Start mock");
+    await click(page, "Flag");
+    await button(page, "Flagged").waitFor();
+    await page.getByRole("radio").first().click();
+    await page.locator(".exam[aria-busy=false] input:checked").waitFor();
+    await click(page, "Next");
+    await page.getByText("Question 2 of 5", { exact: true }).waitFor();
+  };
   if (upgrade) {
-    assert.equal(baseline.catalog, phase3 ? 3 : undefined);
+    assert.equal(baseline.catalog, phase4 ? 4 : phase3 ? 3 : undefined);
     const download = p.waitForEvent("download");
     await click(p, "Export JSON");
     const backup = await (await download).path();
     const { parseBackup } = await import("../lib/backup.ts");
     const prior = parseBackup(readFileSync(backup, "utf8"));
     assert.equal(prior.attempts[0].itemId, "os.order");
-    assert.equal(prior.attempts[0].revision, phase3 ? 2 : 1);
+    assert.equal(prior.attempts[0].revision, phase3 || phase4 ? 2 : 1);
     await click(p, "Close device settings");
-    await p.getByLabel("Time per question").selectOption("60");
-    await click(p, "Start practice");
-    await click(p, "I’m stuck");
-    await p.locator(".choice").nth(1).click();
-    await p.locator(".choice[aria-pressed=true]").waitFor();
-    await click(p, "Resume later");
-    await button(p, "Resume set").waitFor();
+    if (phase4) {
+      await startMock(p);
+      await click(p, "Resume later");
+      await button(p, "Resume mock").waitFor();
+      pinned = await readMock(p);
+    } else {
+      await p.getByLabel("Time per question").selectOption("60");
+      await click(p, "Start practice");
+      await click(p, "I’m stuck");
+      await p.locator(".choice").nth(1).click();
+      await p.locator(".choice[aria-pressed=true]").waitFor();
+      await click(p, "Resume later");
+      await button(p, "Resume set").waitFor();
+    }
     dir = "out";
     await p.reload();
-    await button(p, "Resume set").waitFor();
+    await button(p, phase4 ? "Resume mock" : "Resume set").waitFor();
     await click(p, "Offline & backup");
+    if (phase4) assert.equal(await button(p, "Import JSON").isDisabled(), true);
     await p.getByText("Earlier pack", { exact: false }).waitFor();
     await p.getByText("Update available", { exact: false }).waitFor();
   } else await p.screenshot({ path: "DOCS/Offline-ready.png" });
@@ -130,13 +173,19 @@ async function run() {
     // Exercise the intact old application offline before retrying the update.
     await context.setOffline(true);
     await p.reload();
-    await button(p, "Resume set").waitFor();
-    await click(p, "Offline & backup");
-    await p
-      .getByText(phase3 ? "Keep all 12 skills" : "Keep all five skills", {
-        exact: false,
-      })
-      .waitFor();
+    if (phase4) {
+      await button(p, "Resume mock").waitFor();
+      assert.deepEqual(await readMock(p), pinned);
+      assert.equal(await button(p, "Offline & backup").count(), 0);
+    } else {
+      await button(p, "Resume set").waitFor();
+      await click(p, "Offline & backup");
+      await p
+        .getByText(phase3 ? "Keep all 12 skills" : "Keep all five skills", {
+          exact: false,
+        })
+        .waitFor();
+    }
     await context.setOffline(false);
     await p.reload();
     await click(p, "Offline & backup");
@@ -175,26 +224,23 @@ async function run() {
     });
   watchResponses(p);
   await p.goto(root);
-  await click(p, "Resume set");
-  await p.locator(".choice[aria-pressed=true]").waitFor();
-  await p.getByText("Hint used").waitFor();
-  await click(p, "Check answer");
-  await p.getByText("With a hint", { exact: false }).first().waitFor();
-  await click(p, "Exit set");
-  await click(p, "Sprints");
-  await click(p, "Build a mock");
-  await p.getByLabel("Round timer").selectOption("timed");
-  await click(p, "Start mock");
-  await click(p, "Flag");
-  await button(p, "Flagged").waitFor();
-  await p.getByRole("radio").first().click();
-  await p.locator(".exam[aria-busy=false] input:checked").waitFor();
-  await click(p, "Next");
-  await p.getByText("Question 2 of 5", { exact: true }).waitFor();
+  if (phase4) {
+    assert.deepEqual(await readMock(p), pinned);
+    await button(p, "Resume mock").waitFor();
+  } else {
+    await click(p, "Resume set");
+    await p.locator(".choice[aria-pressed=true]").waitFor();
+    await p.getByText("Hint used").waitFor();
+    await click(p, "Check answer");
+    await p.getByText("With a hint", { exact: false }).first().waitFor();
+    await click(p, "Exit set");
+    await startMock(p);
+  }
   await context.close();
   p = await start(true);
   watchResponses(p);
   await p.goto(root);
+  if (phase4) assert.deepEqual(await readMock(p), pinned);
   await click(p, "Resume mock");
   await p.getByText("Question 2 of 5", { exact: true }).waitFor();
   await p.getByText("1 answered · 4 unanswered").waitFor();
@@ -206,6 +252,10 @@ async function run() {
   await p.locator(".reportBanner").waitFor();
   await click(p, "Back to Sprints");
   await click(p, "Practice");
+  await p
+    .getByText(/60 available/)
+    .first()
+    .waitFor();
   await p.getByRole("searchbox").fill("cn");
   await p
     .locator(".catalogue .task")
@@ -240,11 +290,12 @@ async function run() {
   );
   await click(p, "Close device settings");
   await p.locator("nav button").filter({ hasText: "Review" }).click();
-  await button(p, "Practise early").waitFor();
+  await button(p, "Practise early").first().waitFor();
   assert.deepEqual(errors, []);
   console.log({
     upgrade,
     phase3,
+    phase4,
     mockColdRestart: true,
     offlineColdRestart: true,
     serverStopped: true,

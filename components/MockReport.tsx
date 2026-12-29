@@ -90,7 +90,7 @@ export function MockReport({
           <h2>{skills[r.target].name}</h2>
           <p>
             {missed
-              ? "Revisit your first miss. Check Review for the next available follow-up."
+              ? "Revisit the skill with the most missed answers. Check Review for the next available follow-up."
               : r.answered < r.rows.length
                 ? "Try an unanswered topic at your own pace. No review was added for a blank."
                 : "Explain your first solution aloud, then try the same skill again."}

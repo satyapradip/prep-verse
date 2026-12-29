@@ -47,6 +47,7 @@ import {
   independent,
   type Topic,
 } from "../lib/practice";
+import { coverageFor } from "../lib/coverage";
 import { skill } from "../lib/questions";
 
 const sections = [
@@ -481,13 +482,16 @@ export default function Workspace() {
                   <p>{skill(r.topic).rule}</p>
                   {!r.unused.length && (
                     <p>
-                      Keep practising. Repeats cannot count as fresh recoveries.
+                      Public practice can help you rehearse. It won’t clear this
+                      review.
                     </p>
                   )}
                   <div className="row">
                     <button className="cta" onClick={() => retry(r.topic)}>
                       {!r.unused.length
-                        ? "Repeat practice"
+                        ? coverageFor(state, [r.topic]).unseen
+                          ? "Practise another"
+                          : "Repeat practice"
                         : r.due
                           ? "Retry"
                           : "Practise early"}

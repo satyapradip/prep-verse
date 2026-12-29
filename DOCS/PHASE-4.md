@@ -1,6 +1,6 @@
 # Phase 4 · Mock assessment rehearsal
 
-30 December 2026 IST · Local verification · [Original brief](PHASE-4-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Next brief](NEXT-PROMPT.md)
+30 December 2026 IST · Local verification · [Original brief](PHASE-4-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Next brief](PHASE-5-BRIEF.md)
 
 ## Try it
 
@@ -60,4 +60,4 @@ Pack `aba95e448010` added 34,338 bytes or about 3.24%. It remains under 1,300,00
 - One active activity and one most recent report per browser profile. Requires working IndexedDB for mocks. Timer enforcement uses local wall time. Browser suspension defers processing until the next wake or reopen. Failed writes require a retry. Private sessions or storage eviction can erase local history. Back up submitted work in advance.
 - The public pool has just two examples per skill. All 24 reserved checks remain protected. A static bundle allows inspection, so these are self-directed simulations. The report describes attempts and wall-clock time. It makes no claim about readiness, speed causes or hiring outcomes. Real phones, native browser zoom, screen readers, other browser engines, independent editorial review and learning outcomes remain unverified.
 - For a failed download, reconnect and retry without clearing progress. Once a mock has started, Phase 3 cannot read the v4 profile. Use a compatible Phase 4 build to finish it, print any report and export committed history. Roll back UI changes while retaining the v4 reader, catalogue, scoring rules and pack support. Keep the original profile intact. Rehearse older builds only on isolated profiles. Restore preview warns that undo restores study state without the report.
-- [Phase 5](NEXT-PROMPT.md) proposes deeper coverage and varied repeat sets. Prioritise independent review and on-device trials before any public launch.
+- [Phase 5](PHASE-5-BRIEF.md) proposes deeper coverage and varied repeat sets. Prioritise independent review and on-device trials before any public launch.

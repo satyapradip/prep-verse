@@ -1,11 +1,17 @@
 # Project memory
 
-## 30 December 2026
+## 30 December 2026 · Phase 5
+
+- [Phase 5](PHASE-5.md) supersedes earlier counts. Keep 96 active items across 12 skills and 10 subjects, 60 public and 36 reserved. Keep the fixed challenge, XP and all old revisions. Practice and mock counts reflect public exposure, including opened and abandoned prompts. Only a fresh independent delayed check can clear Review.
+- [Selection](../lib/coverage.ts) uses the existing ordered seen IDs and latest graded batch. No profile or backup version bump. Starter catalogue 5 is 28 files and 1,127,084 bytes. An interrupted Phase 4 upgrade with an open timed mock passed offline.
+- The owner wants five- and ten-year company coverage including TCS NQT, MNCs, startups, FAANG and changing placement rounds. Use the [source map](COMPANY-PREP.md) and [Phase 6 prompt](NEXT-PROMPT.md). No complete historical archive has been verified. Human review, real student outcomes and release approval remain pending.
+
+## 30 December 2026 · Phase 4
 
 - [Phase 4](PHASE-4.md) adds a private mock builder in Sprints and Planner, with a direct local entry at /#mock. Placement and backend presets are unofficial. Offer custom subjects, 1–24 questions and an optional 1–180 minute total timer. Only 24 public items can be used. Preserve all 24 reserved follow-ups.
 - Use profile v4 when a mock starts. Prior v3 sets stay readable. One resumable activity per profile. Commit selections before displaying them. At expiry score only answers saved before the original deadline. A deliberate skip stays skipped. Other blanks at expiry count as timed out. Both leave the weak-topic queue alone. Keep solutions hidden until final submission.
 - The latest report remains local until the next mock, restore or reset. JSON format 1 excludes reports and drafts. Cache catalogue 4 supports offline mocks. Update old packs before travelling and keep the existing budget.
-- The [Phase 5 brief](NEXT-PROMPT.md) prioritises original practice depth and varied repeat rounds. Human editorial review, real student evidence, physical devices and launch approval remain open.
+- The [Phase 5 brief](PHASE-5-BRIEF.md) prioritises original practice depth and varied repeat rounds. Human editorial review, real student evidence, physical devices and launch approval remain open.
 
 ## 29 December 2026
 

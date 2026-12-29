@@ -34,6 +34,10 @@ Run `npm.cmd run build` to generate `out/starter.json` and `out/prepverse-worker
 
 [Typed modules](CONTENT.md) feed the existing static export. Search uses a small in-memory index of skill names and aliases. The full pack grew by 37,166 body bytes with the same 27 files. Keep the existing stack and dependencies. Reassess on-demand subject downloads before the 40-file or 1,300,000-byte limit is reached. [Measurements](PHASE-3.md) use decoded bodies on loopback. Hosting bills depend on real transfer and traffic.
 
+## Phase 5 practice delivery
+
+The [measured export](PHASE-5.md) keeps one local starter, catalogue 5, with 172,916 bytes and 12 files of headroom. No additional runtime dependencies or services. Keep optional future company material outside the starter if measured size requires it. Preserve offline usability for every installed path.
+
 ## Phase 4 mock delivery
 
 The [mock builder and report](PHASE-4.md) use the existing workspace bundle, native controls, IndexedDB and client-side TypeScript. No new dependency. The starter includes the entire flow in 28 files under the previous budget. Browser tests require Chrome and the existing Playwright CLI with an isolated local profile. No hosted backend is needed.
