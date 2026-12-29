@@ -14,6 +14,12 @@ Choose **Resume later** during a set or close the tab after saving. Reopen in th
 
 Before travelling, open **Offline & backup** from the workspace footer, download the starter and check readiness. Before switching devices, export a private file. Import it on the new device, check the target and totals, then confirm. [Phase 2 evidence](PHASE-2.md) covers these flows. The journey and curriculum below describe the larger product.
 
+## Rehearse an assessment now
+
+Open **Build a mock** from Sprints or Planner. The placement preset covers SQL, aptitude, DSA, OS and networks. Backend developer adds a focus on databases and Java. Both are unofficial exercises. Check the preview for actual included subjects, question count and familiar prompts. Custom lets you choose your own mix. Too few examples yields a shorter valid round.
+
+Keep it untimed or set a total duration. Skip, flag, clear or jump using the question map. Leaving keeps the deadline running. When ready, check the blank count and confirm. In [the report](Mock-report.png), inspect a wrong choice and open its worked solution. **Practise untimed** starts with a missed skill, then an unanswered skill if there were no misses. A perfect round offers another example of its first skill. Practice can repeat an example. Review handles independent delayed checks.
+
 ## One session, start to finish
 
 **Monday, on the bus.** A student chooses “Placement assessment”, 15 minutes and a test date. Skip is always available. A new student sees three short questions spanning their goal. A returning student sees one specific reason for the first question, such as “Yesterday you counted an unmatched row. Try a different table.” Three answers give a starting point, never a grade for an entire subject.

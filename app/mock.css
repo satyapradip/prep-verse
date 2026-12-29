@@ -1,0 +1,560 @@
+.mockEntry,
+.mockTop,
+.examTitle,
+.questionActions,
+.mapKey,
+.mockFields,
+.subjectPills,
+.report summary,
+.mockTime {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mockEntry {
+  padding: 18px 22px;
+  background: #e3efe1;
+  border: 1px solid #c3d9c3;
+  border-radius: 18px;
+  margin-bottom: 18px;
+}
+.mockEntry h2 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.mockIcon,
+.mockTime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: white;
+  color: var(--accent);
+}
+.mockIcon {
+  width: 49px;
+  height: 49px;
+  flex: none;
+}
+.mockEntry .row:last-child,
+.mockSpace .row,
+.mockSpace .between {
+  flex-wrap: wrap;
+}
+.reportLink {
+  margin-bottom: 14px;
+}
+.mockFrame {
+  max-width: 1120px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.workspace.round.mockSpace {
+  padding: 20px 4% 60px;
+}
+.mockTop {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+  color: var(--accent);
+  font-size: 15px;
+}
+.mockLead {
+  margin: 10px 0 24px;
+  max-width: 66ch;
+}
+.mockSpace h1 {
+  font-size: clamp(29px, 4vw, 42px);
+}
+.mockSpace h2 {
+  font-size: 22px;
+}
+.mockSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+.mockForm fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.mockForm legend,
+.mockFields label {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0;
+}
+.mockForm legend {
+  margin-bottom: 14px;
+}
+.mockForm > * + * {
+  margin-top: 26px;
+}
+.presetGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+  gap: 10px;
+}
+.presetGrid button,
+.subjectPills button,
+.mockFields select,
+.mockFields input,
+.answerList label,
+.jumpGrid button {
+  border: 1px solid #acbdb3;
+  border-radius: 13px;
+  min-width: 0;
+  background: white;
+  color: var(--ink);
+}
+.presetGrid button {
+  padding: 15px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.presetGrid svg {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.presetGrid strong {
+  font-weight: 720;
+}
+.mockForm [aria-pressed="true"],
+.answerList .chosen {
+  background: var(--light);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.subjectPills {
+  justify-content: flex-start;
+  gap: 9px;
+}
+.subjectPills button {
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  border-radius: 30px;
+}
+.mockFields {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.mockFields label {
+  display: grid;
+  flex: 1 1 118px;
+  gap: 9px;
+}
+.mockFields select,
+.mockFields input {
+  height: 48px;
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 550;
+}
+.mockTicket.box {
+  padding: 0;
+  overflow: hidden;
+}
+.ticketHead,
+.reportBanner {
+  background: var(--canopy);
+  color: white;
+  padding: 24px;
+}
+.ticketHead h2 {
+  font-size: 26px;
+  margin: 18px 0 8px;
+}
+.ticketHead .eyebrow,
+.reportBanner .eyebrow {
+  color: #daeed9;
+}
+.ticketBody {
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+  font-size: 15px;
+}
+.ticketBody strong {
+  display: block;
+  margin-top: 14px;
+}
+.ticketCount {
+  font-weight: 650;
+  color: var(--accent);
+}
+.ticketCount b {
+  font-size: 25px;
+  margin-right: 3px;
+}
+.mockNotice,
+.wrongReason {
+  background: #fff2db;
+  color: #713e08;
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+.ticketBody small svg {
+  vertical-align: middle;
+}
+.examTitle {
+  margin-bottom: 16px;
+}
+.mockTime {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px 0 14px;
+  gap: 3px;
+}
+.mockTime button {
+  width: 44px;
+  display: grid;
+  place-items: center;
+}
+.mockSaved,
+.mockDialog {
+  max-width: min(520px, 95%);
+  margin: 8vh auto;
+  display: grid;
+  gap: 18px;
+}
+.mockSaved .mockTime {
+  justify-self: start;
+  background: var(--light);
+}
+.mockDialog {
+  border: none;
+  border-radius: 18px;
+  color: var(--ink);
+  margin: auto;
+  padding: 26px;
+}
+.mockDialog:not([open]) {
+  display: none;
+}
+.mockDialog::backdrop {
+  background: #0b241da8;
+}
+.mockDialog .row {
+  justify-content: flex-end;
+}
+.examQuestion h1 {
+  font-size: clamp(21px, 2.1vw, 28px);
+  line-height: 1.3;
+  margin: 18px 0 24px;
+  letter-spacing: -0.025em;
+}
+.flagBtn {
+  padding: 0 13px;
+  color: #815217;
+  border-radius: 12px;
+  background: #fff5df;
+}
+.flagBtn[aria-pressed="true"] {
+  background: #ffdf9b;
+  color: #5f3502;
+}
+.mockSpace pre {
+  max-width: 100%;
+  border-radius: 14px;
+  background: #112e26;
+  color: #ecfcef;
+  font: 15px/1.55 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 18px;
+  margin: 16px 0;
+}
+.answerList {
+  display: grid;
+  gap: 11px;
+}
+.answerList label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  min-height: 58px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.answerList label:hover {
+  border-color: var(--accent);
+}
+.answerList b {
+  color: var(--accent);
+}
+.answerList input {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  accent-color: var(--accent);
+  margin: 0;
+}
+.answerList label:focus-within {
+  outline: 3px solid #9c400e;
+  outline-offset: 2px;
+}
+.questionActions {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 15px;
+}
+.examMap {
+  display: grid;
+  gap: 16px;
+  font-size: 15px;
+}
+.examMap progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.examMap progress::-webkit-progress-bar {
+  background: var(--light);
+}
+.examMap progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.jumpGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 10px;
+}
+.jumpGrid button {
+  position: relative;
+  border-radius: 10px;
+  min-height: 48px;
+}
+.jumpGrid [aria-current] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.jumpGrid button[data-status="Answered"] {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.jumpGrid button[data-status="Skipped"] {
+  background: #fff2db;
+  color: #713e08;
+}
+.tinyFlag {
+  position: absolute;
+  right: -3px;
+  top: -4px;
+  color: #834109;
+  background: #ffdf9b;
+  border-radius: 3px;
+}
+.mapKey {
+  justify-content: flex-start;
+  color: var(--sub);
+  gap: 8px 14px;
+  font-size: 14px;
+}
+.mapKey span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.examMap .quiet {
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.reportBanner {
+  border-radius: 22px;
+  padding: clamp(18px, 4vw, 36px);
+  margin-bottom: 22px;
+}
+.reportBanner h1 {
+  margin: 12px 0 8px;
+}
+.reportBanner dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff55;
+  gap: 16px;
+}
+.reportBanner dt {
+  font-size: 15px;
+}
+.reportBanner dd {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+}
+.evidence p {
+  margin: 8px 0 16px;
+}
+.evidence .between {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.evidence strong {
+  color: var(--accent);
+}
+.nextMock {
+  background: var(--light);
+  display: grid;
+  gap: 13px;
+}
+.solutions {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0;
+}
+.solutions details {
+  padding: 10px 18px;
+  border-radius: 14px;
+}
+.solutions summary {
+  cursor: pointer;
+  font-weight: 650;
+  min-height: 48px;
+  justify-content: start;
+}
+.solutions summary:before {
+  content: "+";
+  color: var(--accent);
+  font-size: 22px;
+}
+.solutions details[open] summary:before {
+  content: "−";
+}
+.solutions summary b {
+  margin-left: auto;
+  font-size: 14px;
+  padding: 5px 10px;
+  background: #edf0ed;
+  border-radius: 20px;
+}
+.solutions [data-result="Correct"],
+.workedReason {
+  background: var(--light);
+  color: var(--accent);
+}
+.solutions [data-result="Incorrect"] {
+  background: #fff0db;
+  color: #7e3e07;
+}
+.solutions h3 {
+  margin: 18px 0;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.workedReason {
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 12px;
+}
+.solutions p {
+  color: inherit;
+  margin-top: 5px;
+}
+@media (max-width: 900px) {
+  .mockSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mockFrame {
+    max-width: 720px;
+  }
+}
+@media (max-width: 560px) {
+  .mockSpace .box:not(.mockTicket),
+  .mockEntry {
+    padding: 16px;
+  }
+  .mockEntry .mockIcon {
+    display: none;
+  }
+  .mockTop {
+    margin-bottom: 16px;
+  }
+  .presetGrid {
+    grid-template-columns: 1fr;
+  }
+  .presetGrid button {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 4px 8px;
+    padding: 11px;
+  }
+  .presetGrid small {
+    grid-column: 2;
+  }
+  .presetGrid svg {
+    margin: 0;
+  }
+  .reportBanner dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mockFields {
+    align-items: end;
+  }
+  .questionActions .cta {
+    width: 100%;
+  }
+  .mockSpace .examTitle,
+  .exam .mockTop > .row {
+    gap: 5px;
+  }
+  .exam .mockTop > .row {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .mockTime {
+    font-size: 14px;
+    padding-left: 8px;
+  }
+  .mockSpace .solutions summary {
+    gap: 6px;
+  }
+  .mockSpace .solutions summary b {
+    margin: 0;
+  }
+  .mockSpace .solutions summary span {
+    width: 85%;
+  }
+}
+@media print {
+  .mockSpace .mockTop,
+  .mockSpace .solutions,
+  .mockSpace .exam,
+  .mockSpace .nextMock small,
+  .mockSpace .deviceWarning {
+    display: none;
+  }
+  .reportBanner,
+  .reportBanner .eyebrow,
+  .nextMock {
+    color: black;
+    background: white;
+  }
+  .mockSpace .box,
+  .reportBanner {
+    break-inside: avoid;
+    padding: 10px;
+  }
+}

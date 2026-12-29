@@ -6,8 +6,13 @@ const { join } = require("node:path");
 const { createServer } = require("node:http");
 const assert = require("node:assert/strict");
 const pack = JSON.parse(readFileSync("out/starter.json"));
-const upgrade = process.argv.includes("--upgrade");
-let dir = upgrade ? "output/phase2-baseline" : "out";
+const phase3 = process.argv.includes("--phase3");
+const upgrade = phase3 || process.argv.includes("--upgrade");
+let dir = phase3
+  ? "output/phase3-baseline"
+  : upgrade
+    ? "output/phase2-baseline"
+    : "out";
 const baseline = JSON.parse(readFileSync(dir + "/starter.json"));
 const files = new Set([
   ...baseline.files.map((f) => f.url.split("?")[0]),
@@ -94,14 +99,14 @@ async function run() {
     );
   const a = await active(p);
   if (upgrade) {
-    assert.equal(baseline.catalog, undefined);
+    assert.equal(baseline.catalog, phase3 ? 3 : undefined);
     const download = p.waitForEvent("download");
     await click(p, "Export JSON");
     const backup = await (await download).path();
     const { parseBackup } = await import("../lib/backup.ts");
     const prior = parseBackup(readFileSync(backup, "utf8"));
     assert.equal(prior.attempts[0].itemId, "os.order");
-    assert.equal(prior.attempts[0].revision, 1);
+    assert.equal(prior.attempts[0].revision, phase3 ? 2 : 1);
     await click(p, "Close device settings");
     await p.getByLabel("Time per question").selectOption("60");
     await click(p, "Start practice");
@@ -127,7 +132,11 @@ async function run() {
     await p.reload();
     await button(p, "Resume set").waitFor();
     await click(p, "Offline & backup");
-    await p.getByText("Keep all five skills", { exact: false }).waitFor();
+    await p
+      .getByText(phase3 ? "Keep all 12 skills" : "Keep all five skills", {
+        exact: false,
+      })
+      .waitFor();
     await context.setOffline(false);
     await p.reload();
     await click(p, "Offline & backup");
@@ -160,9 +169,11 @@ async function run() {
   await new Promise((r) => server.close(r));
   p = await start(true);
   const seen = new Set();
-  p.on("response", (r) => {
-    if (r.fromServiceWorker()) seen.add(r.url());
-  });
+  const watchResponses = (page) =>
+    page.on("response", (r) => {
+      if (r.fromServiceWorker()) seen.add(r.url());
+    });
+  watchResponses(p);
   await p.goto(root);
   await click(p, "Resume set");
   await p.locator(".choice[aria-pressed=true]").waitFor();
@@ -170,6 +181,30 @@ async function run() {
   await click(p, "Check answer");
   await p.getByText("With a hint", { exact: false }).first().waitFor();
   await click(p, "Exit set");
+  await click(p, "Sprints");
+  await click(p, "Build a mock");
+  await p.getByLabel("Round timer").selectOption("timed");
+  await click(p, "Start mock");
+  await click(p, "Flag");
+  await button(p, "Flagged").waitFor();
+  await p.getByRole("radio").first().click();
+  await p.locator(".exam[aria-busy=false] input:checked").waitFor();
+  await click(p, "Next");
+  await p.getByText("Question 2 of 5", { exact: true }).waitFor();
+  await context.close();
+  p = await start(true);
+  watchResponses(p);
+  await p.goto(root);
+  await click(p, "Resume mock");
+  await p.getByText("Question 2 of 5", { exact: true }).waitFor();
+  await p.getByText("1 answered · 4 unanswered").waitFor();
+  await click(p, "Previous");
+  await button(p, "Flagged").waitFor();
+  await p.locator("input:checked").waitFor();
+  await click(p, "Submit mock");
+  await click(p, "Confirm submission");
+  await p.locator(".reportBanner").waitFor();
+  await click(p, "Back to Sprints");
   await click(p, "Practice");
   await p.getByRole("searchbox").fill("cn");
   await p
@@ -209,6 +244,8 @@ async function run() {
   assert.deepEqual(errors, []);
   console.log({
     upgrade,
+    phase3,
+    mockColdRestart: true,
     offlineColdRestart: true,
     serverStopped: true,
     cacheResponses: seen.size,

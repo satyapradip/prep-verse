@@ -240,7 +240,8 @@ export default function Challenge() {
                 status === "loading" ||
                 study.busy ||
                 study.stale ||
-                !!study.session
+                !!study.session ||
+                !!study.draft
               }
               onClick={begin}
             >

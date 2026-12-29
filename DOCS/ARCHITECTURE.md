@@ -6,6 +6,16 @@
 
 **Current implementation.** The [stack decision](STACK.md) powers a unified guest workspace at `/`. The comparison gallery lives at `/designs/` and retains five static concept routes. The offline starter runs locally. Accounts and production hosting remain planned work.
 
+### Phase 4 mock state and scoring
+
+[The engine](../lib/mock.ts) selects public IDs using unseen-first subject rotation. It spreads a subject’s examples across skills. Preview and start use the same ordering. The write transaction compares the profile token before constructing the final plan. Pin all IDs, revisions and repeat flags at start, expose only visited slots during the assessment and expose every solution on submission. Bound the plan at 24. Draft fields include choice, explicit skip, flag, visit, current index, start, optional deadline, last event time and resumption.
+
+[Profile storage](../lib/database.ts) keeps database schema 1. Read existing v3 snapshots with no mock. Start a mock by atomically writing profile v4 with the same state v2 and a mock record. Older readers reject that format, protecting it from accidental writes. A draft cannot coexist with a normal session or undo snapshot. A submitted report can coexist with a later practice session. Restore clears the report after warning, and reset clears it with the profile. Backup format 1 carries graded attempts and seen IDs without answers, drafts or reports.
+
+[The hook](../components/useStudy.ts) checks an absolute deadline on wake, at intervals and when writing a draft. Time at the transaction boundary decides eligibility. The first expiry or submission commits grading, review updates, exposure and the submitted marker together. Attempt IDs derive from the round UUID and slot index. A repeated finalisation cannot append another attempt. Conflicting tabs refresh. Submission uses the deadline timestamp if expired, even when reopened much later. Answers saved before expiry receive normal public grading with no per-question deadline. Unanswered slots never call grade. Review retains the independent delayed requirement. See [behaviour and rollback](PHASE-4.md).
+
+Offline catalogue 4 preserves the prior digest and cache pointer protocol. Readers detect older manifests lacking the catalogue field or carrying 3. Updates accept only catalogue 4. Download before disconnecting. The shared starter includes the mock interface without any learner records.
+
 ### Phase 3 catalogue and delivery
 
 [Authoring](CONTENT.md) separates stable IDs from display names. The [catalogue](../lib/catalogue.ts) indexes current items by ID and history by ID and revision. An open set renders and grades the pinned revision. Attempts reference it. Exposure and XP remain keyed by ID. The first 20 prompts remain addressable at revision 1. There are 48 current records and one superseded wording. A new subject never becomes a valid v1 variant by accident.

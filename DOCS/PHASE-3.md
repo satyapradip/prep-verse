@@ -1,6 +1,6 @@
 # Phase 3 · Sage green and a deeper practice library
 
-29–30 December 2026 IST · Local verification · [Brief](PHASE-3-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Next milestone](NEXT-PROMPT.md)
+29–30 December 2026 IST · Local verification · [Brief](PHASE-3-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Next milestone](PHASE-4.md)
 
 ## Try it locally
 
@@ -49,4 +49,4 @@ Preview pack `ed8e57a88ce8` grew 37,166 bytes, about 3.63%. Challenge scripts gr
 - Chrome desktop, emulated phones, synthetic learner data and simulated timing establish functional behaviour. Physical phones, native browser zoom, assistive technology, other engines, storage eviction, independent editorial review and learning outcomes remain unverified. Java examples use reasoning checks. Python uses reference models. The app never runs student code.
 - On update failure, keep the old pack, reconnect and retry. An older five-skill app cannot interpret newer skills. Refresh the pack before taking new work offline. Do not reset or overwrite a profile to make an older build load.
 - Before rollback, export committed history with a compatible build and finish any active set if possible. Keep IndexedDB and legacy sources. Restore a verified static export that reads every used ID and revision, or revert the affected UI change while keeping the current reader and catalogue. The Phase 2 baseline is suitable for isolated tests only once newer data exists. Updating or removing the pack is separate from resetting progress.
-- Next, verify curriculum quality with a human reviewer and rehearse on real phones. [Phase 4](NEXT-PROMPT.md) proposes a configurable mock with deferred feedback to test pacing across the existing public pool.
+- Next, verify curriculum quality with a human reviewer and rehearse on real phones. [Phase 4](PHASE-4-BRIEF.md) proposes a configurable mock with deferred feedback to test pacing across the existing public pool.

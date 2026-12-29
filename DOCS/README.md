@@ -4,7 +4,9 @@
 
 ## Combined student workspace
 
-[Phase 3 evidence](PHASE-3.md) · [Authoring](CONTENT.md) · [Phase 4 master prompt](NEXT-PROMPT.md) · [Two-group script](LAUNCH.md#two-group-script)
+[Phase 4 evidence](PHASE-4.md) · [Authoring](CONTENT.md) · [Phase 5 master prompt](NEXT-PROMPT.md) · [Two-group script](LAUNCH.md#two-group-script)
+
+[Build a mock](http://127.0.0.1:4382/#mock) from Sprints or Planner. Choose placement, backend developer or custom subjects. Check the coverage and repeat count. Try a flag, skip and return before you submit. [Builder](Mock-builder.png) · [Phone exam](Mock-exam-phone.png) · [Private report](Mock-report.png)
 
 For offline practice, run `npm.cmd run check` then `python -m http.server 4382 --bind 127.0.0.1 --directory out`. Open [the static app](http://127.0.0.1:4382/). Choose **Offline & backup** at the bottom of the workspace. Wait for **Ready offline** before disconnecting. Keep using the same profile, hostname and port. Offline installation is disabled in development.
 
@@ -56,7 +58,7 @@ Indicative schedule for one full-time builder with part-time technical review. S
 
 ### Original engineering backlog
 
-The [verification record](PHASE-3.md) covers the sage-green redesign, expanded library and offline upgrades. The [next milestone](NEXT-PROMPT.md) proposes configurable mocks. Public release requires a separate decision.
+The [verification record](PHASE-3.md) covers the sage-green redesign, expanded library and offline upgrades. The [mock milestone](PHASE-4.md) adds configurable rehearsal. The [next milestone](NEXT-PROMPT.md) proposes deeper original question coverage. Public release requires a separate decision.
 
 1. **Content** — define a skill, four variants, answer keys, hint, runnable fixture, short note and editorial review record for counting after a left join. Fail the build on broken references or wrong outputs.
 2. **Practice** — render a guest question immediately. Support keyboard, touch, untimed, optional clock, stuck, hint and first submission. Freeze the first result on refresh.

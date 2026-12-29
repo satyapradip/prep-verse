@@ -2,13 +2,16 @@ import { decode, legacyKey, storageKey } from "./storage.ts";
 import { initial, type State } from "./practice.ts";
 import { validateSession, type Study } from "./session.ts";
 
+import { validateMock, type Mock } from "./mock.ts";
 export type Profile = Study & {
-  version: 3;
+  version: 3 | 4;
+  mock: Mock | null;
   token: string;
   rollback: State | null;
 };
 export const blank: Profile = {
   version: 3,
+  mock: null,
   token: "",
   state: initial,
   session: null,
@@ -58,13 +61,13 @@ function migrate(): Profile {
     v2 !== null ? decode(v2) : v1 !== null ? decode(v1, true) : initial;
   return { ...blank, state };
 }
-function read(raw: unknown): Profile {
+export function readProfile(raw: unknown): Profile {
   if (typeof raw !== "string" || raw.length > 420000)
     throw Error("Unreadable or oversized study data.");
   const record = JSON.parse(raw);
   if (
     !record ||
-    record.version !== 3 ||
+    (record.version !== 3 && record.version !== 4) ||
     typeof record.token !== "string" ||
     !record.token ||
     !("session" in record) ||
@@ -76,8 +79,15 @@ function read(raw: unknown): Profile {
   const state = decode(JSON.stringify(record.state));
   const rollback =
     record.rollback === null ? null : decode(JSON.stringify(record.rollback));
+  const mock = record.version === 4 ? record.mock : null;
+  if (mock !== null) {
+    validateMock(mock, state);
+    if (!mock.submitted && (record.session || rollback))
+      throw Error("Conflicting saved sets.");
+  }
   return {
-    version: 3,
+    version: record.version,
+    mock,
     token: record.token,
     state,
     rollback,
@@ -105,7 +115,7 @@ export async function transaction(
       get.onsuccess = () => {
         try {
           const current =
-            get.result === undefined ? undefined : read(get.result);
+            get.result === undefined ? undefined : readProfile(get.result);
           if (change && (!current || current.token !== expected))
             throw new Conflict();
           if (!change && current) {
@@ -119,7 +129,7 @@ export async function transaction(
             ...candidate,
             token: crypto.randomUUID(),
           });
-          result = read(raw);
+          result = readProfile(raw);
           store.put(raw, key);
           const verify = store.get(key);
           verify.onsuccess = () => {

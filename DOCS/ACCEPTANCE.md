@@ -22,6 +22,17 @@ Use an isolated browser profile and the production export. Keep the original gal
 | P03 | Notes and direct SQL link | View the answer, row trace, query, mistake, printable takeaway and practice link without JS. With JS change Pine to three tickets and check both counts. | Browser, print emulation and SQLite |
 | P04 | Discovery | Preview has no approved URLs. A production fixture indexes only the allowed guide and challenge. Every other HTML file stays noindex. | [Export](../tests/export.mjs) and [evidence](PHASE-1.md) |
 
+## Phase 4 acceptance
+
+| ID | Observable check | Evidence |
+| --- | --- | --- |
+| M01 | Open from Planner or Sprints. Show two unofficial presets, custom selection, requested duration, known repeats and reduced lengths. Reject empty selections and invalid time. | [Builder](Mock-builder.png), [phone](Mock-custom-phone.png), [browser](../tests/phase4.js) |
+| M02 | Select only unique public IDs with pinned revisions. Prefer unseen items and preserve all reserved checks. | [Unit checks](../tests/mock.test.mts) |
+| M03 | Flag, skip, revisit, clear, navigate by keyboard and cancel submission. No early explanations, grades or XP. | [Exam](Mock-exam.png), [confirmation](Mock-confirm.png), [browser](../tests/phase4.js) |
+| M04 | Keep one absolute clock. Reject late edits and stale tabs. Grade once at expiry or on return. Handle clock reversal and quota failure. | [Storage test](../tests/mock-storage.js), [expiry](Mock-expiry.png) |
+| M05 | Separate skips, timeouts and wrong answers. Show per-skill evidence, private solutions and untimed next practice. Preserve review rules, XP, backup and undo. | [Report](Mock-report.png), [unit checks](../tests/mock.test.mts), [browser](../tests/phase4.js) |
+| M06 | Preserve the earlier profile and working pack through a broken update. Reopen a draft twice without the server. | [Cold restart](../tests/offline.cjs), [run record](PHASE-4.md) |
+
 ## Phase 3 acceptance
 
 | ID | Observable requirement | Evidence |

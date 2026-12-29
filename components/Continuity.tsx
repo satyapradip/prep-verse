@@ -115,6 +115,14 @@ export function Continuity({
           </div>
         </div>
       )}
+      {challenge && study.draft && (
+        <section className="resumeCard">
+          <h2>Finish your saved mock first</h2>
+          <a className="cta" href="/">
+            Open saved mock
+          </a>
+        </section>
+      )}
       {!active && s && !stale && (
         <section className="resumeCard">
           <div>
@@ -252,8 +260,8 @@ function Starter() {
         Offline starter
       </h3>
       <p>
-        Keep all {topics.length} skills, the placement challenge and the SQL
-        guide on this device. Removing the pack keeps your progress.
+        Keep all {topics.length} skills, mocks, the placement challenge and the
+        SQL guide on this device. Removing the pack keeps your progress.
       </p>
       {canUse ? (
         <>
@@ -265,7 +273,12 @@ function Starter() {
                   Ready offline
                 </strong>
                 {label(saved)}
-                {saved.catalog===undefined&&<p>Earlier pack · 5 skills. Update before taking the expanded library offline.</p>}
+                {saved.catalog !== 4 && (
+                  <p>
+                    Earlier pack · {saved.catalog === 3 ? 12 : 5} skills. Update
+                    before using mocks offline.
+                  </p>
+                )}
               </>
             ) : broken ? (
               "Offline copy incomplete. Download again to repair."
@@ -358,8 +371,8 @@ function Backups({ study }: { study: StudyControls }) {
       </h3>
       <p>
         Save your target, last 500 attempts, review queue and opened questions.
-        Open sets and offline files stay on this device. JSON is readable by
-        anyone with the file. Keep it private.
+        Open sets, mock reports and offline files stay on this device. JSON is
+        readable by anyone with the file. Keep it private.
       </p>
       <div className="row">
         <Export state={state} />
@@ -406,6 +419,12 @@ function Backups({ study }: { study: StudyControls }) {
       {incoming && (
         <div className="packInfo">
           <strong>Restore preview</strong>
+          {study.mock && (
+            <p>
+              Restoring removes your latest mock report. Undo restores progress
+              only. Print the report first if you need a copy.
+            </p>
+          )}
           <p>
             Merge {incoming.source.attempts.length} incoming{" "}
             {incoming.source.attempts.length === 1 ? "attempt" : "attempts"}{" "}

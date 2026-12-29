@@ -10,6 +10,10 @@
 4. Add author-owned fixtures or reproducible reasoning checks. Test the wrong options, mobile rendering and keyboard flow. Run `npm.cmd run check` and the [browser checks](PHASE-3.md). Review any digest change against the actual additions. A new baseline must retain regression coverage for the older revision.
 5. Keep independent editorial approval pending until someone checks ambiguity, assumptions, correctness, fairness and originality. Record who reviewed which revision, when and what changed with their consent. A passing test does not confer approval.
 
+## Mock eligibility
+
+Only the two public examples per skill may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The 24-item pool limits variety, especially when a subject has one skill. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
+
 ## Preserve history
 
 Keep [the original questions](../lib/content/legacy.ts), the [legacy feedback](../lib/content/feedback.ts) and [v1 mappings](../lib/storage.ts) readable. Append a revision to the catalogue in increasing order for wording changes. Keep ID, skill and role stable. Open sets display and grade their exact revision. Imported attempts preserve their original result. For example, os.order revision 2 states the unique lock ordering explicitly. The key is unchanged. If a grading defect appears, pause use of the item until a correction and migration policy is tested. Never silently rescore old results or recycle a retired ID.

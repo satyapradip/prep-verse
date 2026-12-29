@@ -71,6 +71,10 @@ Report first delayed submissions / eligible learner-skill pairs and fresh wins /
 
 On a disposable phone profile, download the starter on a stable connection. Start a timed set, use a hint, disconnect and reopen the browser. Verify the deadline continues and Review preserves the assisted outcome. On a second device import a synthetic backup, preview the merge, confirm and undo it. Remove the pack separately from progress. Ask a volunteer to find these controls without coaching. Record failures and browser versions with consent. Never collect a personal backup as an analytics file.
 
+## Mock rehearsal before recruitment
+
+Use a synthetic local profile. Ask a volunteer to build a short unofficial mock, explain the time limit and skip a question. Ask them to resume after closing the tab, revisit the skipped item and describe the report in their own words. Check whether they can distinguish blanks from incorrect attempts and find the untimed next step. Record observed problems and device details only with consent. Avoid collecting individual answers or backup files. Compare different rounds only when coverage, prior exposure and timing are comparable. This exercise is planned.
+
 ## A zero-ad-spend pilot
 
 **Groups.** Recruit two college coding clubs and a small independent group, aiming at 30 volunteers. Ask students to bring their own device. Start with one 15-minute session and no account. Include people who prefer paper, people using mobile data and people who usually skip mocks. Get consent before collecting any feedback.

@@ -25,7 +25,9 @@ function validate(pack: Pack) {
   check(
     /^[a-f0-9]{12}$/.test(pack.version) &&
       Array.isArray(pack.files) &&
-      (pack.catalog === undefined || pack.catalog === 3) &&
+      (pack.catalog === undefined ||
+        pack.catalog === 3 ||
+        pack.catalog === 4) &&
       pack.files.length <= 40 &&
       pack.size <= 1300000,
   );
@@ -75,8 +77,8 @@ export async function available(): Promise<Pack> {
     signal: AbortSignal.timeout(15000),
   });
   check(response.ok);
-  const pack=validate(await response.json());
-  check(pack.catalog===3);
+  const pack = validate(await response.json());
+  check(pack.catalog === 4);
   return pack;
 }
 async function verify(response: Response | undefined, f: Asset) {

@@ -24,6 +24,8 @@ Use [the transactional adapter](../lib/database.ts) for mutations. The localStor
 5. Follow [Phase 2 checks](PHASE-2.md) for the storage and continuity browser scripts and the persistent cold restart. Run the static export via the npm build script so the manifest and worker are present.
 6. Repeat [Phase 3 checks](PHASE-3.md) including the upgrade from a separate earlier export. Record decisions and remaining limitations in [Memory](MEMORY.md). Preserve shared interactions across modes.
 
+7. For [Phase 4](PHASE-4.md) changes, run [the mock walkthrough](../tests/phase4.js), [conflict and clock checks](../tests/mock-storage.js), and the offline test with a separate Phase 3 build. Keep mock transitions inside the existing profile transaction.
+
 ## Milestone handoff
 
 The owner wants a copy-ready next-step master prompt at the end of every Prep-verse milestone. Keep [the current brief](NEXT-PROMPT.md) aligned with verified progress, open issues, cost constraints and acceptance checks. Ask only for information or authorisation that materially blocks the next step. A proposed future prompt is not an instruction to start that work in the current turn.

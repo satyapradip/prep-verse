@@ -7,6 +7,8 @@
 - Keep sample metrics labelled and isolated from learner history. Do not infer a medical condition from timing or mistakes.
 - Annotate the source, role, cohort, region and review date for company claims. Label editorial simulations. Keep job descriptions and private notes local by default.
 
+- For mocks, pin a unique public plan, withhold all coaching until submission, honour the absolute deadline and write the entire grade atomically. Recheck simultaneous expiry, backwards clocks and offline restart. A blank answer carries no evidence about skill. Keep the report private and distinguish skips from timeouts.
+
 ## Design and content
 
 - Reuse the shared sage action token on student surfaces. Recheck contrast along gradients, visible keyboard focus, narrow layouts, print and 200% zoom. Keep the archive isolated.

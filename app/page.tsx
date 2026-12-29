@@ -30,6 +30,9 @@ import { useStudy } from "../components/useStudy";
 import { challengePath, guidePath } from "../lib/share";
 import { Continuity, Device } from "../components/Continuity";
 import { Library, Warmup } from "../components/Library";
+import { MockBuilder, MockEntry } from "../components/MockBuilder";
+import { MockRound } from "../components/MockRound";
+import { MockReport } from "../components/MockReport";
 import Round from "../components/Round";
 import CountUp from "../components/CountUp";
 import {
@@ -63,16 +66,27 @@ export default function Workspace() {
   const round = study.active ? (study.finished ?? study.session) : null;
   const [now, setNow] = useState(0);
   const [section, select] = useState<Section>("Today");
+  const [building, build] = useState(false);
   const [first, setFirst] = useState<Topic>("sql");
   const [seconds, pace] = useState(0);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
+    if (location.hash === "#mock") {
+      select("Sprints");
+      build(true);
+    }
     if (location.hash === "#review") select("Review");
     if (location.hash === "#practice") select("Practice");
     setNow(Date.now());
     const tick = setInterval(() => setNow(Date.now()), 30000);
     return () => clearInterval(tick);
   }, []);
+  const inSet = !!(study.draft || study.session || study.showMock);
+  useEffect(() => {
+    if (!inSet) return;
+    build(false);
+    if (location.hash === "#mock") history.replaceState(null, "", "/");
+  }, [inSet]);
   function navigate(to: Section) {
     select(to);
     setNow(Date.now());
@@ -116,6 +130,40 @@ export default function Workspace() {
     return (
       <main className="loading" role="status">
         <Layers3 /> Opening your study space…
+      </main>
+    );
+  const back = () => {
+    study.displayMock(false);
+    build(false);
+    if (location.hash === "#mock") history.replaceState(null, "", "/");
+    navigate("Sprints");
+  };
+  if (study.draft)
+    return (
+      <main className="workspace round mockSpace">
+        {storageMessage}
+        <MockRound study={study} m={study.draft} />
+      </main>
+    );
+  if (study.showMock && study.mock?.submitted)
+    return (
+      <main className="workspace round mockSpace">
+        {storageMessage}
+        <MockReport
+          mock={study.mock}
+          disabled={study.busy || study.stale}
+          back={back}
+          practice={(topic) =>
+            begin("After mock", [{ mode: "practice", topic }], 0)
+          }
+        />
+      </main>
+    );
+  if (!round && building && !study.session)
+    return (
+      <main className="workspace round mockSpace">
+        {storageMessage}
+        <MockBuilder study={study} back={back} />
       </main>
     );
   if (round)
@@ -193,6 +241,23 @@ export default function Workspace() {
           </div>
         </div>
         {storageMessage}
+        {section === "Today" && study.mock?.submitted && !study.session && (
+          <button
+            className="textLink row reportLink"
+            onClick={() => study.displayMock(true)}
+          >
+            View last mock report <ArrowRight size={16} />
+          </button>
+        )}
+        {(section === "Sprints" || section === "Planner") && (
+          <MockEntry
+            study={study}
+            open={() => {
+              build(true);
+              window.scrollTo(0, 0);
+            }}
+          />
+        )}
         {section === "Today" && (
           <div className="todayGrid">
             <section className="launch">

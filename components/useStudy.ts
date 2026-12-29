@@ -18,6 +18,14 @@ import { mergeProgress, undoMerge } from "../lib/backup";
 import { type State, type Request, type Track } from "../lib/practice";
 import { resetStudy } from "../lib/storage";
 
+import {
+  startMock,
+  transition,
+  due,
+  type Setup,
+  type Action,
+} from "../lib/mock";
+
 export function useStudy() {
   const [profile, set] = useState(blank);
   const [status, storage] = useState<"loading" | "local" | "temporary">(
@@ -31,7 +39,9 @@ export function useStudy() {
   const pending = useRef(false);
   const channel = useRef<BroadcastChannel | null>(null);
   const generation = useRef(0);
-  const { state, session, rollback } = profile;
+  const { state, session, rollback, mock } = profile;
+  const [showMock, displayMock] = useState(false);
+  const draft = mock && !mock.submitted ? mock : null;
   let expired = false;
   if (session)
     try {
@@ -42,6 +52,7 @@ export function useStudy() {
   async function refresh() {
     const turn = ++generation.current;
     storage("loading");
+    displayMock(false);
     activate(false);
     finish(null);
     conflict(false);
@@ -101,8 +112,63 @@ export function useStudy() {
       lock(false);
     }
   }
+  async function beginMock(setup: Setup) {
+    if (status !== "local") return;
+    const ok = await write((p) => {
+      if (p.session || (p.mock && !p.mock.submitted))
+        throw Error("Resume or discard your saved set first.");
+      return {
+        ...p,
+        version: 4,
+        rollback: null,
+        ...startMock(p.state, setup, crypto.randomUUID(), Date.now()),
+      };
+    });
+    if (ok) {
+      finish(null);
+      activate(false);
+      displayMock(true);
+    }
+  }
+  async function mockStep(action: Action) {
+    let submitted = false;
+    const ok = await write((p) => {
+      const next = transition(p, action, Date.now());
+      submitted = !!next.mock?.submitted;
+      return { ...p, ...next };
+    });
+    if (ok)
+      displayMock(
+        submitted || (action.type !== "leave" && action.type !== "discard"),
+      );
+    return ok;
+  }
+  // Reconcile on wake and return as well as during a visible round. A failed
+  // transaction waits for explicit retry instead of looping on storage errors.
+  useEffect(() => {
+    if (
+      !draft ||
+      !draft.deadline ||
+      stale ||
+      busy ||
+      message ||
+      status !== "local"
+    )
+      return;
+    function reconcile() {
+      if (draft && due(draft, Date.now())) void mockStep({ type: "expire" });
+    }
+    reconcile();
+    const timer = setInterval(reconcile, 500);
+    document.addEventListener("visibilitychange", reconcile);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", reconcile);
+    };
+  }, [draft, stale, busy, message, status, profile.token]);
+
   async function begin(title: string, requests: Request[], seconds: number) {
-    if (session) {
+    if (session || draft) {
       tell("Resume or discard your saved set first.");
       window.scrollTo(0, 0);
       return;
@@ -125,6 +191,7 @@ export function useStudy() {
     });
     if (started) {
       finish(null);
+      displayMock(false);
       activate(true);
     }
   }
@@ -171,11 +238,12 @@ export function useStudy() {
   }
   function restore(incoming: State) {
     return write((p) => {
-      if (p.session) throw Error("Finish or discard your saved set first.");
+      if (p.session || (p.mock && !p.mock.submitted))
+        throw Error("Finish or discard your saved set first.");
       const merged = mergeProgress(p.state, incoming);
       if (JSON.stringify(merged) === JSON.stringify(p.state))
         throw Error("This progress is already saved.");
-      return { ...p, state: merged, rollback: p.state };
+      return { ...p, state: merged, mock: null, rollback: p.state };
     });
   }
   function undo() {
@@ -195,6 +263,12 @@ export function useStudy() {
     state,
     session,
     finished,
+    draft,
+    mock,
+    showMock,
+    displayMock,
+    beginMock,
+    mockStep,
     rollback,
     status,
     busy,

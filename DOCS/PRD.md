@@ -20,6 +20,10 @@ The [local implementation](PHASE-2.md) offers a resumable set, conflict detectio
 
 The [expanded library](PHASE-3.md) has 48 active prompts, 12 skills and 10 subject labels. Use a shared sage primary action. Students can find skills by keyword, alias or subject, read targeted feedback, print all notes and rehearse aloud. Practice and Notes offer short sets only when unresolved work exists. Reserve two transfer checks per skill for Review. Keep older attempts, backups and unfinished questions readable. The new starter includes the entire bank.
 
+## Phase 4 scope
+
+[Mock rounds](PHASE-4.md) let a student choose a preset or subjects, inspect actual coverage and known repeats, then practise pacing without hints. Confirm submission with outstanding answers visible. Support autosave, flagging, revisiting, an optional hideable total timer, offline recovery, a printable private summary and one untimed practice action. Distinguish unanswered items from observed errors and never predict hiring success.
+
 Pilot criteria below also include future work. Human editorial sign-off and on-device student testing remain open.
 
 ## Pilot acceptance criteria
