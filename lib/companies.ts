@@ -80,8 +80,8 @@ export const paths: Path[] = [
       "2026 drive · 2024–26 graduating batches in listed programmes. Check degree and academic criteria with TCS.",
     brief:
       "Foundation covers numerical, verbal and reasoning skills. Advanced combines quantitative reasoning and coding. TCS requires Advanced for Digital or Prime consideration in this drive.",
-    gap: "The two short drills sample concepts. No full coding editor, advanced syllabus or selection cutoffs.",
-    rounds: ["foundation", "advanced"],
+    gap: "These short drills sample concepts. No full coding editor, advanced syllabus or selection cutoffs.",
+    rounds: ["foundation", "advanced", "applied"],
     sources: [
       source(
         2026,
@@ -134,7 +134,7 @@ export const paths: Path[] = [
     brief:
       "Practise numerical, verbal and reasoning skills for the Cognitive variant. The separate TCS hiring drive has its own rules.",
     gap: "This drill omits the psychometric component. No provider score or employer eligibility is inferred.",
-    rounds: ["cognitive"],
+    rounds: ["cognitive", "reasoningMix"],
     sources: [
       source(
         null,

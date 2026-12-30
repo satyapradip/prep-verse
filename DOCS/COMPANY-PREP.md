@@ -33,6 +33,12 @@ Reviewed 30 December 2026 IST. The archive covers 2017–26 or 2022–26. These 
 - [Amazon SDE interview preparation](https://www.amazon.jobs/content/en-gb/how-we-hire/interview-prep/software-development-topics) covers online coding, technical topics and behavioural preparation. The page links to a sample challenge. Keep the guide and sample undated. Confirm role and region with the recruiter.
 - [PostHog engineering SuperDay](https://posthog.com/handbook/people/hiring-process/engineering-superday) describes a project and check-in, with debugging for some roles. Do not assume everyone receives a paired session. No year-specific process is inferred.
 
+## Phase 7 curriculum mapping
+
+Rechecked the [TCS India hiring page](https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring) and the indexed [TCS iON Cognitive entry](https://www.tcsion.com/hub/national-qualifier-test/cognitive-ability/) on 30 December 2026 IST. The iON entry mentions a sample test. Direct fetch remained unavailable and actual sample access is unverified. No change to the historical record, evidence types or hiring claims.
+
+The new six-minute TCS Applied practice round covers averages, passage structure and ordering. The six-minute iON Skills mix covers time and work, sentence clarity and data sufficiency. Both offer untimed practice. These are Prepverse choices within broader skill areas. There is no claim that these individual tasks, timings or scoring rules appeared in a hiring drive. The original six recipe IDs remain valid.
+
 ## Update procedure
 
 1. Check the original publisher before every drive and at least every 90 days. Record reviewer, date, scope and changes. Keep a local reference and the direct HTTPS link. Replace or withdraw stale claims. Older snapshots need their own supporting records before retention. No scraping, copying or automatic source requests from the app.

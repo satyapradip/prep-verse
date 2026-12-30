@@ -2,13 +2,17 @@
 
 [Plan](README.md) · [Product](PRODUCT.md) · [Architecture](ARCHITECTURE.md)
 
+## Phase 7 release gates
+
+Before inviting students, independently check all 160 keys and distractors, especially ambiguity in verbal items and missing assumptions in numerical work. Confirm timed and untimed entry, print readability, screen reader order and original deadline recovery on physical devices. In a consented study, ask learners to explain the difference between an error, an unanswered item and a skill outside the sample. Measure next-day independent transfer separately from participation. No learning or hiring claims follow from synthetic results. Keep indexing disabled.
+
 ## Phase 6 release gates
 
 Validate [the evidence ledger](COMPANY-PREP.md) with an independent reviewer, especially the TCS iON sample entry. Recheck before each drive and within 90 days. Ask pilot participants to distinguish a previous paper from a sample, a dated format and an independent rehearsal. Check the year and cohort labels and the distinction between iON and TCS recruitment. Test publisher navigation and assistive technology on real devices. No affiliate links, employer endorsement, ranking or hiring guarantees. Keep indexing disabled until separately approved.
 
 ## Phase 5 release gates
 
-[Verification](PHASE-5.md) covers synthetic profiles. All 112 current questions still need independent review. Before release observe students choosing a new example, explaining why a repeat appears, and returning for an independent check. Confirm keyboard and screen reader use and offline recovery on real devices. Keep indexing disabled. Review [company evidence](COMPANY-PREP.md) separately before presenting an employer-specific path.
+[Verification](PHASE-5.md) covers synthetic profiles. All 160 current questions still need independent review. Before release observe students choosing a new example, explaining why a repeat appears, and returning for an independent check. Confirm keyboard and screen reader use and offline recovery on real devices. Keep indexing disabled. Review [company evidence](COMPANY-PREP.md) separately before presenting an employer-specific path.
 
 ## Choose a reason to return
 

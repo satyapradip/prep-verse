@@ -8,6 +8,9 @@ import {
 } from "lucide-react";
 import { skills, type Topic } from "../lib/catalogue";
 import { debrief, mockName, type Mock } from "../lib/mock";
+import { AreaReport } from "./Diagnostic";
+import { diagnosticTarget } from "../lib/diagnostic";
+import type { State } from "../lib/practice";
 import { clock } from "./MockRound";
 
 export function MockReport({
@@ -15,11 +18,15 @@ export function MockReport({
   back,
   practice,
   disabled,
+  state,
+  revision,
 }: {
   mock: Mock;
   back: () => void;
   practice: (topic: Topic) => void;
   disabled: boolean;
+  state: State;
+  revision: () => void;
 }) {
   const r = debrief(mock);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -27,6 +34,8 @@ export function MockReport({
     heading.current?.focus();
     window.scrollTo(0, 0);
   }, []);
+  const diagnostic = mock.preset === "diagnostic";
+  const target = diagnostic ? diagnosticTarget(state, r) : r.target;
   const missed = r.answered - r.correct;
   return (
     <div className="mockFrame report">
@@ -67,6 +76,7 @@ export function MockReport({
           ))}
         </dl>
       </section>
+      {diagnostic && <AreaReport report={r} revision={revision} />}
       <div className="mockSplit">
         <section className="box evidence">
           <h2>How you did by skill</h2>
@@ -87,18 +97,20 @@ export function MockReport({
         </section>
         <aside className="box nextMock">
           <span className="eyebrow">Next practice</span>
-          <h2>{skills[r.target].name}</h2>
+          <h2>{skills[target].name}</h2>
           <p>
             {missed
               ? "Revisit the skill with the most missed answers. Check Review for the next available follow-up."
               : r.answered < r.rows.length
                 ? "Try an unanswered topic at your own pace. No review was added for a blank."
-                : "Explain your first solution aloud, then try the same skill again."}
+                : diagnostic
+                  ? "All six answers were correct. Try an area of the syllabus this round didn’t cover."
+                  : "Explain your first solution aloud, then try the same skill again."}
           </p>
           <button
             className="cta"
             disabled={disabled}
-            onClick={() => practice(r.target)}
+            onClick={() => practice(target)}
           >
             Practise untimed <ArrowRight size={17} />
           </button>

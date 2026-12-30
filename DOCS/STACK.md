@@ -34,6 +34,10 @@ Run `npm.cmd run build` to generate `out/starter.json` and `out/prepverse-worker
 
 [Typed modules](CONTENT.md) feed the existing static export. Search uses a small in-memory index of skill names and aliases. The full pack grew by 37,166 body bytes with the same 27 files. Keep the existing stack and dependencies. Reassess on-demand subject downloads before the 40-file or 1,300,000-byte limit is reached. [Measurements](PHASE-3.md) use decoded bodies on loopback. Hosting bills depend on real transfer and traffic.
 
+## Phase 7 placement delivery
+
+[The production export](PHASE-7.md) adds a diagnostic preset, read-only revision projection and print CSS with no new dependencies or services. Catalogue 7 leaves 93,943 bytes and 12 files in the starter budget. Measure the actual pack before adding DSA content.
+
 ## Phase 6 company delivery
 
 The same static export supports local search, employer source metadata, offline rehearsal and the existing IndexedDB grading transaction. No new package or remote service. Catalogue 6 has 132,834 bytes and 12 files left in the starter budget. [Measurements and rollback](PHASE-6.md).

@@ -19,6 +19,7 @@ import {
   ChevronRight,
   ArrowUpRight,
 } from "lucide-react";
+import { Diagnostic, Revision } from "../components/Diagnostic";
 import { Companies } from "../components/Companies";
 import { recipes, type Company } from "../lib/recipes";
 import { OrbitArt, Hills, Mascot } from "../components/Artwork";
@@ -72,6 +73,7 @@ export default function Workspace() {
   const [now, setNow] = useState(0);
   const [section, select] = useState<Section>("Today");
   const [company, chooseCompany] = useState<Company | null>(null);
+  const [revising, setRevising] = useState(false);
   const [building, build] = useState(false);
   const [first, setFirst] = useState<Topic>("sql");
   const [seconds, pace] = useState(0);
@@ -80,6 +82,11 @@ export default function Workspace() {
     if (location.hash === "#mock") {
       select("Sprints");
       build(true);
+    }
+    if (location.hash === "#diagnostic") select("Sprints");
+    if (location.hash === "#revision") {
+      select("Planner");
+      setRevising(true);
     }
     if (location.hash === "#companies") select("Companies");
     if (location.hash === "#review") select("Review");
@@ -94,7 +101,14 @@ export default function Workspace() {
     build(false);
     if (location.hash === "#mock") history.replaceState(null, "", "/");
   }, [inSet]);
-  function navigate(to: Section) {
+  function revision() {
+    study.displayMock(false);
+    navigate("Planner", true);
+  }
+  function navigate(to: Section, showPlan = false) {
+    setRevising(showPlan);
+    if (location.hash === "#revision" || location.hash === "#diagnostic")
+      history.replaceState(null, "", "/");
     select(to);
     setNow(Date.now());
     requestAnimationFrame(() => {
@@ -132,6 +146,20 @@ export default function Workspace() {
         day: "numeric",
       })
     : "";
+  const paceControl = (
+    <label className="row">
+      <Timer size={17} />
+      <select
+        aria-label="Time per question"
+        value={seconds}
+        onChange={(e) => pace(Number(e.target.value))}
+      >
+        <option value="0">Untimed</option>
+        <option value="60">60s / question</option>
+        <option value="90">90s / question</option>
+      </select>
+    </label>
+  );
   const storageMessage = <Continuity study={study} />;
   if (!ready)
     return (
@@ -161,6 +189,8 @@ export default function Workspace() {
         {storageMessage}
         <MockReport
           mock={study.mock}
+          state={state}
+          revision={revision}
           disabled={study.busy || study.stale}
           back={back}
           practice={(topic) =>
@@ -184,7 +214,7 @@ export default function Workspace() {
           round={round}
           study={study}
           close={async () => {
-            if (await study.discard()) navigate(section);
+            if (await study.discard()) navigate(section, revising);
           }}
           review={async () => {
             if (await study.discard()) navigate("Review");
@@ -229,23 +259,19 @@ export default function Workspace() {
         <div className="between studyHead">
           <div>
             <span className="date">{dateText}</span>
-            <h1>{section === "Today" ? "Today’s practice" : section}</h1>
+            <h1>
+              {section === "Today"
+                ? "Today’s practice"
+                : revising
+                  ? "Revision"
+                  : section}
+            </h1>
           </div>
           <div className="row settings">
-            {section !== "Companies" && (
-              <label className="row">
-                <Timer size={17} />
-                <select
-                  aria-label="Time per question"
-                  value={seconds}
-                  onChange={(e) => pace(Number(e.target.value))}
-                >
-                  <option value="0">Untimed</option>
-                  <option value="60">60s / question</option>
-                  <option value="90">90s / question</option>
-                </select>
-              </label>
-            )}
+            {!revising &&
+              section !== "Companies" &&
+              section !== "Sprints" &&
+              paceControl}
             <span className="xp row">
               <Zap size={16} fill="currentColor" />
               <CountUp key={points} to={points} duration={0.35} suffix=" XP" />
@@ -261,7 +287,18 @@ export default function Workspace() {
             View last mock report <ArrowRight size={16} />
           </button>
         )}
-        {(section === "Sprints" || section === "Planner") && (
+        {section === "Sprints" && (
+          <Diagnostic study={study} revision={revision} />
+        )}
+        {revising && (
+          <Revision study={study} now={now} close={() => navigate("Planner")} />
+        )}
+        {section === "Planner" && !revising && (
+          <button className="quiet row reportLink" onClick={revision}>
+            Open revision plan <ArrowRight size={16} />
+          </button>
+        )}
+        {!revising && (section === "Sprints" || section === "Planner") && (
           <MockEntry
             study={study}
             open={() => {
@@ -452,10 +489,14 @@ export default function Workspace() {
               </span>
               <ArrowUpRight />
             </a>
+            <div className="settings sprintPace">
+              <strong>Sprint timer</strong>
+              {paceControl}
+            </div>
             <Sprints start={start} />
           </>
         )}
-        {section === "Planner" && (
+        {!revising && section === "Planner" && (
           <Planner
             now={now}
             state={state}

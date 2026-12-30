@@ -28,6 +28,12 @@ Compare [before](Before-sage.png) and [after](Workspace-1360.png), plus the [old
 
 The [library](Library.png) has a labelled search box, subject filter and visible count. Clearing filters restores keyboard focus. Keep [feedback](Feedback-phone.png) beside the submitted answer and other choices in an expandable section. The [dark code panel](Code-sage.png) preserves local typography. See [student styles](../app/student.css) for wrapping, focus and print behaviour.
 
+## Placement diagnostic and revision
+
+The [Sprints entry](Diagnostic-entry.png) groups two skills per area, labels repeats and keeps the optional total timer close to Start diagnostic. The per-question sprint control sits beside its own activity. The grid stacks on [mobile](Diagnostic-phone.png). Use words and counts alongside colour on the [report](Diagnostic-report.png). Keep missing coverage separate from mistakes.
+
+The [revision plan](Diagnostic-revision.png) is available from Planner, Sprints and the report. Each row describes why it appears and when the next independent attempt is due. Due rows withhold the recall cue. The [print stylesheet](Diagnostic-print.png) omits controls and navigation and keeps each step together. Printed results are private.
+
 ## Companies
 
 The ninth rail entry opens [a searchable directory](Company-hub.png). Smaller screens use three rows of three labelled destinations. [Mobile filters](Company-filter-phone.png) keep an explicit clear action. The [path header](Company-tcs.png) separates sourced facts from the original exercises below it. Use Mocks for scored drills, Rehearse for [ungraded checklists](Company-rehearse-phone.png), and History for the [dated source ledger](Company-history.png). Keep text labels alongside icons and set keyboard focus on the new heading.

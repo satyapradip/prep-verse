@@ -118,10 +118,10 @@
   color: #eef8ea;
 }
 .workspace .controls .row {
-  gap: 4px;
+  gap: clamp(1px, 0.45vw, 4px);
 }
 .workspace .controls i {
-  width: 6px;
+  width: clamp(3px, 1.25vw, 6px);
 }
 .workspace .controls i.active {
   width: 15px;

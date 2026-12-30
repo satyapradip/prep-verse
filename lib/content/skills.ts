@@ -1,6 +1,6 @@
 export const subjects = {
   SQL: ["structured query language"],
-  Aptitude: ["apti", "quant", "quantitative aptitude"],
+  Aptitude: ["apti", "quant", "quantitative aptitude", "numerical"],
   DSA: ["data structures", "algorithms"],
   JavaScript: ["js", "ecmascript"],
   OS: ["operating systems"],
@@ -28,9 +28,68 @@ export const topics = [
   "mutable",
   "reading",
   "logic",
+  "mean",
+  "work",
+  "structure",
+  "clarity",
+  "ordering",
+  "sufficiency",
 ] as const;
 export type Topic = (typeof topics)[number];
 export const skills = {
+  mean: {
+    id: "mean",
+    subject: "Aptitude",
+    name: "Averages",
+    rule: "Mean × count gives the total. Combine group totals before dividing by the full count. For average speed divide total distance by total time.",
+    say: "When can you simply average two group means?",
+    answer:
+      "It works for equal group sizes or equal means. Otherwise weight each mean by its group size.",
+  },
+  work: {
+    id: "work",
+    subject: "Aptitude",
+    name: "Time and work",
+    rule: "For one job in t hours the rate is 1/t per hour. Add independent rates and subtract losses. Recalculate when the team changes.",
+    say: "Two workers need 3 and 6 hours alone. How long together?",
+    answer:
+      "Their rates add to 1/3 + 1/6 = 1/2 job per hour. One job takes two hours.",
+  },
+  structure: {
+    id: "structure",
+    subject: "Verbal",
+    name: "Passage structure",
+    rule: "Find the main claim, then label each sentence by its job. Follow references back to the idea they name and check whether connectors introduce contrast, support or consequence.",
+    say: "How can an example help you order a paragraph?",
+    answer:
+      "Identify the idea it illustrates. A sentence starting with ‘For instance’ usually follows that idea.",
+  },
+  clarity: {
+    id: "clarity",
+    subject: "Verbal",
+    name: "Sentence clarity",
+    rule: "Name the actor, match the verb to the subject and keep modifiers close to what they limit. Check that the revision keeps every condition and deadline.",
+    say: "How do you fix a pronoun with two possible referents?",
+    answer:
+      "Replace it with the intended name, then check that the action still belongs to that person.",
+  },
+  ordering: {
+    id: "ordering",
+    subject: "Reasoning",
+    name: "Ordering constraints",
+    rule: "Mark fixed slots, join immediate neighbours into ordered blocks and test each remaining position. Before permits a gap. Immediately before does not.",
+    say: "What would prove an order is impossible?",
+    answer:
+      "A strict cycle forces an item to precede itself. Exhausting all possible placements without a valid one also proves impossibility.",
+  },
+  sufficiency: {
+    id: "sufficiency",
+    subject: "Reasoning",
+    name: "Data sufficiency",
+    rule: "Test each statement alone before combining them. Two valid examples with different answers prove insufficiency. For a yes-or-no question, a guaranteed no is enough.",
+    say: "Does a unique ratio require knowing both quantities?",
+    answer: "No. If a = 3b and b is positive, a divided by b is always 3.",
+  },
   reading: {
     id: "reading",
     subject: "Verbal",
@@ -166,6 +225,12 @@ export const skills = {
   };
 };
 export const goals: Record<Topic, string> = {
+  mean: "Recover totals and choose the right denominator.",
+  work: "Combine work rates across stages.",
+  structure: "Connect a sentence to its role in the argument.",
+  clarity: "Remove ambiguity without changing meaning.",
+  ordering: "Find an arrangement that respects every rule.",
+  sufficiency: "Decide which facts force a unique answer.",
   reading: "Separate a supported claim from an assumption.",
   logic: "Test a conclusion against the stated rules.",
   sql: "Count real matches without losing empty groups.",
@@ -182,6 +247,12 @@ export const goals: Record<Topic, string> = {
   mutable: "Trace shared objects through mutations and copies.",
 };
 export const keywords: Record<Topic, string> = {
+  mean: "average arithmetic mean weighted speed",
+  work: "time work efficiency rates pipes tanks",
+  structure: "paragraph sequencing para jumbles connectors",
+  clarity: "grammar sentence correction agreement modifiers",
+  ordering: "order ranking seating arrangements puzzles",
+  sufficiency: "data sufficiency ds statements",
   reading: "passage comprehension inference verbal",
   logic: "if then deduction conditional logic",
   sql: "count left join null aggregate",

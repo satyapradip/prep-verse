@@ -33,7 +33,7 @@ async page=>{
  }));
  try{
   await a.goto(root+"#practice");
-  await show("70 available · 70 unseen");
+  await show("100 available · 100 unseen");
   await filter.selectOption("DSA");await show("10 available · 10 unseen");
   check(await a.locator(".skillGoal").count()===2,"wrong number of DSA goals");
   await shot("Coverage-dsa");
@@ -57,7 +57,7 @@ async page=>{
   await filter.selectOption("SQL");await show("All examples seen");
   await layout("empty pool");await resize(390);await shot("Coverage-exhausted");await resize(1360);
   await click("Explore other subjects");check(await search.evaluate(el=>document.activeElement===el),"focus lost");
-  await show("70 available · 65 unseen");
+  await show("100 available · 95 unseen");
   await filter.selectOption("SQL");await click("Try a repeat");await show("Repeat practice");
   check((await read()).session.opening.itemId!==ids[4],"immediate repeat");
   await click("Exit set");await click("Sprints");
@@ -78,10 +78,10 @@ async page=>{
   check(!plans[1].some(id=>plans[0].includes(id)),"back-to-back mock repeats");
   await click("Build a mock");
   await show("Outside this round");
-  await show("35 available · 30 unseen");
+  await show("45 available · 40 unseen");
   const profile=await read();
   check(profile.state.pending.length===1&&profile.state.attempts.length===1,"blanks changed learning history");
   check(!errors.length,errors.join(","));
-  return {distinct:ids.length,repeatPlans:plans,unseen:65,errors};
+  return {distinct:ids.length,repeatPlans:plans,unseen:95,errors};
  }finally{await ctx.close()}
 }

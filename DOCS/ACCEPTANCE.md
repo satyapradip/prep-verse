@@ -2,7 +2,7 @@
 
 [Rules](RULES.md) · [Pilot requirements](PRD.md) · [Current design](DESIGN.md)
 
-Use an isolated browser profile and the production export. Keep the original gallery and HTML demo outside the test profile. The checks below cover the current 112-question version. A pilot requirement stays open until all of its conditions are met.
+Use an isolated browser profile and the production export. Keep the original gallery and HTML demo outside the test profile. The checks below cover the current 160-question version. A pilot requirement stays open until all of its conditions are met.
 
 | ID | Entry point and visibility | Observable acceptance condition | Evidence |
 | --- | --- | --- | --- |
@@ -21,6 +21,18 @@ Use an isolated browser profile and the production export. Keep the original gal
 | P02 | Sprints and direct challenge link | Fixed SQL, aptitude and DSA order. Timer optional. Results show three squares. Copy sends only the URL unless the score is selected. Blocked clipboard offers plain text. Cancellation sends nothing. A new profile receives the same round and no history. | [Browser](../tests/phase1.js) and [policy](../tests/public.test.mts) |
 | P03 | Notes and direct SQL link | View the answer, row trace, query, mistake, printable takeaway and practice link without JS. With JS change Pine to three tickets and check both counts. | Browser, print emulation and SQLite |
 | P04 | Discovery | Preview has no approved URLs. A production fixture indexes only the allowed guide and challenge. Every other HTML file stays noindex. | [Export](../tests/export.mjs) and [evidence](PHASE-1.md) |
+
+## Phase 7 acceptance
+
+[QA record](PHASE-7.md) · [Archived brief](PHASE-7-BRIEF.md) · [Key checks](../tests/phase7.test.mts)
+
+| ID | Pass condition | Evidence |
+| --- | --- | --- |
+| F01 | Preserve the earlier 112 active prompts and old revisions. Verify 48 original additions with five public and three delayed examples per skill. Integrate aliases, notes, recall and daily rotation. | [Ledger](CONTENT.md), [prior digest](../tests/phase6.test.mts), [planner](../tests/phase3.js) |
+| F02 | Preview six distinct skills, two per area, optional nine minutes, scoring and repeats. Use no reserved checks, even on exhaustion. | [Entry](Diagnostic-entry.png), [phone](Diagnostic-phone.png), [selection tests](../tests/phase7.test.mts) |
+| F03 | Recover original deadline and answer. Distinguish errors, blanks, expiry, repeats and missing topics. Recommend public practice and leave Review intact. | [Report](Diagnostic-report.png), [browser walkthrough](../tests/phase7.js) |
+| F04 | Generate a dated plan from local evidence. Print without navigation, controls or reserve exposure. Open an independent due check after the delay. | [Plan](Diagnostic-revision.png), [print](Diagnostic-print.png), [mobile](Diagnostic-revision-phone.png) |
+| F05 | Keep issued company drills and add both new mixes under new IDs. Resume a pinned Phase 6 company assessment after failed update and stopped-server restart. | [Cold restart](../tests/offline.cjs), [recipes](../lib/recipes.ts) |
 
 ## Phase 6 acceptance
 
@@ -41,7 +53,7 @@ Use an isolated browser profile and the production export. Keep the original gal
 | ID | Pass condition | Evidence |
 | --- | --- | --- |
 | D01 | Preserve the original 48 active revisions and earlier wording. Validate five public and three reserved per skill, hints, keys and option feedback. | [Content ledger](CONTENT.md), [automated checks](../tests/phase5.test.mts) |
-| D02 | Display public counts and goals for all 14 skills and 12 subjects. Suggest another example after a miss and label exhausted sets. | [DSA](Coverage-dsa.png), [personal recommendation](Personalised-practice.png), [exhaustion](Coverage-exhausted.png) |
+| D02 | Display public counts and goals for all 20 skills and 12 subjects. Suggest another example after a miss and label exhausted sets. | [DSA](Coverage-dsa.png), [personal recommendation](Personalised-practice.png), [exhaustion](Coverage-exhausted.png) |
 | D03 | Draw two disjoint full mixed rounds from a fresh profile. Consume remaining unseen before repeats. Show shortfalls and rotate exhausted choices. | [Preview](Mock-repeat.png), [browser](../tests/phase5.js), [selection](../lib/coverage.ts) |
 | D04 | Keep reserve exposure, 24-hour eligibility, grading, XP, JSON and undo intact. Recover a real Phase 4 timed mock across failed update, retry and cold offline restart. | [Upgrade script](../tests/offline.cjs), [storage](../tests/mock-storage.js) |
 | D05 | Test filter focus, keyboard disclosure, phone, tablet, desktop, simulated zoom, reduced motion, print and the starter limits. | [Mobile question](New-question-phone.png), [QA record](PHASE-5.md) |
@@ -62,7 +74,7 @@ Use an isolated browser profile and the production export. Keep the original gal
 | ID | Observable requirement | Evidence |
 | --- | --- | --- |
 | S01 | Primary controls use the same sage gradient. Keyboard focus, disabled controls, dark code, print and reduced motion remain usable. Eight sections fit at 320 CSS pixels and simulated 200% zoom. | [Browser](../tests/phase3.js), [access](../tests/access.js), [screenshots](PHASE-3.md) |
-| S02 | Validate 14 skills, 112 active prompts, 336 distinct per-choice explanations within their items, 14 notes and recall cards. Grade a saved older revision. | [Tests](../tests/phase3.test.mts), [authoring evidence](CONTENT.md) |
+| S02 | Validate 20 skills, 160 active prompts, 480 distinct per-choice explanations within their items, 20 notes and recall cards. Grade a saved older revision. | [Tests](../tests/phase3.test.mts), [authoring evidence](CONTENT.md) |
 | S03 | Search by alias, combine with subject, clear empty results and return focus. Each seven-day base plan reaches all skills. | [Search](Search-phone.png), [browser](../tests/phase3.js) |
 | S04 | Hide warm-ups without pending work. Rank misses first, cap at three, use public examples and preserve delayed checks. | [Unit](../tests/phase3.test.mts), [warm-up](Last-minute.png) |
 | S05 | Read a real Phase 2 export, fail a damaged upgrade safely, retry, cold restart without a server and retain a timed answer and hint. | [Persistent browser](../tests/offline.cjs), [run record](PHASE-3.md) |

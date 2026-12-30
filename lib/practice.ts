@@ -23,6 +23,12 @@ export const tracks = {
     "mutable",
     "reading",
     "logic",
+    "mean",
+    "structure",
+    "ordering",
+    "work",
+    "clarity",
+    "sufficiency",
   ],
   TCS: [
     "aptitude",
@@ -39,6 +45,12 @@ export const tracks = {
     "mutable",
     "reading",
     "logic",
+    "mean",
+    "structure",
+    "ordering",
+    "work",
+    "clarity",
+    "sufficiency",
   ],
   Amazon: [
     "dsa",
@@ -55,6 +67,12 @@ export const tracks = {
     "strings",
     "reading",
     "logic",
+    "mean",
+    "structure",
+    "ordering",
+    "work",
+    "clarity",
+    "sufficiency",
   ],
 } as const satisfies Record<string, readonly Topic[]>;
 export type Track = keyof typeof tracks;
@@ -115,19 +133,20 @@ export function xp(attempts: Attempt[]) {
     );
   return [...earned.values()].reduce((sum, n) => sum + n, 0);
 }
+const reserves = new Map<Topic, ItemId[]>();
+for (const q of items)
+  if (q.role === "followup") {
+    const pool = reserves.get(q.topic) ?? [];
+    pool.push(q.id);
+    reserves.set(q.topic, pool);
+  }
 export function reviewQueue(state: State, now: number) {
+  const seen = new Set(state.seen);
   return state.pending
     .map((a) => ({
       ...a,
       due: now >= a.at + dayMs,
-      unused: items
-        .filter(
-          (q) =>
-            q.topic === a.topic &&
-            q.role === "followup" &&
-            !state.seen.includes(q.id),
-        )
-        .map((q) => q.id),
+      unused: (reserves.get(a.topic) ?? []).filter((id) => !seen.has(id)),
     }))
     .sort(
       (a, b) =>

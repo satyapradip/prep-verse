@@ -6,6 +6,16 @@
 
 **Current implementation.** The [stack decision](STACK.md) powers a unified guest workspace at `/`. The comparison gallery lives at `/designs/` and retains five static concept routes. The offline starter runs locally. Accounts and production hosting remain planned work.
 
+### Phase 7 diagnostic and revision plan
+
+[Selection](../lib/coverage.ts) builds the public skill index at module load. [Practice](../lib/practice.ts) independently indexes reserves. A focused selection scans its own pool. [Diagnostic mocks](../lib/mock.ts) draw two public questions per area in numerical, verbal and reasoning order. Select distinct skills within an area before repeating a skill. Within that constraint prefer unseen examples and less recently visited skills. A repeat may be needed when only one skill still has unseen items. The preview discloses it. The existing transactional profile comparison protects the preview at start.
+
+Use the diagnostic preset, no company recipe, six pinned slots and either no deadline or nine minutes total. Validate order, distinct skills, role, time and exposure on read. Reuse all existing grading, reporting and takeover rules. [Area analysis](../lib/diagnostic.ts) derives unanswered, incorrect, timed out and unsampled categories from pinned rows. The next action prioritises incorrect responses, then unanswered topics, then a skill beyond the sample. Use local history to choose within a group.
+
+Revision is a read-only view of pending work, latest diagnostic gaps and the daily plan. One row per skill. Due independent checks come first. Public actions remain untimed. The plan updates on navigation and the workspace clock tick. The grade transaction checks real eligibility when the activity starts. No stored plan, separate score system or changes to the JSON format. Catalogue 7 accepts older installed manifests for recovery. New downloads require catalogue 7.
+
+The bank is still bundled. Profile history is bounded at 500 attempts. At larger scale partition the content by skill, retain a small global index and pin required revisions for installed offline packs. Recheck the 200,000-character state bound, DOM row counts, filters and starter size before scaling. The current 20-skill rotation fits seven three-item days without due overrides. Future growth requires an explicit longer cycle or more optional slots.
+
 ### Phase 6 company guides
 
 [Editorial paths](../lib/companies.ts) reference [stable recipes](../lib/recipes.ts). Keep evidence and exercise content outside the grading module. Per-path owner checks enforce HTTPS hosts, no credentials or query, valid date and year bounds, distinct sources, known evidence kinds and documented use for any past paper. Null years stay outside dated rows. Build verification imports and tests the data. These structural checks cannot verify the truth of publisher claims.
@@ -16,7 +26,7 @@ Company drills use the existing optional timer and grading transaction. The addi
 
 ### Phase 5 coverage and recovery
 
-[Coverage](../lib/coverage.ts) filters the public catalogue. Seen IDs retain set semantics. Opening moves an ID to the end of the ordered set, providing recency without a new field. Earlier profiles retain their existing order. Exact past revisits cannot be reconstructed. For each slot prefer unseen, then balance subject use, rotate by last exposure and break ties by configured order. Within the subject balance skills, avoid the most recent graded batch and prefer less recently used skills and IDs. Remove each selection from the remaining candidates. Bound work to 24 scans of at most 70 current candidates. The fixed shared challenge remains stable.
+[Coverage](../lib/coverage.ts) filters the public catalogue. Seen IDs retain set semantics. Opening moves an ID to the end of the ordered set, providing recency without a new field. Earlier profiles retain their existing order. Exact past revisits cannot be reconstructed. For each slot prefer unseen, then balance subject use, rotate by last exposure and break ties by configured order. Within the subject balance skills, avoid the most recent graded batch and prefer less recently used skills and IDs. Remove each selection from the remaining candidates. Bound work to 24 scans of at most 100 current candidates. The fixed shared challenge remains stable.
 
 [Recommendations](../lib/discovery.ts) work inside the current search. Prefer a skill with unseen examples. Within that group prioritise unresolved misses, then assisted or late correct answers, older pending work, more unseen options and lower recency. Mock results target the skill with most mistakes. Blanks do not count as errors. Public success cannot resolve a pending check.
 

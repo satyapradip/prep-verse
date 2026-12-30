@@ -274,14 +274,16 @@ function Starter() {
                   Ready offline
                 </strong>
                 {label(saved)}
-                {saved.catalog !== 6 && (
+                {saved.catalog !== 7 && (
                   <p>
                     Earlier pack ·{" "}
                     {saved.catalog === undefined
                       ? 20
-                      : saved.catalog === 5
-                        ? 96
-                        : 48}{" "}
+                      : saved.catalog === 6
+                        ? 112
+                        : saved.catalog === 5
+                          ? 96
+                          : 48}{" "}
                     questions. Update before using the expanded library offline.
                   </p>
                 )}

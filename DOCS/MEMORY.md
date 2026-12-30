@@ -1,10 +1,17 @@
 # Project memory
 
+## 30 December 2026 · Phase 7
+
+- [Placement foundations](PHASE-7.md) bring the bank to 160 active items, 100 public and 60 reserved, across 20 skills and 12 subjects. Preserve all earlier digests, the five guides, eight recipe IDs and ten self-check exercises. The new TCS and iON drills are original practice.
+- Sprints or /#diagnostic starts the optional six-item placement diagnostic. Use two distinct public skills per area, untimed or nine minutes total. Planner or /#revision opens a printable plan from real progress. Keep blank responses separate from observed errors. No self-ratings or blank slots enter XP.
+- Pack catalogue 7 is 28 files and 1,206,057 bytes. Profile v4 and backup format 1 are unchanged. A timed Phase 6 company mock survived the interrupted upgrade. The previous build cannot read all new IDs.
+- [Phase 8](NEXT-PROMPT.md) proposes interactive DSA traces and coding interview rehearsal. Address planner capacity before adding more than 21 skills. No public deployment or approval. Independent content review and student outcomes remain open.
+
 ## 30 December 2026 · Phase 6
 
 - [Companies](PHASE-6.md) opens at /#companies. Five searchable paths, six original graded drills and ten private ungraded exercises. [Dated evidence](COMPANY-PREP.md) covers selected events in 2017–26. No actual past papers verified. Keep TCS recruitment and iON Cognitive separate.
 - Current bank has 112 active questions across 14 skills and 12 subjects. Seventy are public and 42 are reserved. Preserve old revisions, recipe IDs and pinned mocks. Profile v4, state v2, JSON format 1. Offline catalogue 6 uses 28 files and 1,167,166 bytes.
-- [Phase 7](NEXT-PROMPT.md) proposes six additional placement skills and a balanced diagnostic. Preserve the fixed challenge and independent delayed Review. Human review, physical devices, assistive technology and consented student outcomes remain open. No deployment.
+- [Phase 7](PHASE-7-BRIEF.md) proposes six additional placement skills and a balanced diagnostic. Preserve the fixed challenge and independent delayed Review. Human review, physical devices, assistive technology and consented student outcomes remain open. No deployment.
 
 ## 30 December 2026 · Phase 5
 

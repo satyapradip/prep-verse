@@ -15,6 +15,8 @@
 - Validate company source links, event years, evidence type and check dates. Never infer a paper from a published pattern. Require explicit publisher evidence of actual use for that year. Keep publisher links user-initiated. Keep rehearsal self-checks out of attempts, XP, exports and recommendations.
 - Preserve company mock IDs and ordered topics in stored drafts and reports. Create a new recipe ID when the definition changes. Label editorial timers separately from employer timing.
 
+- Keep the six-slot diagnostic balanced across three areas and validate its shape on reopen. Display coverage gaps, repeats and observed outcomes. Do not turn an unanswered item into a weakness. Generating or printing a plan must never consume a fresh check. Prefer due checks before public rehearsal.
+
 ## Design and content
 
 - Reuse the shared sage action token on student surfaces. Recheck contrast along gradients, visible keyboard focus, narrow layouts, print and 200% zoom. Keep the archive isolated.

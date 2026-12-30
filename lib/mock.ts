@@ -11,7 +11,10 @@ import { subjects, type Subject } from "./content/skills.ts";
 import { coverageFor, selectPublic, expose } from "./coverage.ts";
 import { grade, dayMs, type State } from "./practice.ts";
 
+export const areas = ["Aptitude", "Verbal", "Reasoning"] as const;
+export const diagnosticMinutes = 9;
 export const presets = {
+  diagnostic: { name: "Placement diagnostic", subjects: areas, count: 6 },
   placement: {
     name: "Placement mix",
     subjects: ["SQL", "Aptitude", "DSA", "OS", "Networks"],
@@ -87,6 +90,15 @@ function check(ok: unknown): asserts ok {
     );
 }
 function validSetup(s: Setup) {
+  if (s.preset === "diagnostic")
+    return (
+      s.recipe === undefined &&
+      s.count === 6 &&
+      (s.minutes === 0 || s.minutes === diagnosticMinutes) &&
+      Array.isArray(s.subjects) &&
+      s.subjects.length === 3 &&
+      areas.every((a, i) => s.subjects[i] === a)
+    );
   if (s.recipe !== undefined) {
     if (!isRecipe(s.recipe)) return false;
     const config = companySetup(s.recipe, s.minutes !== 0);
@@ -118,9 +130,11 @@ export function preview(state: State, setup: Setup) {
     fixed ?? topics.filter((t) => setup.subjects.includes(skills[t].subject));
   const selected = !validSetup(setup)
     ? []
-    : fixed
-      ? fixed.map((t) => selectPublic(state, setup.subjects, 1, t)[0])
-      : selectPublic(state, setup.subjects, setup.count);
+    : setup.preset === "diagnostic"
+      ? areas.flatMap((a) => selectPublic(state, [a], 2, undefined, true))
+      : fixed
+        ? fixed.map((t) => selectPublic(state, setup.subjects, 1, t)[0])
+        : selectPublic(state, setup.subjects, setup.count);
   return {
     ...coverageFor(state, list),
     selected,
@@ -191,6 +205,20 @@ export function validateMock(m: Mock, state: State) {
         ),
     );
     check(m.deadline === null || m.deadline === m.started + r.minutes * 60000);
+  }
+  if (m.preset === "diagnostic") {
+    check(
+      m.plan.length === 6 &&
+        (m.deadline === null ||
+          m.deadline === m.started + diagnosticMinutes * 60000),
+    );
+    const used = new Set<Topic>();
+    for (const [i, slot] of m.plan.entries()) {
+      check(isItem(slot?.id));
+      const t = question(slot.id).topic;
+      check(skills[t].subject === areas[Math.floor(i / 2)] && !used.has(t));
+      used.add(t);
+    }
   }
   const unique = new Set<ItemId>();
   for (const slot of m.plan) {

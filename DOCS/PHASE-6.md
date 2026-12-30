@@ -1,6 +1,6 @@
 # Phase 6 · Company preparation
 
-30 December 2026 IST · [Brief](PHASE-6-BRIEF.md) · [Source ledger](COMPANY-PREP.md) · [Acceptance](ACCEPTANCE.md) · [Next brief](NEXT-PROMPT.md)
+30 December 2026 IST · [Brief](PHASE-6-BRIEF.md) · [Source ledger](COMPANY-PREP.md) · [Acceptance](ACCEPTANCE.md) · [Next brief](PHASE-7-BRIEF.md)
 
 ## Try the local build
 
@@ -62,4 +62,4 @@ Pack `face585d26ef` grew by 40,082 bytes (3.56%). It retains 132,834 bytes and 1
 
 - Reconnect and retry Offline & backup with stale tabs closed. Do not reset or clear storage. Clocks continue while away. JSON format 1 transfers committed progress only. Keep unfinished mocks on the original profile. Undo retains exposure. Revert UI changes in a compatible build retaining all current IDs, recipes, revisions, catalogue 6 reader and v3/v4 profiles. An unchanged older build cannot read new question IDs. Rerun migration, mock and offline tests before replacing a pack.
 - No independent subject review, supervised invigilation, native browser zoom, screen reader, physical phone, other browser engine or student pilot yet. A static bundle can be inspected. Check source availability before each drive. Only five curated paths ship. [Scaling](ARCHITECTURE.md) beyond the starter requires measuring content size and real devices.
-- [Phase 7](NEXT-PROMPT.md) prioritises broadening the one-skill verbal and reasoning pools, numerical practice and a balanced placement diagnostic.
+- [Phase 7](PHASE-7-BRIEF.md) prioritises broadening the one-skill verbal and reasoning pools, numerical practice and a balanced placement diagnostic.

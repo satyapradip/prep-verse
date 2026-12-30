@@ -7,19 +7,22 @@ const { createServer } = require("node:http");
 const assert = require("node:assert/strict");
 const pack = JSON.parse(readFileSync("out/starter.json"));
 const phase3 = process.argv.includes("--phase3");
+const phase6 = process.argv.includes("--phase6");
 const phase5 = process.argv.includes("--phase5");
 const phase4 = process.argv.includes("--phase4");
-const pinnedUpgrade = phase4 || phase5;
+const pinnedUpgrade = phase4 || phase5 || phase6;
 const upgrade = pinnedUpgrade || phase3 || process.argv.includes("--upgrade");
-let dir = phase5
-  ? "output/phase5-baseline"
-  : phase4
-    ? "output/phase4-baseline"
-    : phase3
-      ? "output/phase3-baseline"
-      : upgrade
-        ? "output/phase2-baseline"
-        : "out";
+let dir = phase6
+  ? "output/phase6-baseline"
+  : phase5
+    ? "output/phase5-baseline"
+    : phase4
+      ? "output/phase4-baseline"
+      : phase3
+        ? "output/phase3-baseline"
+        : upgrade
+          ? "output/phase2-baseline"
+          : "out";
 const baseline = JSON.parse(readFileSync(dir + "/starter.json"));
 const files = new Set([
   ...baseline.files.map((f) => f.url.split("?")[0]),
@@ -126,21 +129,37 @@ async function run() {
     );
   let pinned;
   const startMock = async (page) => {
-    await click(page, "Sprints");
-    await click(page, "Build a mock");
-    await page.getByLabel("Round timer").selectOption("timed");
-    await click(page, "Start mock");
+    if (phase6) {
+      await click(page, "Companies");
+      await page
+        .locator(".pathCard")
+        .filter({ hasText: "TCS All India" })
+        .click();
+      await page
+        .getByLabel("TCS · Foundation skills timer")
+        .selectOption("timed");
+      await click(page, "Start TCS · Foundation skills");
+    } else {
+      await click(page, "Sprints");
+      await click(page, "Build a mock");
+      await page.getByLabel("Round timer").selectOption("timed");
+      await click(page, "Start mock");
+    }
     await click(page, "Flag");
     await button(page, "Flagged").waitFor();
     await page.getByRole("radio").first().click();
     await page.locator(".exam[aria-busy=false] input:checked").waitFor();
     await click(page, "Next");
-    await page.getByText("Question 2 of 5", { exact: true }).waitFor();
+    await page
+      .getByText(phase6 ? "Question 2 of 3" : "Question 2 of 5", {
+        exact: true,
+      })
+      .waitFor();
   };
   if (upgrade) {
     assert.equal(
       baseline.catalog,
-      phase5 ? 5 : phase4 ? 4 : phase3 ? 3 : undefined,
+      phase6 ? 6 : phase5 ? 5 : phase4 ? 4 : phase3 ? 3 : undefined,
     );
     const download = p.waitForEvent("download");
     await click(p, "Export JSON");
@@ -155,6 +174,10 @@ async function run() {
       await click(p, "Resume later");
       await button(p, "Resume mock").waitFor();
       pinned = await readMock(p);
+      if (phase6) {
+        assert.equal(pinned.recipe, "foundation");
+        assert.equal(pinned.deadline - pinned.started, 300000);
+      }
     } else {
       await p.getByLabel("Time per question").selectOption("60");
       await click(p, "Start practice");
@@ -184,7 +207,10 @@ async function run() {
     if (pinnedUpgrade) {
       await button(p, "Resume mock").waitFor();
       assert.deepEqual(await readMock(p), pinned);
-      assert.equal(await button(p, "Offline & backup").count(), phase5 ? 1 : 0);
+      assert.equal(
+        await button(p, "Offline & backup").count(),
+        phase5 || phase6 ? 1 : 0,
+      );
     } else {
       await button(p, "Resume set").waitFor();
       await click(p, "Offline & backup");
@@ -250,15 +276,24 @@ async function run() {
   await p.goto(root);
   if (pinnedUpgrade) assert.deepEqual(await readMock(p), pinned);
   await click(p, "Resume mock");
-  await p.getByText("Question 2 of 5", { exact: true }).waitFor();
-  await p.getByText("1 answered · 4 unanswered").waitFor();
+  await p
+    .getByText(phase6 ? "Question 2 of 3" : "Question 2 of 5", { exact: true })
+    .waitFor();
+  await p
+    .getByText(
+      phase6 ? "1 answered · 2 unanswered" : "1 answered · 4 unanswered",
+    )
+    .waitFor();
   await click(p, "Previous");
   await button(p, "Flagged").waitFor();
   await p.locator("input:checked").waitFor();
   await click(p, "Submit mock");
   await click(p, "Confirm submission");
   await p.locator(".reportBanner").waitFor();
-  await click(p, "Back to Sprints");
+  if (phase6) {
+    await click(p, "Back to Companies");
+    await click(p, "All companies");
+  } else await click(p, "Back to Sprints");
   await click(p, "Companies");
   await p.locator(".pathCard").filter({ hasText: "TCS All India" }).click();
   await click(p, "History");
@@ -270,12 +305,19 @@ async function run() {
   await click(p, "Submit mock");
   await click(p, "Confirm submission");
   await click(p, "Back to Companies");
+  await click(p, "Sprints");
+  await click(p, "Start diagnostic");
+  await p.getByText("Question 1 of 6", { exact: true }).waitFor();
+  await click(p, "Submit mock");
+  await click(p, "Confirm submission");
+  await click(p, "Open revision plan");
+  await button(p, "Print revision plan").waitFor();
   await p
     .locator("nav")
     .getByRole("button", { name: "Practice", exact: true })
     .click();
   await p
-    .getByText(/70 available/)
+    .getByText(/100 available/)
     .first()
     .waitFor();
   await p.getByRole("searchbox").fill("cn");
@@ -319,6 +361,7 @@ async function run() {
     phase3,
     phase4,
     phase5,
+    phase6,
     mockColdRestart: true,
     offlineColdRestart: true,
     serverStopped: true,

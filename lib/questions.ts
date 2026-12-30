@@ -27,6 +27,12 @@ const icons = {
   strings: Coffee,
   mutable: ListTree,
   logic: BrainCircuit,
+  mean: Scale,
+  work: BrainCircuit,
+  structure: ListTree,
+  clarity: Braces,
+  ordering: ArrowLeftRight,
+  sufficiency: Database,
   reading: ListTree,
 };
 export const skill = (id: Topic) => skills[id];

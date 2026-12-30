@@ -9,6 +9,12 @@ import {
 import type { State } from "./practice.ts";
 import type { Subject } from "./content/skills.ts";
 
+// Index once. Focused drills and per-skill coverage need only their own public pool.
+const bySkill = new Map(
+  topics.map((t) => [t, [] as (typeof publicItems)[number][]]),
+);
+for (const q of publicItems) bySkill.get(q.topic)!.push(q);
+
 // This is the existing exposure set, ordered oldest to newest. Moving an ID
 // never changes its membership, revision, credit or review eligibility.
 export function expose(state: State, ids: readonly ItemId[]): State {
@@ -22,7 +28,7 @@ export function expose(state: State, ids: readonly ItemId[]): State {
 export function coverageFor(state: State, list: readonly Topic[] = topics) {
   const selected = new Set(list),
     seen = new Set(state.seen);
-  const pool = publicItems.filter((q) => selected.has(q.topic));
+  const pool = [...selected].flatMap((t) => bySkill.get(t) ?? []);
   const unseen = pool.filter((q) => !seen.has(q.id)).length;
   return { available: pool.length, unseen };
 }
@@ -36,6 +42,7 @@ export function selectPublic(
   subjects: readonly Subject[],
   count: number,
   only?: Topic,
+  distinctSkills = false,
 ) {
   const recent = new Map(state.seen.map((id, i) => [id, i]));
   const latest = new Set<ItemId>();
@@ -52,7 +59,7 @@ export function selectPublic(
     subjectLast.set(skills[q.topic].subject, i);
     skillLast.set(q.topic, i);
   });
-  const pool = publicItems.filter(
+  const pool = (only ? bySkill.get(only)! : publicItems).filter(
     (q) => ranks.has(skills[q.topic].subject) && (!only || q.topic === only),
   );
   const subjectCount = new Map<Subject, number>(),
@@ -81,6 +88,9 @@ export function selectPublic(
     subjectCount.set(subject, (subjectCount.get(subject) ?? 0) + 1);
     skillCount.set(q.topic, (skillCount.get(q.topic) ?? 0) + 1);
     selected.push(q);
+    if (distinctSkills)
+      for (let i = pool.length - 1; i >= 0; i--)
+        if (pool[i].topic === q.topic) pool.splice(i, 1);
   }
   return selected;
 }

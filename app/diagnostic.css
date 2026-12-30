@@ -1,0 +1,184 @@
+.sprintPace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.workspace .diagnostic,
+.workspace .areaReport {
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+.diagnostic .eyebrow,
+.planIntro .eyebrow {
+  color: var(--accent);
+}
+.diagnostic h2,
+.planIntro h2 {
+  margin: 10px 0 0;
+  font-size: clamp(22px, 2vw, 29px);
+}
+.diagnostic p,
+.areaReport p,
+.revision p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--sub);
+  margin: 6px 0;
+}
+.areaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.areaGrid > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #e9f3e6;
+  line-height: 1.45;
+}
+.areaGrid > div:nth-child(2) {
+  background: #fcf1dd;
+}
+.areaGrid > div:last-child {
+  background: #e7f2f4;
+}
+.areaGrid small,
+.revision small {
+  font-size: 14px;
+  color: #40564b;
+  line-height: 1.4;
+}
+.diagnosticActions,
+.revision .between,
+.revision li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.diagnosticActions {
+  justify-content: start;
+}
+.diagnosticActions select {
+  border-radius: 10px;
+  border: 1px solid #728c7c;
+  min-height: 44px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+  padding: 0 12px;
+}
+.diagnosticActions > span {
+  color: var(--sub);
+  font-size: 15px;
+}
+.diagnosticActions .cta {
+  margin-left: auto;
+}
+.diagnostic .textLink {
+  margin: 6px 0 -8px;
+}
+.revision {
+  overflow-wrap: anywhere;
+}
+.planIntro {
+  background: #e2efdf;
+  border: 1px solid #c5dbc2;
+  border-radius: 20px;
+  padding: 22px 26px;
+  margin: 14px 0;
+}
+.planIntro p {
+  color: #354f42;
+}
+.revision ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+  display: grid;
+  gap: 12px;
+}
+.revision li {
+  counter-increment: step;
+}
+.revision li::before {
+  content: counter(step);
+  background: var(--light);
+  color: var(--accent);
+  font-weight: 750;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+}
+.revision li > div {
+  flex: 1 1 280px;
+}
+.revision li h3 {
+  margin: 5px 0;
+}
+.revision li button {
+  min-width: 130px;
+}
+@media (max-width: 720px) {
+  .areaGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .areaGrid > div {
+    padding: 12px 14px;
+  }
+  .diagnosticActions .cta {
+    width: 100%;
+  }
+  .planIntro {
+    padding: 16px;
+  }
+  .revision li::before {
+    display: none;
+  }
+}
+@media print {
+  .workspace:has(.revision)
+    :is(.deviceWarning, .studyFoot, .rail, .studyHead, .revision button) {
+    display: none !important;
+  }
+  .revision ol,
+  .revision li,
+  .areaGrid {
+    display: block;
+  }
+  .revision li,
+  .planIntro,
+  .areaGrid > div {
+    background: white !important;
+    color: black;
+    break-inside: avoid;
+    box-shadow: none;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid #777;
+    padding: 10px !important;
+  }
+  .revision li::before {
+    float: left;
+    margin-right: 14px;
+  }
+  .areaGrid > div > * {
+    display: block;
+  }
+  .revision p,
+  .revision small {
+    color: black;
+  }
+}

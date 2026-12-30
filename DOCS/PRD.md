@@ -32,6 +32,10 @@ The [expanded library](PHASE-3.md) has 48 active prompts, 12 skills and 10 subje
 
 [Company paths](COMPANY-PREP.md) let students find a role, compare five or ten years of records, inspect gaps and choose an original rehearsal. Six graded drills offer an optional overall clock and draw from public skills. Ten spoken or practical exercises offer private checklists. Show a relevant next action and explain the limits of each simulation. Keep publisher links optional and online. Recover previously started work offline.
 
+## Phase 7 scope
+
+[Placement foundations](PHASE-7.md) add six skills. Guests can try six questions across three areas, optionally with a nine-minute total deadline. Show actual repeat counts and scoring before the start. Withhold coaching until submission. Report mistakes, skips, timeouts, missing skills and one public next action separately. Make a private, printable revision plan available with or without a diagnostic. Show due dates and use independent Review only for eligible checks.
+
 Pilot criteria below also include future work. Human editorial sign-off and on-device student testing remain open.
 
 ## Pilot acceptance criteria

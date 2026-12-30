@@ -6,13 +6,19 @@
 
 Start in Sprints and open Placement challenge 01. Try explaining the first step aloud before choosing a hint. After submission, read the explanation and return time. Finish the three questions. The result shows three marks and independent solves. The optional invitation always reopens the same set. To work on a weakness, open Review on the original browser. Early practice uses public examples. After 24 hours select Retry. Leaving an opened check consumes one of the three available examples. Once exhausted, repeats are still useful for rehearsal.
 
-[Practice](Library.png) covers 14 skills across 12 subjects. Try “CN” for TCP byte streams, “OOPS” for method overriding or “apti” for both aptitude skills. Read the reason for your choice, open the other explanations and try explaining the same skill in Recall. Each skill has a short printable note.
+[Practice](Library.png) covers 20 skills across 12 subjects. Try “CN” for TCP byte streams, “OOPS” for method overriding or “apti” for the four aptitude skills. Read the reason for your choice, open the other explanations and try explaining the same skill in Recall. Each skill has a short printable note.
 
 After a miss, hint or timeout, [last-minute practice](Last-minute.png) appears in Practice and Notes. It takes up to three unresolved skills, prioritising incorrect answers and then older attempts. A successful warm-up leaves the delayed check in Review. Another miss, hint or timeout starts a new 24-hour interval.
 
 Choose **Resume later** during a set or close the tab after saving. Reopen in the same browser and choose **Resume set**. Timers keep running. **Exit set** ends the round. **Discard set** removes the checkpoint after confirmation and keeps submitted answers and question exposures.
 
 Before travelling, open **Offline & backup** from the workspace footer, download the starter and check readiness. Before switching devices, export a private file. Import it on the new device, check the target and totals, then confirm. [Phase 2 evidence](PHASE-2.md) covers these flows. The journey and curriculum below describe the larger product.
+
+## Find a starting point
+
+Open [the optional diagnostic](Diagnostic-entry.png) in Sprints. Try two numerical, two verbal and two reasoning questions. Each area has more skills than the round can sample. The [report](Diagnostic-report.png) shows remaining gaps alongside answered evidence. Six answers cannot establish readiness for placement.
+
+Open [the revision plan](Diagnostic-revision.png) from the report or Planner. Work through pending checks, unanswered areas and one missing skill. Early practice uses public questions and cannot clear Review. Print the plan before travelling and keep the sheet private. Another mock replaces the previous report, while attempts and pending work remain.
 
 ## Rehearse an assessment now
 

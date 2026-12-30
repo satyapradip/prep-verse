@@ -29,8 +29,8 @@ function answer(id: ItemId) {
   const q = question(id);
   return q.choices[q.key];
 }
-test("14 skills span 12 subjects and every wrong choice has a distinct explanation", () => {
-  assert.equal(topics.length, 14);
+test("20 skills span 12 subjects and every wrong choice has a distinct explanation", () => {
+  assert.equal(topics.length, 20);
   assert.equal(Object.keys(subjects).length, 12);
   for (const topic of topics) {
     for (const role of ["practice", "followup"])
@@ -98,7 +98,7 @@ test("every target exposes the full library in a week, aliases and subject filte
     ["oops", ["override"]],
     ["java", ["strings"]],
     ["dbms acid", ["atomicity"]],
-    ["apti", ["aptitude", "ratios"]],
+    ["apti", ["aptitude", "ratios", "mean", "work"]],
     ["data structures", ["dsa", "pointers"]],
   ] as const)
     assert.deepEqual(matchingTopics(term, ""), expected);

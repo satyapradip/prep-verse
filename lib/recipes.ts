@@ -20,6 +20,18 @@ export const recipes = {
     minutes: 5,
     topics: ["ratios", "reading", "logic"],
   },
+  applied: {
+    company: "tcs",
+    name: "TCS · Applied practice",
+    minutes: 6,
+    topics: ["mean", "structure", "ordering"],
+  },
+  reasoningMix: {
+    company: "ion",
+    name: "iON · Skills mix",
+    minutes: 6,
+    topics: ["work", "clarity", "sufficiency"],
+  },
   qualifier: {
     company: "infy",
     name: "HackWithInfy · Algorithm trace",
