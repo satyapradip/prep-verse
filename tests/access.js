@@ -28,7 +28,7 @@ async page=>{
  await page.locator('nav button').filter({hasText:'Notes'}).click();
  await page.getByText('Print notes').waitFor();
  await page.emulateMedia({media:'print'});
- if(await page.locator('.rail').isVisible()||await page.locator('button:visible').count()||await page.locator('article:visible').count()!==20)errors.push('Print visibility');
+ if(await page.locator('.rail').isVisible()||await page.locator('button:visible').count()||await page.locator('article:visible').count()!==23)errors.push('Print visibility');
  await page.emulateMedia({media:'screen'});
  await page.evaluate(()=>{window.confirm=()=>false});
  await page.getByText('Reset progress').click();

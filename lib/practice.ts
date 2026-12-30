@@ -29,6 +29,9 @@ export const tracks = {
     "work",
     "clarity",
     "sufficiency",
+    "frequency",
+    "window",
+    "prefix",
   ],
   TCS: [
     "aptitude",
@@ -51,6 +54,9 @@ export const tracks = {
     "work",
     "clarity",
     "sufficiency",
+    "frequency",
+    "window",
+    "prefix",
   ],
   Amazon: [
     "dsa",
@@ -73,6 +79,9 @@ export const tracks = {
     "work",
     "clarity",
     "sufficiency",
+    "frequency",
+    "window",
+    "prefix",
   ],
 } as const satisfies Record<string, readonly Topic[]>;
 export type Track = keyof typeof tracks;

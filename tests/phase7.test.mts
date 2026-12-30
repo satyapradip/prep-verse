@@ -46,10 +46,12 @@ const answer = (id: ItemId) => {
   const q = question(id);
   return q.choices[q.key];
 };
-const added = items.slice(112);
+const added = items.slice(112, 160);
 test("48 placement additions, goals, public roles and alternate search terms", () => {
   assert.equal(
-    createHash("sha256").update(JSON.stringify(items)).digest("hex"),
+    createHash("sha256")
+      .update(JSON.stringify(items.slice(0, 160)))
+      .digest("hex"),
     "8a68f43e46c55a9df8e3cfffba08b266cd2810972313b6f4412108187eb87bc7",
   );
   assert.equal(added.length, 48);

@@ -1,26 +1,38 @@
 # Authoring a Prepverse skill
 
-[Current library](PHASE-7.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
+[Current library](PHASE-8.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
 
 ## Add a skill
 
-1. Pick a stable, short ID in [skills](../lib/content/skills.ts). Keep subject labels, search aliases and keywords separate from identity. Include a concise learning goal, one printable rule, a question to answer aloud and an answer that states the reasoning. Add the ID to every [base plan](../lib/practice.ts). Check the seven-day coverage test.
+1. Pick a stable, short ID in [skills](../lib/content/skills.ts). Keep subject labels, search aliases and keywords separate from identity. Include a concise learning goal, one printable rule, a question to answer aloud and an answer that states the reasoning. Add the ID to every [base plan](../lib/practice.ts). Check the rolling coverage test and two-week forecast.
 2. Write at least eight original items using [item](../lib/content/author.ts) in [systems](../lib/content/systems.ts), [languages](../lib/content/languages.ts) or [reasoning](../lib/content/reasoning.ts). Include new modules in the catalogue. Use a unique lowercase slug, a first-step hint, a worked answer and optional code as plain text. Supply exactly four choice and rationale pairs. Mark only the correct rationale null. Give each other choice a distinct explanation of the misconception.
 3. Use at least five public practice contexts and three reserved follow-ups. Change the reasoning context for transfer. Avoid cosmetic substitutions that give away the method. Never expose a reserved question through search, a guide, an early warm-up or a challenge. A static bundle can be inspected. These boundaries apply to the learner interface.
-4. Add author-owned fixtures or reproducible reasoning checks. Test the wrong options, mobile rendering and keyboard flow. Run `npm.cmd run check` and the [browser checks](PHASE-7.md). Review any digest change against the actual additions. A new baseline must retain regression coverage for the older revision.
+4. Add author-owned fixtures or reproducible reasoning checks. Test the wrong options, mobile rendering and keyboard flow. Run `npm.cmd run check` and the [browser checks](PHASE-8.md). Review any digest change against the actual additions. A new baseline must retain regression coverage for the older revision.
 5. Keep independent editorial approval pending until someone checks ambiguity, assumptions, correctness, fairness and originality. Record who reviewed which revision, when and what changed with their consent. A passing test does not confer approval.
 
 ## Mock eligibility
 
-Only public examples (currently five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 100 items. The round limit stays at 24. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
+Only public examples (currently five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 115 items. The round limit stays at 24. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
 
 ## Preserve history
 
 Keep [the original questions](../lib/content/legacy.ts), the [legacy feedback](../lib/content/feedback.ts) and [v1 mappings](../lib/storage.ts) readable. Append a revision to the catalogue in increasing order for wording changes. Keep ID, skill and role stable. Open sets display and grade their exact revision. Imported attempts preserve their original result. For example, os.order revision 2 states the unique lock ordering explicitly. The key is unchanged. If a grading defect appears, pause use of the item until a correction and migration policy is tested. Never silently rescore old results or recycle a retired ID.
 
+## Phase 8 verification ledger
+
+[Original DSA questions](../lib/content/patterns.ts) use revision 1. [Key fixtures](../tests/phase8.test.mts) check every new correct choice. The [Phase 7 digest](../tests/phase7.test.mts) is retained for the first 160. The current totals are 184 items, 115 public, 69 delayed, 552 distractor explanations, 23 goals and 23 notes with recall. All items await independent editorial review.
+
+| Skill | Public suffixes | Reserved suffixes | Reproducible checks |
+| --- | --- | --- | --- |
+| frequency | repeat, stock, pairs, remove, unique | delete, mirror, merge | Count arrivals up to each index, deficits by letter, index pairs, positive counts and singleton positions. Subtract the largest count, retain one odd centre and enumerate equal cross-team tickets. |
+| window | shift, loss, starts, noise, signed | quota, distinct, repair | Enumerate contiguous slices. Compare sums, valid widths and zero counts. Simulate the failing signed scan. Minimise qualifying length, count distinct triples and reconstruct the changed total. |
+| prefix | boundary, query, recover, edit, balance | threshold, split, wrap | Rebuild prefix tables, sum original slices, compare edited totals and count zero-sum slices. Scan for the first qualifying day, enumerate internal cuts and follow circular indices. |
+
+The [trace examples](../lib/traces.ts) and [oral tasks](../lib/rehearsal.ts) are original teaching material outside the question bank. For the five rehearsal references, verify the first 1 at index 2, the optimal parcel 4 + 7, three pairs of 8s and one of 2s, the earliest width-three minimum at index 1, and inclusive totals 3 and 10. No voice evaluation. Keep examples, checklists and pre-submission hints independent of the delayed questions.
+
 ## Phase 7 verification ledger
 
-[Technical checks](../tests/phase7.test.mts) cover 48 original revision 1 keys, with five public and three reserved per row. Join the skill ID and suffix with a dot. [The earlier digest](../tests/phase6.test.mts) protects all 112 previous active items. The entire bank now has 160 active prompts, 100 public, 60 reserved, 480 distractor explanations, 20 goals and 20 printable notes with spoken recall. Independent editorial review remains pending.
+[Technical checks](../tests/phase7.test.mts) cover 48 original revision 1 keys, with five public and three reserved per row. Join the skill ID and suffix with a dot. [The earlier digest](../tests/phase6.test.mts) protects all 112 previous active items. The Phase 7 bank had 160 active prompts, 100 public, 60 reserved, 480 distractor explanations, 20 goals and 20 printable notes with spoken recall. Independent editorial review remains pending.
 
 | Skill | Public suffixes | Reserved suffixes | Check |
 | --- | --- | --- | --- |

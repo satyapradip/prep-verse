@@ -2,6 +2,10 @@
 
 [Plan](README.md) · [Product](PRODUCT.md) · [Architecture](ARCHITECTURE.md)
 
+## Phase 8 release gates
+
+Independently review the [184 keys and five interview references](CONTENT.md). Try code traces with screen readers, native zoom and small devices. Check physical printing, including marks on the rubric. Ask students to explain what stayed true after a move, solve an unlabelled example a day later and distinguish predictions from graded work. Check that users understand the checklist is temporary. Record learning results only with consent. Keep this build private and indexing off.
+
 ## Phase 7 release gates
 
 Before inviting students, independently check all 160 keys and distractors, especially ambiguity in verbal items and missing assumptions in numerical work. Confirm timed and untimed entry, print readability, screen reader order and original deadline recovery on physical devices. In a consented study, ask learners to explain the difference between an error, an unanswered item and a skill outside the sample. Measure next-day independent transfer separately from participation. No learning or hiring claims follow from synthetic results. Keep indexing disabled.

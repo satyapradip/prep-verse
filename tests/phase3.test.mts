@@ -29,8 +29,8 @@ function answer(id: ItemId) {
   const q = question(id);
   return q.choices[q.key];
 }
-test("20 skills span 12 subjects and every wrong choice has a distinct explanation", () => {
-  assert.equal(topics.length, 20);
+test("23 skills span 12 subjects and every wrong choice has a distinct explanation", () => {
+  assert.equal(topics.length, 23);
   assert.equal(Object.keys(subjects).length, 12);
   for (const topic of topics) {
     for (const role of ["practice", "followup"])
@@ -86,9 +86,9 @@ test("prior catalogue, saved OS round, backups and revisions remain readable", (
   assert.throws(() => question("os.order", 99));
   assert.equal(isLegacyTopic("tcp"), false);
 });
-test("every target exposes the full library in a week, aliases and subject filters compose", () => {
+test("every target exposes the full library in eight days, aliases and subject filters compose", () => {
   for (const track of Object.keys(tracks) as (keyof typeof tracks)[]) {
-    const week = Array.from({ length: 7 }, (_, i) =>
+    const week = Array.from({ length: 8 }, (_, i) =>
       planFor({ ...initial, track }, i, 1000),
     ).flat();
     assert.deepEqual(new Set(week), new Set(topics));
@@ -99,7 +99,7 @@ test("every target exposes the full library in a week, aliases and subject filte
     ["java", ["strings"]],
     ["dbms acid", ["atomicity"]],
     ["apti", ["aptitude", "ratios", "mean", "work"]],
-    ["data structures", ["dsa", "pointers"]],
+    ["data structures", ["dsa", "pointers", "frequency", "window", "prefix"]],
   ] as const)
     assert.deepEqual(matchingTopics(term, ""), expected);
   assert.deepEqual(matchingTopics("binary", "DSA"), ["dsa"]);

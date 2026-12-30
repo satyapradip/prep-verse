@@ -39,6 +39,10 @@ Rechecked the [TCS India hiring page](https://www.tcs.com/careers/india/tcs-all-
 
 The new six-minute TCS Applied practice round covers averages, passage structure and ordering. The six-minute iON Skills mix covers time and work, sentence clarity and data sufficiency. Both offer untimed practice. These are Prepverse choices within broader skill areas. There is no claim that these individual tasks, timings or scoring rules appeared in a hiring drive. The original six recipe IDs remain valid.
 
+## Phase 8 curriculum mapping
+
+The new Prepverse drills use fresh IDs. HackWithInfy Array patterns (`ranges`, eight minutes optional) draws frequency maps, sliding windows and prefix sums. Amazon Sequence practice (`sequences`, nine minutes optional) starts with two pointers then uses those three patterns. These are original practice choices. The eight earlier recipes, ten company exercises, history and source claims remain unchanged. No new employer facts, paper attribution or publisher verification is asserted. The additional five independent Code lab interviews are separate.
+
 ## Update procedure
 
 1. Check the original publisher before every drive and at least every 90 days. Record reviewer, date, scope and changes. Keep a local reference and the direct HTTPS link. Replace or withdraw stale claims. Older snapshots need their own supporting records before retention. No scraping, copying or automatic source requests from the app.

@@ -36,6 +36,10 @@ The [expanded library](PHASE-3.md) has 48 active prompts, 12 skills and 10 subje
 
 [Placement foundations](PHASE-7.md) add six skills. Guests can try six questions across three areas, optionally with a nine-minute total deadline. Show actual repeat counts and scoring before the start. Withhold coaching until submission. Report mistakes, skips, timeouts, missing skills and one public next action separately. Make a private, printable revision plan available with or without a diagnostic. Show due dates and use independent Review only for eligible checks.
 
+## Phase 8 scope
+
+[Code lab](PHASE-8.md) helps a guest practise reasoning aloud. Offer five patterns, reversible traces, prediction feedback, boundary and empty examples, and a separate rehearsal with optional five-minute pacing. Give two hints on demand and a reference approach with a printable checklist. A checklist or prediction changes no progress. Link to a graded public exercise or a due independent review. Let the learner inspect two weeks of three-skill plans.
+
 Pilot criteria below also include future work. Human editorial sign-off and on-device student testing remain open.
 
 ## Pilot acceptance criteria

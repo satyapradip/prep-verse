@@ -198,7 +198,7 @@ export const paths: Path[] = [
     brief:
       "The published India sequence starts with a virtual coding contest, then an in-person contest and a grand finale.",
     gap: "Trace algorithms and plan a team solution here. Full contest code submission and a team hackathon are outside this rehearsal.",
-    rounds: ["qualifier"],
+    rounds: ["qualifier", "ranges"],
     sources: [
       source(
         2026,
@@ -277,7 +277,7 @@ export const paths: Path[] = [
     brief:
       "Amazon describes an online coding assessment and preparation for technical and behavioural interviews. Interview topics depend on the role.",
     gap: "The drill covers algorithm and OS fundamentals. It omits live coding and a full system design interview.",
-    rounds: ["developer"],
+    rounds: ["developer", "sequences"],
     sources: [
       source(
         null,

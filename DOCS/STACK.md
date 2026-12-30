@@ -34,6 +34,10 @@ Run `npm.cmd run build` to generate `out/starter.json` and `out/prepverse-worker
 
 [Typed modules](CONTENT.md) feed the existing static export. Search uses a small in-memory index of skill names and aliases. The full pack grew by 37,166 body bytes with the same 27 files. Keep the existing stack and dependencies. Reassess on-demand subject downloads before the 40-file or 1,300,000-byte limit is reached. [Measurements](PHASE-3.md) use decoded bodies on loopback. Hosting bills depend on real transfer and traffic.
 
+## Phase 8 coding delivery
+
+[Code lab](PHASE-8.md) uses plain TypeScript transformations, React state, native controls, CSS and browser print. No compiler, interpreter, analytics or new libraries. Catalogue 8 leaves 58,620 bytes and 12 files of headroom. Keep the starter self-contained while it fits. Measure a future split against actual offline and startup costs before changing distribution.
+
 ## Phase 7 placement delivery
 
 [The production export](PHASE-7.md) adds a diagnostic preset, read-only revision projection and print CSS with no new dependencies or services. Catalogue 7 leaves 93,943 bytes and 12 files in the starter budget. Measure the actual pack before adding DSA content.

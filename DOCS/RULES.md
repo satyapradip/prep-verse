@@ -17,6 +17,9 @@
 
 - Keep the six-slot diagnostic balanced across three areas and validate its shape on reopen. Display coverage gaps, repeats and observed outcomes. Do not turn an unanswered item into a weakness. Generating or printing a plan must never consume a fresh check. Prefer due checks before public rehearsal.
 
+- Keep [traces](../lib/traces.ts) deterministic and bounded. Require an independent reference for each algorithm. Include empty and boundary examples, indexed text and backward navigation. Rehearsals use local component state. Never evaluate student code or capture speech. Label self-checks, separate them from grading and disclose what leaving clears.
+- Every planner track must expose all active skills across a tested forecast even with today's slots occupied by due work. Update the visible coverage promise and tests when changing the rotation.
+
 ## Design and content
 
 - Reuse the shared sage action token on student surfaces. Recheck contrast along gradients, visible keyboard focus, narrow layouts, print and 200% zoom. Keep the archive isolated.

@@ -32,6 +32,8 @@ Use [the transactional adapter](../lib/database.ts) for mutations. The localStor
 
 10. For [Phase 7](PHASE-7.md) run the [diagnostic and revision walkthrough](../tests/phase7.js) plus prior checks. Exercise `node tests/offline.cjs --phase6` against a real Phase 6 export. Keep the CLI script a single function expression without a leading or trailing semicolon.
 
+11. For [Phase 8](PHASE-8.md) run [trace fixtures](../tests/phase8.test.mts), [the lab walkthrough](../tests/phase8.js), prior scripts and `node tests/offline.cjs --phase7`. Capture the actual current export before changing the catalogue. Keep trace examples independent of the held-back questions. Test the planner from every starting offset.
+
 ## Milestone handoff
 
 The owner wants a copy-ready next-step master prompt at the end of every Prep-verse milestone. Keep [the current brief](NEXT-PROMPT.md) aligned with verified progress, open issues, cost constraints and acceptance checks. Ask only for information or authorisation that materially blocks the next step. A proposed future prompt is not an instruction to start that work in the current turn.

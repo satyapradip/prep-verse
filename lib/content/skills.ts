@@ -34,9 +34,39 @@ export const topics = [
   "clarity",
   "ordering",
   "sufficiency",
+  "frequency",
+  "window",
+  "prefix",
 ] as const;
 export type Topic = (typeof topics)[number];
 export const skills = {
+  frequency: {
+    id: "frequency",
+    subject: "DSA",
+    name: "Frequency maps",
+    rule: "Store one count per value. Before processing index i, the counts describe exactly the first i values. Delete zero counts when using map size for distinct values.",
+    say: "Why check for a complement before inserting the current value?",
+    answer:
+      "Only earlier positions may pair with the current one. Inserting first could pair an element with itself.",
+  },
+  window: {
+    id: "window",
+    subject: "DSA",
+    name: "Sliding windows",
+    rule: "For a fixed width, subtract the outgoing element and add the incoming one. Initialise the best sum from a real window, even if it is negative.",
+    say: "Why can a variable window fail for a target sum with negative inputs?",
+    answer:
+      "Adding an element can lower the sum. Discarding a start because the current total is too large may lose a later solution.",
+  },
+  prefix: {
+    id: "prefix",
+    subject: "DSA",
+    name: "Prefix sums",
+    rule: "Start P[0] at zero. P[i] totals the first i values. For a half-open range [l, r), subtract P[l] from P[r]. For an inclusive right endpoint use P[r + 1].",
+    say: "Why store one more prefix than there are values?",
+    answer:
+      "There is one boundary before the first value and one after each value. The zero prefix lets a range start at index zero without special handling.",
+  },
   mean: {
     id: "mean",
     subject: "Aptitude",
@@ -225,6 +255,9 @@ export const skills = {
   };
 };
 export const goals: Record<Topic, string> = {
+  frequency: "Count occurrences without reusing a position.",
+  window: "Update a contiguous range without recomputing it.",
+  prefix: "Translate query endpoints into cumulative totals.",
   mean: "Recover totals and choose the right denominator.",
   work: "Combine work rates across stages.",
   structure: "Connect a sentence to its role in the argument.",
@@ -247,6 +280,9 @@ export const goals: Record<Topic, string> = {
   mutable: "Trace shared objects through mutations and copies.",
 };
 export const keywords: Record<Topic, string> = {
+  frequency: "hashmap hash map dictionary histogram counts multiset",
+  window: "sliding window rolling sum contiguous fixed width subarray",
+  prefix: "prefix sum cumulative range queries running total",
   mean: "average arithmetic mean weighted speed",
   work: "time work efficiency rates pipes tanks",
   structure: "paragraph sequencing para jumbles connectors",

@@ -30,7 +30,8 @@ function validate(pack: Pack) {
         pack.catalog === 4 ||
         pack.catalog === 5 ||
         pack.catalog === 6 ||
-        pack.catalog === 7) &&
+        pack.catalog === 7 ||
+        pack.catalog === 8) &&
       pack.files.length <= 40 &&
       pack.size <= 1300000,
   );
@@ -81,7 +82,7 @@ export async function available(): Promise<Pack> {
   });
   check(response.ok);
   const pack = validate(await response.json());
-  check(pack.catalog === 7);
+  check(pack.catalog === 8);
   return pack;
 }
 async function verify(response: Response | undefined, f: Asset) {

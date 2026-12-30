@@ -205,6 +205,7 @@ export function Planner({
   recall: (id: Topic) => void;
 }) {
   const [day, select] = useState(0);
+  const week = day < 7 ? 0 : 7;
   const list = planFor(state, day, now);
   return (
     <section className="agenda planView">
@@ -226,11 +227,18 @@ export function Planner({
         </label>
       </div>
       <p>
-        These are unofficial practice mixes. Your selection also updates today’s
-        set.
+        Unofficial practice mix · Three skills a day. Due checks come first
+        today. The next eight days cover every skill.
       </p>
+      <div className="between planWeek">
+        <strong>{week ? "Days 8–14" : "Days 1–7"}</strong>
+        <button className="quiet" onClick={() => select(week ? 0 : 7)}>
+          {week ? "Previous week" : "Next week"}
+        </button>
+      </div>
       <div className="week">
-        {Array.from({ length: 7 }, (_, i) => {
+        {Array.from({ length: 7 }, (_, index) => {
+          const i = week + index;
           const d = shiftDate(now, i);
           return (
             <button

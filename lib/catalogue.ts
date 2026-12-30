@@ -1,3 +1,4 @@
+import { patterns } from "./content/patterns.ts";
 import { legacy } from "./content/legacy.ts";
 import { feedback } from "./content/feedback.ts";
 import { systems } from "./content/systems.ts";
@@ -32,6 +33,7 @@ const additions = [
   ...numerical,
   ...verbal,
   ...deduction,
+  ...patterns,
 ];
 export type ItemId =
   (typeof legacy)[number]["id"] | (typeof additions)[number]["id"];

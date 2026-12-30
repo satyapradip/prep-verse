@@ -1,11 +1,18 @@
 # Project memory
 
+## 30 December 2026 · Phase 8
+
+- [Code lab](PHASE-8.md) at /#code adds five deterministic traces and five private oral interview tasks. Preserve existing code sets. Self-ratings and predictions disappear on exit. Timed rehearsal runs five minutes and can restart untimed. Only explicit graded activities write progress.
+- Current library has 184 graded items, 115 public and 69 reserved, 23 skills in 12 subjects, five company guides, ten mock recipes and ten existing company exercises. The new original drills are ranges and sequences. No historical source or employer claims changed.
+- Planner shows two weeks. Days 2–9 cover all skills for each current target. Check the bound before adding skills. Catalogue 8 has 28 files and 1,241,380 bytes. JSON format 1 and profiles v3/v4 stay readable. Keep older exports for upgrade testing.
+- [Phase 9](NEXT-PROMPT.md) proposes selecting a pattern from an unlabelled problem and explaining it before seeing the method. Independent review, pilot outcomes and release permission are outstanding. No deployment.
+
 ## 30 December 2026 · Phase 7
 
 - [Placement foundations](PHASE-7.md) bring the bank to 160 active items, 100 public and 60 reserved, across 20 skills and 12 subjects. Preserve all earlier digests, the five guides, eight recipe IDs and ten self-check exercises. The new TCS and iON drills are original practice.
 - Sprints or /#diagnostic starts the optional six-item placement diagnostic. Use two distinct public skills per area, untimed or nine minutes total. Planner or /#revision opens a printable plan from real progress. Keep blank responses separate from observed errors. No self-ratings or blank slots enter XP.
 - Pack catalogue 7 is 28 files and 1,206,057 bytes. Profile v4 and backup format 1 are unchanged. A timed Phase 6 company mock survived the interrupted upgrade. The previous build cannot read all new IDs.
-- [Phase 8](NEXT-PROMPT.md) proposes interactive DSA traces and coding interview rehearsal. Address planner capacity before adding more than 21 skills. No public deployment or approval. Independent content review and student outcomes remain open.
+- [Phase 8](PHASE-8-BRIEF.md) proposes interactive DSA traces and coding interview rehearsal. Address planner capacity before adding more than 21 skills. No public deployment or approval. Independent content review and student outcomes remain open.
 
 ## 30 December 2026 · Phase 6
 

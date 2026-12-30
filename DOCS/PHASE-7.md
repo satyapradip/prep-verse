@@ -1,6 +1,6 @@
 # Phase 7 · Placement foundations
 
-30 December 2026 IST · [Archived brief](PHASE-7-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Next brief](NEXT-PROMPT.md)
+30 December 2026 IST · [Archived brief](PHASE-7-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Next brief](PHASE-8-BRIEF.md)
 
 ## Try it locally
 
@@ -53,4 +53,4 @@ Pack `d6c4d961fa5c` grew by 38,891 bytes (3.33%). It has 93,943 bytes and 12 fil
 
 Retry an interrupted update online through Offline & backup. Keep the original browser profile for unfinished rounds. Timers continue while away. Format 1 JSON transfers committed progress without draft or report. Undo retains exposure. For rollback, ship a compatible build retaining catalogue 7, all recipes, diagnostic validation, historical IDs and profile v3/v4 support. Do not open new records with an unmodified earlier build or reset the database. Verify on copies with upgrade and recovery tests.
 
-Independent subject review, physical phones, screen readers, native zoom, real printing, other browser engines and learning outcomes remain unverified. The bundled implementation has not been load-tested with thousands of items. Before expanding the library, measure bundle headroom and adjust the weekly rotation once it exceeds 21 slots. [Phase 8](NEXT-PROMPT.md) proposes structured DSA tracing and private coding rehearsal.
+Independent subject review, physical phones, screen readers, native zoom, real printing, other browser engines and learning outcomes remain unverified. The bundled implementation has not been load-tested with thousands of items. Before expanding the library, measure bundle headroom and adjust the weekly rotation once it exceeds 21 slots. [Phase 8](PHASE-8-BRIEF.md) proposes structured DSA tracing and private coding rehearsal.

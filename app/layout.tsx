@@ -10,6 +10,7 @@ import "./student.css";
 import "./mock.css";
 import "./companies.css";
 import "./diagnostic.css";
+import "./lab.css";
 
 export const metadata = {
   title: "Prepverse • Interview practice",

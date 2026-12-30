@@ -6,6 +6,16 @@
 
 **Current implementation.** The [stack decision](STACK.md) powers a unified guest workspace at `/`. The comparison gallery lives at `/designs/` and retains five static concept routes. The offline starter runs locally. Accounts and production hosting remain planned work.
 
+### Phase 8 Code lab
+
+[Trace generation](../lib/traces.ts) is a pure transformation of authored integer arrays into bounded frames. It checks length up to eight, integer values from −99 to 99, supported patterns and sorted order where required. Every frame records the prior state, active indices, prediction options and the reason for the update. The renderer exposes the current frame and feedback from the preceding move. The display stores snapshots for backward movement. Complexity labels describe the underlying algorithms, excluding trace construction.
+
+[Code lab](../components/CodeLab.tsx) keeps predictions, time and [interview](../lib/rehearsal.ts) checklist in component state only. Navigation or reload discards them. The five-minute timer checks elapsed wall and monotonic time, retaining the lowest remaining duration and rechecking visibility changes. Expiry opens the reference. It never submits an attempt. Public practice and due checks delegate to the existing transaction paths. No learner text, executable code, voice, dependency or separate database.
+
+The base plan has 23 unique skills per track, ordered circularly with a three-position daily advance. Any eight consecutive unmodified days cover all 23. Today may substitute due topics. Days 2–9 always cover the base in a given forecast. Week switching changes the offset by seven. Existing local-day anchoring to the oldest retained attempt is unchanged, so history eviction, target changes or restore can change the forecast.
+
+Offline catalogue 8 reads earlier pack manifests for recovery and requires 8 on new downloads. The schema stays at profile v4 with backup format 1. See [costs and recovery](PHASE-8.md).
+
 ### Phase 7 diagnostic and revision plan
 
 [Selection](../lib/coverage.ts) builds the public skill index at module load. [Practice](../lib/practice.ts) independently indexes reserves. A focused selection scans its own pool. [Diagnostic mocks](../lib/mock.ts) draw two public questions per area in numerical, verbal and reasoning order. Select distinct skills within an area before repeating a skill. Within that constraint prefer unseen examples and less recently visited skills. A repeat may be needed when only one skill still has unseen items. The preview discloses it. The existing transactional profile comparison protects the preview at start.
@@ -14,7 +24,7 @@ Use the diagnostic preset, no company recipe, six pinned slots and either no dea
 
 Revision is a read-only view of pending work, latest diagnostic gaps and the daily plan. One row per skill. Due independent checks come first. Public actions remain untimed. The plan updates on navigation and the workspace clock tick. The grade transaction checks real eligibility when the activity starts. No stored plan, separate score system or changes to the JSON format. Catalogue 7 accepts older installed manifests for recovery. New downloads require catalogue 7.
 
-The bank is still bundled. Profile history is bounded at 500 attempts. At larger scale partition the content by skill, retain a small global index and pin required revisions for installed offline packs. Recheck the 200,000-character state bound, DOM row counts, filters and starter size before scaling. The current 20-skill rotation fits seven three-item days without due overrides. Future growth requires an explicit longer cycle or more optional slots.
+The bank is still bundled. Profile history is bounded at 500 attempts. At larger scale partition the content by skill, retain a small global index and pin required revisions for installed offline packs. Recheck the 200,000-character state bound, DOM row counts, filters and starter size before scaling. The Phase 7 rotation fit seven days. Phase 8 extends the forecast. Recompute the coverage bound when adding skills.
 
 ### Phase 6 company guides
 

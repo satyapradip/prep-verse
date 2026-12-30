@@ -14,6 +14,12 @@ In [Practice](Library.png), put the recommendation and its reason near the filte
 | Sprint Club | Sprints and shared XP | Try a short challenge. Credit the best result per example. |
 | Agenda | Planner | Choose a target and day. Due reviews take priority in today's set. |
 
+## Code lab
+
+[Five buttons](Lab-trace.png) keep the path visible. Use the shared primary token for forward movement. The dark array panel pairs an underline and highlight with a textual index and state. The adjacent card asks for a prediction before revealing a change. Back and reset allow a second explanation. [On phones](Lab-phone.png) stack the prediction after the array. Keep the older timed code set available below.
+
+The [rehearsal](Lab-rehearsal.png) uses native controls, no moving decoration and a timer without per-second announcements. Focus the new stage heading. Keep hints and the reference separate. [Print](Lab-print.png) includes the problem, example, complexity and self-ratings. Omit navigation and unrelated progress. The [second planner week](Lab-week.png) uses the existing seven date buttons.
+
 ## Challenge and discovery
 
 Sprints links to a [one-screen invitation](Challenge.png) with [stacked mobile controls](Challenge-phone.png). The invitation uses the existing mascot, sage-green actions and an untimed default. The question view reuses the workspace interaction. The [result](Challenge-result.png) pairs three labelled symbols with a count, one practice action and an unchecked score option. [Review](Challenge-review.png) shows the reason and earliest retry.

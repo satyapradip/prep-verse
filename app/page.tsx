@@ -19,6 +19,7 @@ import {
   ChevronRight,
   ArrowUpRight,
 } from "lucide-react";
+import { CodeLab } from "../components/CodeLab";
 import { Diagnostic, Revision } from "../components/Diagnostic";
 import { Companies } from "../components/Companies";
 import { recipes, type Company } from "../lib/recipes";
@@ -79,6 +80,7 @@ export default function Workspace() {
   const [seconds, pace] = useState(0);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
+    if (location.hash === "#code") select("Code lab");
     if (location.hash === "#mock") {
       select("Sprints");
       build(true);
@@ -107,7 +109,11 @@ export default function Workspace() {
   }
   function navigate(to: Section, showPlan = false) {
     setRevising(showPlan);
-    if (location.hash === "#revision" || location.hash === "#diagnostic")
+    if (
+      location.hash === "#code" ||
+      location.hash === "#revision" ||
+      location.hash === "#diagnostic"
+    )
       history.replaceState(null, "", "/");
     select(to);
     setNow(Date.now());
@@ -271,6 +277,7 @@ export default function Workspace() {
             {!revising &&
               section !== "Companies" &&
               section !== "Sprints" &&
+              section !== "Code lab" &&
               paceControl}
             <span className="xp row">
               <Zap size={16} fill="currentColor" />
@@ -451,32 +458,54 @@ export default function Workspace() {
           <Library state={state} start={start} plan={plan} />
         )}
         {section === "Code lab" && (
-          <section className="labIntro console">
-            <Code2 size={38} />
-            <h2>Trace the code</h2>
-            <p>
-              Read the snippet, predict the result and check your reasoning.
-            </p>
-            <button
-              className="cta"
-              onClick={() => start("Code lab", ["sql", "js", "dsa"])}
-            >
-              Start code set <ArrowRight size={18} />
-            </button>
-            <Topics
-              list={[
-                "sql",
-                "js",
-                "dsa",
-                "strings",
-                "mutable",
-                "override",
-                "pointers",
-                "atomicity",
-              ]}
-              start={(_, ids) => start("Code lab", ids)}
+          <>
+            <CodeLab
+              state={state}
+              start={(title, ids) =>
+                begin(
+                  title,
+                  ids.map((topic) => ({ topic, mode: "practice" })),
+                  0,
+                )
+              }
+              review={(topic) =>
+                begin("Review", [{ topic, mode: "review" }], 0)
+              }
+              now={now}
             />
-          </section>
+            <section className="labIntro console">
+              <div className="between settings">
+                <Code2 size={38} />
+                {paceControl}
+              </div>
+              <h2>Trace the code</h2>
+              <p>
+                Read the snippet, predict the result and check your reasoning.
+              </p>
+              <button
+                className="cta"
+                onClick={() => start("Code lab", ["sql", "js", "dsa"])}
+              >
+                Start code set <ArrowRight size={18} />
+              </button>
+              <Topics
+                list={[
+                  "sql",
+                  "js",
+                  "dsa",
+                  "strings",
+                  "mutable",
+                  "override",
+                  "pointers",
+                  "atomicity",
+                  "frequency",
+                  "window",
+                  "prefix",
+                ]}
+                start={(_, ids) => start("Code lab", ids)}
+              />
+            </section>
+          </>
         )}
         {section === "Recall" && <Recall first={first} start={start} />}
         {section === "Sprints" && (
