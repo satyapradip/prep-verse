@@ -8,6 +8,7 @@ import {
   AudioLines,
   Braces,
 } from "lucide-react";
+import { Recognition } from "./Recognition";
 import { lessons, path, trace, type Pattern } from "../lib/traces";
 import { interviews, rubric, secondsLeft } from "../lib/rehearsal";
 import { reviewQueue, type State, type Topic } from "../lib/practice";
@@ -22,7 +23,14 @@ type Props = {
   start: Start;
   review: (topic: Topic) => void;
 };
-export function CodeLab({ state, now, start, review }: Props) {
+export function CodeLab({
+  state,
+  now,
+  start,
+  review,
+  children,
+}: Props & { children: React.ReactNode }) {
+  const [mixed, mix] = useState(false);
   const [id, choose] = useState<Pattern>("dsa");
   const [interview, mode] = useState(false);
   const next = recommend(state, path)!;
@@ -30,63 +38,101 @@ export function CodeLab({ state, now, start, review }: Props) {
     (r) => r.due && r.unused.length && path.some((t) => t === r.topic),
   );
   const unseen = coverageFor(state, [id]).unseen;
-  return (
-    <section className="codePath" aria-label="DSA path">
-      <div className="pathSteps" role="group" aria-label="Choose a pattern">
-        {path.map((t, i) => (
-          <button key={t} aria-pressed={t === id} onClick={() => choose(t)}>
-            <b>0{i + 1}</b>
-            {lessons[t].name}
+  function leave(pattern?: Pattern) {
+    if (pattern) {
+      choose(pattern);
+      mode(false);
+    }
+    mix(false);
+    requestAnimationFrame(() =>
+      document
+        .querySelector<HTMLButtonElement>(
+          pattern ? ".pathSteps [aria-pressed=true]" : ".mixedEntry button",
+        )
+        ?.focus(),
+    );
+  }
+  const recommendation = (
+    <div className="labNext box">
+      <div>
+        <small>{due ? "Fresh check due" : next.title}</small>
+        <h3>{skill(due?.topic ?? next.topic).name}</h3>
+        <p>
+          {due
+            ? "Try an independent check from your review queue."
+            : next.reason}
+        </p>
+      </div>
+      <div className="labActions">
+        {due ? (
+          <button className="cta" onClick={() => review(due.topic)}>
+            Start fresh check <ArrowRight size={16} />
           </button>
-        ))}
+        ) : (
+          <button
+            className="cta"
+            onClick={() => start("Code lab", [next.topic])}
+          >
+            {next.repeat ? "Repeat" : "Practise"} {skill(next.topic).name}{" "}
+            <ArrowRight size={16} />
+          </button>
+        )}
+        {!mixed && (due || next.topic !== id) && (
+          <button className="quiet" onClick={() => start("Code lab", [id])}>
+            {unseen ? "Practise" : "Repeat"} {lessons[id].name}
+          </button>
+        )}
       </div>
-      <div className="labModes" role="group" aria-label="Learning mode">
-        <button aria-pressed={!interview} onClick={() => mode(false)}>
-          <Braces size={18} />
-          Trace
-        </button>
-        <button aria-pressed={interview} onClick={() => mode(true)}>
-          <AudioLines size={18} />
-          Interview
-        </button>
-      </div>
-      {interview ? (
-        <Interview key={id} id={id} />
-      ) : (
-        <Trace key={id} id={id} choose={choose} />
-      )}
-      <div className="labNext box">
-        <div>
-          <small>{due ? "Fresh check due" : next.title}</small>
-          <h3>{skill(due?.topic ?? next.topic).name}</h3>
-          <p>
-            {due
-              ? "Try an independent check from your review queue."
-              : next.reason}
-          </p>
+    </div>
+  );
+  if (mixed)
+    return (
+      <Recognition
+        recommendation={recommendation}
+        exit={() => leave()}
+        trace={leave}
+        practice={(t) => start("Code lab", [t])}
+      />
+    );
+  return (
+    <>
+      <section className="codePath" aria-label="DSA path">
+        <div className="mixedEntry labTitle">
+          <div>
+            <strong>Can you recognise the approach?</strong>
+            <p>16 mixed problems · No topic labels</p>
+          </div>
+          <button className="cta" onClick={() => mix(true)}>
+            Choose a pattern <ArrowRight size={16} />
+          </button>
         </div>
-        <div className="labActions">
-          {due ? (
-            <button className="cta" onClick={() => review(due.topic)}>
-              Start fresh check <ArrowRight size={16} />
+        <div className="pathSteps" role="group" aria-label="Trace patterns">
+          {path.map((t, i) => (
+            <button key={t} aria-pressed={t === id} onClick={() => choose(t)}>
+              <b>0{i + 1}</b>
+              {lessons[t].name}
             </button>
-          ) : (
-            <button
-              className="cta"
-              onClick={() => start("Code lab", [next.topic])}
-            >
-              {next.repeat ? "Repeat" : "Practise"} {skill(next.topic).name}{" "}
-              <ArrowRight size={16} />
-            </button>
-          )}
-          {(due || next.topic !== id) && (
-            <button className="quiet" onClick={() => start("Code lab", [id])}>
-              {unseen ? "Practise" : "Repeat"} {lessons[id].name}
-            </button>
-          )}
+          ))}
         </div>
-      </div>
-    </section>
+        <div className="labModes" role="group" aria-label="Learning mode">
+          <button aria-pressed={!interview} onClick={() => mode(false)}>
+            <Braces size={18} />
+            Trace
+          </button>
+          <button aria-pressed={interview} onClick={() => mode(true)}>
+            <AudioLines size={18} />
+            Interview
+          </button>
+        </div>
+        {interview ? (
+          <Interview key={id} id={id} />
+        ) : (
+          <Trace key={id} id={id} choose={choose} />
+        )}
+        {recommendation}
+      </section>
+      {children}
+    </>
   );
 }
 function Trace({ id, choose }: { id: Pattern; choose: (p: Pattern) => void }) {

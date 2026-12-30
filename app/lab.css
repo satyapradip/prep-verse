@@ -12,7 +12,7 @@
   gap: 12px;
 }
 .pathSteps {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .pathSteps button {
   display: flex;
@@ -301,7 +301,7 @@
     padding: 4px;
     font-size: 12px;
   }
-  .pathSteps button:last-child {
+  .pathSteps button:last-child:nth-child(odd) {
     grid-column: 1/-1;
   }
   .codePath .box,

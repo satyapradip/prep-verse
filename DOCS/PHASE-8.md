@@ -1,6 +1,6 @@
 # Phase 8 · DSA and coding interviews
 
-30 December 2026 IST · [Brief](PHASE-8-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Next prompt](NEXT-PROMPT.md)
+30 December 2026 IST · [Brief](PHASE-8-BRIEF.md) · [Acceptance](ACCEPTANCE.md) · [Next prompt](PHASE-9-BRIEF.md)
 
 ## Try it locally
 
@@ -51,4 +51,4 @@ The first three rows measure decoded responses. A single local #code navigation 
 
 Retry a failed pack update online through Offline & backup. Keep the original browser profile for a pending round. Export JSON format 1 moves committed progress, excluding drafts and the last report. For rollback, retain catalogue 8, current IDs, recipes, revisions, profile v3/v4 readers and pack validation in a compatible corrective build. Test recovery on copies. An unmodified older app may reject new IDs. Do not clear storage to downgrade.
 
-No independent subject approval, physical phones, screen readers, native zoom, physical print, cross-engine certification, large-bank load testing or student outcomes. The traces illustrate bounded examples. The private interview timer is for rehearsal and does not survive navigation. Before public launch, check the content with independent educators and observe students applying patterns to unfamiliar problems with consent. [Phase 9](NEXT-PROMPT.md) proposes choosing a pattern without seeing its name first.
+No independent subject approval, physical phones, screen readers, native zoom, physical print, cross-engine certification, large-bank load testing or student outcomes. The traces illustrate bounded examples. The private interview timer is for rehearsal and does not survive navigation. Before public launch, check the content with independent educators and observe students applying patterns to unfamiliar problems with consent. [Phase 9](PHASE-9-BRIEF.md) proposes choosing a pattern without seeing its name first.

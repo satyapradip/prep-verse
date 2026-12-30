@@ -14,9 +14,15 @@ In [Practice](Library.png), put the recommendation and its reason near the filte
 | Sprint Club | Sprints and shared XP | Try a short challenge. Credit the best result per example. |
 | Agenda | Planner | Choose a target and day. Due reviews take priority in today's set. |
 
+## Subject practice, notes and recognition
+
+Keep the [topic library](Library.png), [subject sets](Study-subjects.png) and company entry together under Practice. Levels explain the task and show the actual count for the selected chapter. Term buttons open a four-part drill. [Subject notes](Study-notes.png) filter within the chosen chapter and hide controls in print. Preserve Quick revision and the original graded recommendation.
+
+Code lab opens with a mixed entry above eight pattern selectors. In [mixed mode](Study-decision-phone.png) show one problem and one decision at a time. Hide prior pattern cues. Move focus to the new decision heading. After [reveal](Study-solution.png), compare the reasoning and allow tracing or practice. The dark indexed array display remains available in [trace mode](Study-mono.png).
+
 ## Code lab
 
-[Five buttons](Lab-trace.png) keep the path visible. Use the shared primary token for forward movement. The dark array panel pairs an underline and highlight with a textual index and state. The adjacent card asks for a prediction before revealing a change. Back and reset allow a second explanation. [On phones](Lab-phone.png) stack the prediction after the array. Keep the older timed code set available below.
+[Pattern buttons](Lab-trace.png) keep the path visible. Use the shared primary token for forward movement. The dark array panel pairs an underline and highlight with a textual index and state. The adjacent card asks for a prediction before revealing a change. Back and reset allow a second explanation. [On phones](Lab-phone.png) stack the prediction after the array. Keep the older timed code set available below.
 
 The [rehearsal](Lab-rehearsal.png) uses native controls, no moving decoration and a timer without per-second announcements. Focus the new stage heading. Keep hints and the reference separate. [Print](Lab-print.png) includes the problem, example, complexity and self-ratings. Omit navigation and unrelated progress. The [second planner week](Lab-week.png) uses the existing seven date buttons.
 

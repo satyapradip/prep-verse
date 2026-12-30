@@ -102,7 +102,7 @@ async (page) => {
     await click("Step forward")
     await click("Reset trace")
     assert(await button("Step back").isDisabled(), "reset")
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 8; i++) {
       await pattern(i).click()
       for (const test of ["example", "edge", "empty"]) {
         await input.selectOption(test)
@@ -166,7 +166,7 @@ async (page) => {
     await a.emulateMedia({ media: "screen" })
     await resize(1360)
     await click("Timer options")
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 8; i++) {
       await pattern(i).click()
       await click("Start rehearsal")
       await click("Finish & compare")
@@ -180,6 +180,7 @@ async (page) => {
       state === JSON.stringify(await read(a)),
       "self-check mutated profile",
     )
+    await pattern(4).click()
     await click("Practise Prefix sums")
     await a.locator(".prompt h2").waitFor()
     assert(
@@ -230,8 +231,8 @@ async (page) => {
     assert(!errors.length, errors.join(","))
     return {
       startup,
-      traces: 15,
-      rehearsals: 5,
+      traces: 24,
+      rehearsals: 8,
       expiry: true,
       print: true,
       reviews: true,

@@ -1,6 +1,5 @@
 import "@fontsource-variable/dm-sans";
-import "@fontsource-variable/space-grotesk";
-import "@fontsource-variable/fraunces";
+import "./display-fonts.css";
 import "./styles.css";
 import "./directions.css";
 import "./workspace.css";
@@ -11,6 +10,7 @@ import "./mock.css";
 import "./companies.css";
 import "./diagnostic.css";
 import "./lab.css";
+import "./subjects.css";
 
 export const metadata = {
   title: "Prepverse • Interview practice",

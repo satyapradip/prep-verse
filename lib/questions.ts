@@ -14,6 +14,9 @@ import {
   ListTree,
 } from "lucide-react";
 const icons = {
+  stack: Layers3,
+  queue: ArrowLeftRight,
+  mono: ListTree,
   frequency: ListTree,
   window: ArrowLeftRight,
   prefix: Layers3,

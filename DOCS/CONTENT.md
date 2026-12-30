@@ -1,26 +1,38 @@
 # Authoring a Prepverse skill
 
-[Current library](PHASE-8.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
+[Current library](PHASE-9.md) · [Subject sets](CURRICULUM.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
 
 ## Add a skill
 
 1. Pick a stable, short ID in [skills](../lib/content/skills.ts). Keep subject labels, search aliases and keywords separate from identity. Include a concise learning goal, one printable rule, a question to answer aloud and an answer that states the reasoning. Add the ID to every [base plan](../lib/practice.ts). Check the rolling coverage test and two-week forecast.
 2. Write at least eight original items using [item](../lib/content/author.ts) in [systems](../lib/content/systems.ts), [languages](../lib/content/languages.ts) or [reasoning](../lib/content/reasoning.ts). Include new modules in the catalogue. Use a unique lowercase slug, a first-step hint, a worked answer and optional code as plain text. Supply exactly four choice and rationale pairs. Mark only the correct rationale null. Give each other choice a distinct explanation of the misconception.
 3. Use at least five public practice contexts and three reserved follow-ups. Change the reasoning context for transfer. Avoid cosmetic substitutions that give away the method. Never expose a reserved question through search, a guide, an early warm-up or a challenge. A static bundle can be inspected. These boundaries apply to the learner interface.
-4. Add author-owned fixtures or reproducible reasoning checks. Test the wrong options, mobile rendering and keyboard flow. Run `npm.cmd run check` and the [browser checks](PHASE-8.md). Review any digest change against the actual additions. A new baseline must retain regression coverage for the older revision.
+4. Add author-owned fixtures or reproducible reasoning checks. Test the wrong options, mobile rendering and keyboard flow. Run `npm.cmd run check` and the [browser checks](PHASE-9.md). Review any digest change against the actual additions. A new baseline must retain regression coverage for the older revision.
 5. Keep independent editorial approval pending until someone checks ambiguity, assumptions, correctness, fairness and originality. Record who reviewed which revision, when and what changed with their consent. A passing test does not confer approval.
 
 ## Mock eligibility
 
-Only public examples (currently five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 115 items. The round limit stays at 24. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
+Only public examples (currently five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 130 items. The round limit stays at 24. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
 
 ## Preserve history
 
 Keep [the original questions](../lib/content/legacy.ts), the [legacy feedback](../lib/content/feedback.ts) and [v1 mappings](../lib/storage.ts) readable. Append a revision to the catalogue in increasing order for wording changes. Keep ID, skill and role stable. Open sets display and grade their exact revision. Imported attempts preserve their original result. For example, os.order revision 2 states the unique lock ordering explicitly. The key is unchanged. If a grading defect appears, pause use of the item until a correction and migration policy is tested. Never silently rescore old results or recycle a retired ID.
 
+## Phase 9 verification ledger
+
+[New linear structures](../lib/content/linear.ts) add 24 original revision 1 prompts. [Independent calculations](../tests/phase9.test.mts) check each correct choice, the first 184 items and the earlier ten company recipes. Current totals are 208 graded items, 130 public, 78 reserved, 624 distractor explanations and 26 skills across 12 subjects. Independent approval remains pending.
+
+| Skill | Public suffixes | Reserved suffixes | Reproduce the answer |
+| --- | --- | --- | --- |
+| stack | undo, postfix, brackets, limit, calls | order, minimum, path | Replay text edits, operand order, bracket mismatch, rejected push and active call frames. Enumerate all push/pop interleavings, compare surviving minima and normalise an absolute path. |
+| queue | desk, ring, breadth, cycle, deque | transfer, overflow, distance | Check arrival order, wrapped writes, graph layers, round completions and both ends. Count transfer batches, simulate overflow and compare path lengths. |
+| mono | first, wait, pops, span, pending | bars, circle, budget | Scan directly for larger values, distances, removed indices and spans. Enumerate valid widths, wrap a search and derive removals from final size. |
+
+[Mixed situations](../lib/recognition.ts) provide two scenarios per pattern with three paired decisions. Keep the competing method invalid under the stated requirements. The [new interviews](../lib/rehearsal.ts) independently yield sun sky, B then A then C, and distances [3,2,1,0,0]. Subject cards use their own [curriculum contract](CURRICULUM.md). Never add them to the graded count.
+
 ## Phase 8 verification ledger
 
-[Original DSA questions](../lib/content/patterns.ts) use revision 1. [Key fixtures](../tests/phase8.test.mts) check every new correct choice. The [Phase 7 digest](../tests/phase7.test.mts) is retained for the first 160. The current totals are 184 items, 115 public, 69 delayed, 552 distractor explanations, 23 goals and 23 notes with recall. All items await independent editorial review.
+[Original DSA questions](../lib/content/patterns.ts) use revision 1. [Key fixtures](../tests/phase8.test.mts) check every new correct choice. The [Phase 7 digest](../tests/phase7.test.mts) is retained for the first 160. The Phase 8 totals were 184 items, 115 public, 69 delayed, 552 distractor explanations, 23 goals and 23 notes with recall. All items await independent editorial review.
 
 | Skill | Public suffixes | Reserved suffixes | Reproducible checks |
 | --- | --- | --- | --- |

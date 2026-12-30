@@ -6,6 +6,14 @@
 
 **Current implementation.** The [stack decision](STACK.md) powers a unified guest workspace at `/`. The comparison gallery lives at `/designs/` and retains five static concept routes. The offline starter runs locally. Accounts and production hosting remain planned work.
 
+### Phase 9 recognition and subject study
+
+[Recognition](../components/Recognition.tsx) is a transient mode inside Code lab. A per-entry shuffle visits all 16 scenarios. Each problem independently shuffles correct positions, uses a wall and monotonic countdown and rechecks expiry on interaction. Revealing, finishing or expiring shows decision feedback and a counterexample. Only an explicit next graded action enters the profile transaction. The recognition component excludes the pattern picker and prior suggestions until reveal. Content in a static bundle remains inspectable.
+
+[Subjects](../components/Subjects.tsx) parses one selected series of 40 [concepts](../lib/content/books.ts). Alternatives omit the current term by value and favour the same chapter. The current set, review list and answers exist only in React state. A selected subject and chapter pass between Notes and Practice in this workspace. Graded sessions keep their earlier limits. No expansion to the mock or backup formats. Keep future graded IDs separate from note labels. See [the curriculum contract](CURRICULUM.md).
+
+Three slots per day advance over 26 topics. Nine uninterrupted base days cover all topics for every starting position on every track. Days 2–10 of each forecast are unaffected by today's due priority. Profile v4 and JSON format 1 remain unchanged. Offline readers accept older catalogue versions, while new installations require catalogue 9. [Upgrade verification](PHASE-9.md).
+
 ### Phase 8 Code lab
 
 [Trace generation](../lib/traces.ts) is a pure transformation of authored integer arrays into bounded frames. It checks length up to eight, integer values from −99 to 99, supported patterns and sorted order where required. Every frame records the prior state, active indices, prediction options and the reason for the update. The renderer exposes the current frame and feedback from the preceding move. The display stores snapshots for backward movement. Complexity labels describe the underlying algorithms, excluding trace construction.

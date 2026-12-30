@@ -134,7 +134,11 @@ test("prefix keys against direct summation, edits and circular indexing", () => 
     "prefix.wrap": sum([3, 4, 5].map((i) => ring[i % 5])),
   });
 });
-test("all five traces agree with independent references for 3906 arrays plus examples", () => {
+test("all eight traces agree with independent references for 3906 arrays plus examples", () => {
+  function reduced(a: number[]): number[] {
+    const i = a.findIndex((x, k) => x === a[k + 1]);
+    return i < 0 ? a : reduced([...a.slice(0, i), ...a.slice(i + 2)]);
+  }
   let checked = 0;
   function verify(a: number[]) {
     const s = a.slice().sort((a, b) => a - b);
@@ -145,6 +149,9 @@ test("all five traces agree with independent references for 3906 arrays plus exa
       window:
         a.length < 2 ? null : Math.max(...a.slice(1).map((v, i) => a[i] + v)),
       prefix: sum(a.slice(1, 4)),
+      stack: reduced(a).length,
+      queue: a.slice(-3)[0] ?? null,
+      mono: a.filter((x, i) => a.slice(i + 1).some((y) => y > x)).length,
     };
     for (const id of path) {
       const data = id === "dsa" || id === "pointers" ? s : a;
@@ -216,12 +223,12 @@ test("issued recipe definitions and all earlier prompts remain unchanged", () =>
       .digest("hex"),
     "4436907bf6bbefc0ddc15ac3fad49eca21f7904796228379e563e06231cb6079",
   );
-  assert.equal(items.slice(160).length, 24);
+  assert.equal(items.slice(160, 184).length, 24);
   assert.deepEqual(matchingTopics("hashmap", "DSA"), ["frequency"]);
   assert.deepEqual(matchingTopics("rolling sum", ""), ["window"]);
   assert.deepEqual(matchingTopics("cumulative", ""), ["prefix"]);
 });
-test("every rolling eight-day base covers all 23 skills, with today free for due work", () => {
+test("every rolling nine-day base covers all 26 skills, with today free for due work", () => {
   const first = openItem(
     initial,
     { topic: "prefix", mode: "practice" },
@@ -230,10 +237,10 @@ test("every rolling eight-day base covers all 23 skills, with today free for due
   );
   const state = grade(first.state, first.opening, 0, false, 0, 2).state;
   for (const track of Object.keys(tracks) as Track[])
-    for (let start = 1; start <= 23; start++) {
+    for (let start = 1; start <= 26; start++) {
       const s = { ...state, track };
       assert.equal(planFor(s, 0, start * dayMs + 3)[0], "prefix");
-      const mix = Array.from({ length: 8 }, (_, i) =>
+      const mix = Array.from({ length: 9 }, (_, i) =>
         planFor(s, i + 1, start * dayMs + 3),
       );
       assert.ok(mix.every((list) => new Set(list).size === 3));
@@ -241,7 +248,14 @@ test("every rolling eight-day base covers all 23 skills, with today free for due
     }
 });
 test("new skills transfer through backup, fresh recovery, undo and history recommendations", () => {
-  for (const topic of ["window", "frequency", "prefix"] as const) {
+  for (const topic of [
+    "window",
+    "frequency",
+    "prefix",
+    "stack",
+    "queue",
+    "mono",
+  ] as const) {
     const first = openItem(initial, { topic, mode: "practice" }, "a", 1);
     const state = grade(
       first.state,

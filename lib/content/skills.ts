@@ -37,9 +37,39 @@ export const topics = [
   "frequency",
   "window",
   "prefix",
+  "stack",
+  "queue",
+  "mono",
 ] as const;
 export type Topic = (typeof topics)[number];
 export const skills = {
+  stack: {
+    id: "stack",
+    subject: "DSA",
+    name: "Stacks",
+    rule: "Last in, first out. Push adds a top. Peek reads it and pop removes it. Check for an empty stack before either operation.",
+    say: "Why does a stack model nested calls?",
+    answer:
+      "Only the most recent unfinished call can return next. Its frame holds the state needed to resume its caller.",
+  },
+  queue: {
+    id: "queue",
+    subject: "DSA",
+    name: "Queues",
+    rule: "First in, first out. Append at the back and serve the front. In a circular buffer wrap indices modulo capacity and keep a size to distinguish full from empty.",
+    say: "Why mark a BFS vertex when enqueuing it?",
+    answer:
+      "The first discovery already gives a minimum hop count in an unweighted graph. Marking then prevents duplicate entries.",
+  },
+  mono: {
+    id: "mono",
+    subject: "DSA",
+    name: "Monotonic stacks",
+    rule: "For next strictly greater, scan left to right with unresolved indices in non-increasing value order. Pop smaller tops and record the current index. Equal values stay.",
+    say: "Why is a loop that can pop many entries still linear overall?",
+    answer:
+      "Each position enters once and can leave at most once. Total pushes and pops are at most twice the input length.",
+  },
   frequency: {
     id: "frequency",
     subject: "DSA",
@@ -258,6 +288,9 @@ export const goals: Record<Topic, string> = {
   frequency: "Count occurrences without reusing a position.",
   window: "Update a contiguous range without recomputing it.",
   prefix: "Translate query endpoints into cumulative totals.",
+  stack: "Restore the most recent unfinished state.",
+  queue: "Track arrivals and removals in order.",
+  mono: "Keep unresolved indices and handle equality correctly.",
   mean: "Recover totals and choose the right denominator.",
   work: "Combine work rates across stages.",
   structure: "Connect a sentence to its role in the argument.",
@@ -283,6 +316,9 @@ export const keywords: Record<Topic, string> = {
   frequency: "hashmap hash map dictionary histogram counts multiset",
   window: "sliding window rolling sum contiguous fixed width subarray",
   prefix: "prefix sum cumulative range queries running total",
+  stack: "lifo push pop nesting brackets undo postfix",
+  queue: "fifo enqueue dequeue circular buffer breadth first bfs",
+  mono: "nearest next greater element stock span histogram monotonic stack",
   mean: "average arithmetic mean weighted speed",
   work: "time work efficiency rates pipes tanks",
   structure: "paragraph sequencing para jumbles connectors",

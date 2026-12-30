@@ -34,6 +34,10 @@ Run `npm.cmd run build` to generate `out/starter.json` and `out/prepverse-worker
 
 [Typed modules](CONTENT.md) feed the existing static export. Search uses a small in-memory index of skill names and aliases. The full pack grew by 37,166 body bytes with the same 27 files. Keep the existing stack and dependencies. Reassess on-demand subject downloads before the 40-file or 1,300,000-byte limit is reached. [Measurements](PHASE-3.md) use decoded bodies on loopback. Hosting bills depend on real transfer and traffic.
 
+## Phase 9 delivery
+
+The first full export measured 1,326,685 bytes. [Display fonts](../app/display-fonts.css) retain the Latin variable faces of Space Grotesk and Fraunces. DM Sans retains all installed subsets. Other display glyphs use the configured system fallback. Revisit this decision for localisation. [The final export](PHASE-9.md) uses 22 files and 1,241,192 bytes without additional services or packages. Headroom is 58,808 bytes and 18 files. The workspace now loads more curriculum data. Measure route and pack sizes separately before expansion.
+
 ## Phase 8 coding delivery
 
 [Code lab](PHASE-8.md) uses plain TypeScript transformations, React state, native controls, CSS and browser print. No compiler, interpreter, analytics or new libraries. Catalogue 8 leaves 58,620 bytes and 12 files of headroom. Keep the starter self-contained while it fits. Measure a future split against actual offline and startup costs before changing distribution.

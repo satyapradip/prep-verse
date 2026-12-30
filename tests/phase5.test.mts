@@ -41,16 +41,16 @@ function answer(id: ItemId) {
   const q = question(id);
   return q.choices[q.key];
 }
-test("184 active prompts meet the five plus three contract and all goals are present", () => {
+test("208 active prompts meet the five plus three contract and all goals are present", () => {
   assert.equal(
     createHash("sha256")
       .update(JSON.stringify(items.slice(0, 96)))
       .digest("hex"),
     "bd65ff6d610e1d251d8d923fddba73bd602e16f307c4315f8180f571d52b5db1",
   );
-  assert.equal(items.length, 184);
-  assert.equal(publicItems.length, 115);
-  assert.equal(items.flatMap((q) => q.reasons.filter(Boolean)).length, 552);
+  assert.equal(items.length, 208);
+  assert.equal(publicItems.length, 130);
+  assert.equal(items.flatMap((q) => q.reasons.filter(Boolean)).length, 624);
   for (const t of topics) {
     assert.ok(goals[t].trim());
     assert.deepEqual(coverageFor(initial, [t]), { available: 5, unseen: 5 });
@@ -347,9 +347,9 @@ test("all filters, warm-up recommendations and mock draws stay in the public poo
   }
   assert.equal(recommend(initial, []), null);
 });
-test("four 24-question rounds are disjoint, a fifth takes remaining unseen first, previews stay pinned", () => {
+test("five 24-question rounds are disjoint, a sixth takes remaining unseen first, previews stay pinned", () => {
   let state = initial;
-  for (const [i, expected] of [0, 0, 0, 0, 5].entries()) {
+  for (const [i, expected] of [0, 0, 0, 0, 0, 14].entries()) {
     const p = preview(state, all);
     const started = startMock(state, all, "r" + i, 100 + i);
     assert.equal(p.repeats, expected);
@@ -365,7 +365,7 @@ test("four 24-question rounds are disjoint, a fifth takes remaining unseen first
   }
   assert.equal(coverageFor(state).unseen, 0);
   assert.equal(state.attempts.length, 0);
-  assert.equal(state.seen.length, 115);
+  assert.equal(state.seen.length, 130);
   assert.ok(state.seen.every((id) => question(id).role === "practice"));
 });
 test("subject and skill rotation handle small and exhausted mocks without immediate reuse", () => {

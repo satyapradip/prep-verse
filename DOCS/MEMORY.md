@@ -1,11 +1,18 @@
 # Project memory
 
+## 31 December 2026 · Phase 9
+
+- The owner wants topic, subject and company practice, four difficulty levels with 40 questions per whole subject, compact searchable notes covering every supplied heading, and a distinct reasoning lab. Preserve the seven-subject outline in [the curriculum contract](CURRICULUM.md). Prioritise assessment relevance and explain evidence limits. Never promise that questions will appear.
+- [Phase 9](PHASE-9.md) has 208 graded items, 130 public and 78 reserved, 26 skills, 12 subjects and 12 company mock definitions. Preserve the first 184 prompts, ten original recipes and all pinned revisions. Days 2–10 of the forecast cover every skill.
+- /#sets and /#notes share 280 concise concept cards across 45 chapters. Four 40-question modes per subject reuse the same concepts. Topic drills, sets, recognition and spoken rehearsals are temporary self-study. Count only graded attempts for XP and Review. /#code has eight traces, eight interviews and 16 unlabelled situations.
+- Pack catalogue 9 is 22 files, 1,241,192 bytes. Keep the original font weights and local assets. No profile or backup schema change. Phase 8 Sequence practice recovered across a failed update. Public deployment remains unauthorised. [Phase 10](NEXT-PROMPT.md) proposes distinct assessment sets for OOP first.
+
 ## 30 December 2026 · Phase 8
 
 - [Code lab](PHASE-8.md) at /#code adds five deterministic traces and five private oral interview tasks. Preserve existing code sets. Self-ratings and predictions disappear on exit. Timed rehearsal runs five minutes and can restart untimed. Only explicit graded activities write progress.
 - Current library has 184 graded items, 115 public and 69 reserved, 23 skills in 12 subjects, five company guides, ten mock recipes and ten existing company exercises. The new original drills are ranges and sequences. No historical source or employer claims changed.
 - Planner shows two weeks. Days 2–9 cover all skills for each current target. Check the bound before adding skills. Catalogue 8 has 28 files and 1,241,380 bytes. JSON format 1 and profiles v3/v4 stay readable. Keep older exports for upgrade testing.
-- [Phase 9](NEXT-PROMPT.md) proposes selecting a pattern from an unlabelled problem and explaining it before seeing the method. Independent review, pilot outcomes and release permission are outstanding. No deployment.
+- [Phase 9](PHASE-9-BRIEF.md) proposes selecting a pattern from an unlabelled problem and explaining it before seeing the method. Independent review, pilot outcomes and release permission are outstanding. No deployment.
 
 ## 30 December 2026 · Phase 7
 

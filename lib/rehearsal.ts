@@ -10,6 +10,52 @@ type Interview = {
   cost: string;
 };
 export const interviews: Record<Pattern, Interview> = {
+  stack: {
+    title: "Restore a draft",
+    prompt:
+      "A word processor appends words or undoes the last surviving append. Ignore extra undo operations. Trace UNDO, sun, sea, UNDO, sky. Return the remaining words in order.",
+    hints: [
+      "Which surviving edit is undone first?",
+      "Keep the newest word at the top. Test for emptiness first.",
+    ],
+    solution:
+      "Confirm that undo never undoes an undo. Push each word and pop one on a valid undo. The stack from bottom to top is exactly the current document.",
+    example:
+      "Ignore the first undo. Keep sun and sea, pop sea and append sky. Return sun sky.",
+    limits: "No edits give an empty document. Consecutive undos stop at empty.",
+    cost: "O(n) word operations and O(n) storage for n constant-size edits.",
+  },
+  queue: {
+    title: "Rotate the support desk",
+    prompt:
+      "A, B and C need 2, 1 and 2 service turns. Serve the front once and rejoin unfinished callers at the back. Give the completion order.",
+    hints: [
+      "Track remaining turns with each name.",
+      "Append only if work remains after the turn.",
+    ],
+    solution:
+      "Confirm all callers arrive together in the given order with positive needs. Remove the oldest waiting caller. Decrement once. Record the name at zero or append the updated pair.",
+    example:
+      "A waits again. B finishes. C waits again. A finishes then C. Return B, A, C.",
+    limits:
+      "An empty line produces no names. One caller keeps returning until done.",
+    cost: "O(total turns) time with a deque and O(callers) space.",
+  },
+  mono: {
+    title: "Find the next discount",
+    prompt:
+      "For each price find the distance to the first strictly lower price to its right. Use 0 if none. Try [8, 8, 9, 6, 7].",
+    hints: [
+      "Which earlier prices can the current one resolve?",
+      "Keep unresolved indices with non-decreasing prices. Pop strictly higher prices.",
+    ],
+    solution:
+      "Confirm equal prices do not qualify. Set all distances to zero. While the top price exceeds the arrival, pop its index and store the index difference. Push the new index. A popped position had no earlier qualifying discount.",
+    example:
+      "Both 8s wait. At index 3, the 6 resolves indices 2, 1 and 0. Return [3, 2, 1, 0, 0].",
+    limits: "Empty gives []. A constant series gives only zeros.",
+    cost: "Each index enters once and leaves at most once. O(n) time and O(n) space.",
+  },
   dsa: {
     title: "Find the first open seat",
     prompt:
@@ -103,11 +149,12 @@ export function secondsLeft(
   start: { wall: number; mono: number },
   wall: number,
   mono: number,
+  limit = duration,
 ) {
   return Math.max(
     0,
     Math.ceil(
-      (duration - Math.max(0, wall - start.wall, mono - start.mono)) / 1000,
+      (limit - Math.max(0, wall - start.wall, mono - start.mono)) / 1000,
     ),
   );
 }

@@ -20,6 +20,9 @@
 - Keep [traces](../lib/traces.ts) deterministic and bounded. Require an independent reference for each algorithm. Include empty and boundary examples, indexed text and backward navigation. Rehearsals use local component state. Never evaluate student code or capture speech. Label self-checks, separate them from grading and disclose what leaving clears.
 - Every planner track must expose all active skills across a tested forecast even with today's slots occupied by due work. Update the visible coverage promise and tests when changing the rotation.
 
+- Keep the [three study surfaces](CURRICULUM.md) distinct. Disclose when levels reuse concepts. Only explicitly graded evidence affects XP and independent recovery. Before revealing a mixed solution, remove pattern controls, recommendations and answer-bearing accessible labels from the DOM. Compare concept choices by stable term within the subject, even after the library is parsed again.
+- Check each question against its stated constraints and independent fixtures. Never label original practice as likely, frequently asked or previously used without reliable attributable evidence. Keep self-report, delivery counts, historical records and assessment claims separate.
+
 ## Design and content
 
 - Reuse the shared sage action token on student surfaces. Recheck contrast along gradients, visible keyboard focus, narrow layouts, print and 200% zoom. Keep the archive isolated.

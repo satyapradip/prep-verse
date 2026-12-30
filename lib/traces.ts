@@ -5,6 +5,9 @@ export const path = [
   "frequency",
   "window",
   "prefix",
+  "stack",
+  "queue",
+  "mono",
 ] as const;
 export type Pattern = (typeof path)[number];
 export type Frame = {
@@ -16,6 +19,30 @@ export type Frame = {
   why: string;
 };
 export const lessons = {
+  stack: {
+    name: "Stacks",
+    sample: [2, 4, 5, 5, 4, 7],
+    edge: [3, 3],
+    task: "Cancel adjacent equal pairs as they form. How many entries survive?",
+    rule: "The stack is the fully reduced prefix, with the newest survivor on the right.",
+    cost: "O(n) time · O(n) extra space",
+  },
+  queue: {
+    name: "Queues",
+    sample: [4, 7, 1, 8, 3, 6],
+    edge: [9],
+    task: "Keep the latest three arrivals. Return the oldest retained value or empty.",
+    rule: "The front is on the left. Retained entries stay in arrival order.",
+    cost: "O(n) time · O(1) space for three entries",
+  },
+  mono: {
+    name: "Monotonic stacks",
+    sample: [6, 3, 3, 5, 2, 8],
+    edge: [5, 5],
+    task: "How many positions have a strictly larger value later? Resolve each at the first such value.",
+    rule: "Pending indices have non-increasing values from bottom to top. Equal values remain pending.",
+    cost: "O(n) time · O(n) extra space",
+  },
   dsa: {
     name: "Binary search",
     sample: [1, 3, 5, 5, 7, 9],
@@ -97,6 +124,86 @@ export function trace(id: Pattern, a: readonly number[]) {
     return { steps, value, summary };
   }
   switch (id) {
+    case "stack": {
+      const kept: number[] = [];
+      a.forEach((x, i) => {
+        const cancel = kept.at(-1) === x;
+        step(
+          [i],
+          `i = ${i}   bottom → top [${kept.join(", ")}]`,
+          "What happens to " + x + "?",
+          cancel ? "Pop" : "Push",
+          cancel ? "Push" : "Pop",
+          cancel
+            ? "The top matches. Discard the pair."
+            : "No matching top. Keep the arrival.",
+        );
+        if (cancel) kept.pop();
+        else kept.push(x);
+      });
+      return finish(
+        kept.length,
+        `Survivors [${kept.join(", ")}] · count ${kept.length}.`,
+      );
+    }
+    case "queue": {
+      const line: number[] = [];
+      a.forEach((x, i) => {
+        const full = line.length === 3;
+        const front = full ? line[1] : (line[0] ?? x);
+        const other = full ? line[0] : x;
+        step(
+          [i],
+          `i = ${i}   front → back [${line.join(", ")}]`,
+          "Front after admitting " + x + "?",
+          String(front),
+          other === front ? "Empty" : String(other),
+          full
+            ? "Evict " +
+                line[0] +
+                " before appending. The second entry becomes first."
+            : "Append without eviction. The earliest arrival remains first.",
+        );
+        if (full) line.shift();
+        line.push(x);
+      });
+      return finish(
+        line[0] ?? null,
+        line.length
+          ? `Retained [${line.join(", ")}]. Return ${line[0]}.`
+          : "No arrivals. Return empty.",
+      );
+    }
+    case "mono": {
+      const pending: number[] = [];
+      let matched = 0;
+      a.forEach((x, i) => {
+        const before = pending.map((j) => j + "→" + a[j]).join(", ");
+        const resolved: number[] = [];
+        while (pending.length && a[pending[pending.length - 1]] < x)
+          resolved.push(pending.pop()!);
+        step(
+          [i],
+          `i = ${i}   resolved = ${matched}   pending (index→value) [${before}]`,
+          "How many positions does " + x + " resolve?",
+          String(resolved.length),
+          String(resolved.length ? resolved.length - 1 : 1),
+          resolved.length
+            ? "Pop indices " +
+                resolved.join(", ") +
+                ". Each first meets a larger value here. Push " +
+                i +
+                "."
+            : "No smaller top. Push index " + i + ".",
+        );
+        matched += resolved.length;
+        pending.push(i);
+      });
+      return finish(
+        matched,
+        `${matched} resolved. ${pending.length} have no larger value later.`,
+      );
+    }
     case "dsa": {
       let lo = 0,
         hi = n;

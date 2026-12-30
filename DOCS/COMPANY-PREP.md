@@ -43,6 +43,10 @@ The new six-minute TCS Applied practice round covers averages, passage structure
 
 The new Prepverse drills use fresh IDs. HackWithInfy Array patterns (`ranges`, eight minutes optional) draws frequency maps, sliding windows and prefix sums. Amazon Sequence practice (`sequences`, nine minutes optional) starts with two pointers then uses those three patterns. These are original practice choices. The eight earlier recipes, ten company exercises, history and source claims remain unchanged. No new employer facts, paper attribution or publisher verification is asserted. The additional five independent Code lab interviews are separate.
 
+## Phase 9 curriculum mapping
+
+Practice now links directly to Companies. HackWithInfy Data structures (`structures`, eight minutes optional) uses queues, stacks and monotonic stacks. Amazon Event streams (`events`, nine minutes optional) uses frequency maps, queues, monotonic stacks and stacks. These are editorial combinations for practice. No new employer or recruitment claims were made. Keep the original ten recipes and all company histories. No source dates have been advanced. The Phase 8 upgrade retains the exact Sequence practice round.
+
 ## Update procedure
 
 1. Check the original publisher before every drive and at least every 90 days. Record reviewer, date, scope and changes. Keep a local reference and the direct HTTPS link. Replace or withdraw stale claims. Older snapshots need their own supporting records before retention. No scraping, copying or automatic source requests from the app.

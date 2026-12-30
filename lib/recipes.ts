@@ -62,6 +62,18 @@ export const recipes = {
     minutes: 9,
     topics: ["pointers", "frequency", "window", "prefix"],
   },
+  structures: {
+    company: "infy",
+    name: "HackWithInfy · Data structures",
+    minutes: 8,
+    topics: ["queue", "stack", "mono"],
+  },
+  events: {
+    company: "amazon",
+    name: "Amazon · Event streams",
+    minutes: 9,
+    topics: ["frequency", "queue", "mono", "stack"],
+  },
 } as const satisfies Record<
   string,
   { company: string; name: string; minutes: number; topics: readonly Topic[] }

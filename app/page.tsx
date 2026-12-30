@@ -19,6 +19,7 @@ import {
   ChevronRight,
   ArrowUpRight,
 } from "lucide-react";
+import { Subjects, type Selection } from "../components/Subjects";
 import { CodeLab } from "../components/CodeLab";
 import { Diagnostic, Revision } from "../components/Diagnostic";
 import { Companies } from "../components/Companies";
@@ -73,6 +74,11 @@ export default function Workspace() {
   const round = study.active ? (study.finished ?? study.session) : null;
   const [now, setNow] = useState(0);
   const [section, select] = useState<Section>("Today");
+  const [selection, setSelection] = useState<Selection>({
+    book: "OOP",
+    group: "",
+  });
+  const [books, openBooks] = useState(false);
   const [company, chooseCompany] = useState<Company | null>(null);
   const [revising, setRevising] = useState(false);
   const [building, build] = useState(false);
@@ -80,6 +86,10 @@ export default function Workspace() {
   const [seconds, pace] = useState(0);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
+    if (location.hash === "#sets" || location.hash === "#notes") {
+      select(location.hash === "#sets" ? "Practice" : "Notes");
+      openBooks(true);
+    }
     if (location.hash === "#code") select("Code lab");
     if (location.hash === "#mock") {
       select("Sprints");
@@ -108,8 +118,11 @@ export default function Workspace() {
     navigate("Planner", true);
   }
   function navigate(to: Section, showPlan = false) {
+    openBooks(false);
     setRevising(showPlan);
     if (
+      location.hash === "#sets" ||
+      location.hash === "#notes" ||
       location.hash === "#code" ||
       location.hash === "#revision" ||
       location.hash === "#diagnostic"
@@ -278,6 +291,7 @@ export default function Workspace() {
               section !== "Companies" &&
               section !== "Sprints" &&
               section !== "Code lab" &&
+              !books &&
               paceControl}
             <span className="xp row">
               <Zap size={16} fill="currentColor" />
@@ -426,7 +440,40 @@ export default function Workspace() {
             now={now}
           />
         )}
-        {section === "Notes" && (
+        {(section === "Notes" || section === "Practice") && (
+          <>
+            <div className="labModes bookModes">
+              <button aria-pressed={!books} onClick={() => openBooks(false)}>
+                {section === "Notes" ? "Quick revision" : "Graded topics"}
+              </button>
+              <button aria-pressed={books} onClick={() => openBooks(true)}>
+                {section === "Notes" ? "Subject notes" : "Subject sets"}
+              </button>
+              {section === "Practice" && (
+                <button
+                  onClick={() => {
+                    chooseCompany(null);
+                    navigate("Companies");
+                  }}
+                >
+                  By company <ArrowRight size={15} />
+                </button>
+              )}
+            </div>
+            {books && (
+              <Subjects
+                selection={selection}
+                select={setSelection}
+                notes={section === "Notes"}
+                switchMode={() => {
+                  navigate(section === "Notes" ? "Practice" : "Notes");
+                  openBooks(true);
+                }}
+              />
+            )}
+          </>
+        )}
+        {section === "Notes" && !books && (
           <section className="quickSheet">
             <div className="between">
               <h2>Last-minute revision</h2>
@@ -454,7 +501,7 @@ export default function Workspace() {
             )}
           </section>
         )}
-        {section === "Practice" && (
+        {section === "Practice" && !books && (
           <Library state={state} start={start} plan={plan} />
         )}
         {section === "Code lab" && (
@@ -472,39 +519,40 @@ export default function Workspace() {
                 begin("Review", [{ topic, mode: "review" }], 0)
               }
               now={now}
-            />
-            <section className="labIntro console">
-              <div className="between settings">
-                <Code2 size={38} />
-                {paceControl}
-              </div>
-              <h2>Trace the code</h2>
-              <p>
-                Read the snippet, predict the result and check your reasoning.
-              </p>
-              <button
-                className="cta"
-                onClick={() => start("Code lab", ["sql", "js", "dsa"])}
-              >
-                Start code set <ArrowRight size={18} />
-              </button>
-              <Topics
-                list={[
-                  "sql",
-                  "js",
-                  "dsa",
-                  "strings",
-                  "mutable",
-                  "override",
-                  "pointers",
-                  "atomicity",
-                  "frequency",
-                  "window",
-                  "prefix",
-                ]}
-                start={(_, ids) => start("Code lab", ids)}
-              />
-            </section>
+            >
+              <section className="labIntro console">
+                <div className="between settings">
+                  <Code2 size={38} />
+                  {paceControl}
+                </div>
+                <h2>Trace the code</h2>
+                <p>
+                  Read the snippet, predict the result and check your reasoning.
+                </p>
+                <button
+                  className="cta"
+                  onClick={() => start("Code lab", ["sql", "js", "dsa"])}
+                >
+                  Start code set <ArrowRight size={18} />
+                </button>
+                <Topics
+                  list={[
+                    "sql",
+                    "js",
+                    "dsa",
+                    "strings",
+                    "mutable",
+                    "override",
+                    "pointers",
+                    "atomicity",
+                    "frequency",
+                    "window",
+                    "prefix",
+                  ]}
+                  start={(_, ids) => start("Code lab", ids)}
+                />
+              </section>
+            </CodeLab>
           </>
         )}
         {section === "Recall" && <Recall first={first} start={start} />}

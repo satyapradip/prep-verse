@@ -2,6 +2,10 @@
 
 [Plan](README.md) · [Product](PRODUCT.md) · [Architecture](ARCHITECTURE.md)
 
+## Phase 9 release gates
+
+Before inviting students, have educators review the 208 graded prompts, 16 scenarios and 280 concept cards for ambiguity, accuracy, assumptions and coverage. Test whether students understand how self-study differs from graded Review. Ask them to solve an unfamiliar case and explain why one alternative fails. Check phones, speech output, printing, font coverage and real network performance. Record only consented outcomes. Keep all URLs unapproved for indexing until launch is authorised.
+
 ## Phase 8 release gates
 
 Independently review the [184 keys and five interview references](CONTENT.md). Try code traces with screen readers, native zoom and small devices. Check physical printing, including marks on the rubric. Ask students to explain what stayed true after a move, solve an unlabelled example a day later and distinguish predictions from graded work. Check that users understand the checklist is temporary. Record learning results only with consent. Keep this build private and indexing off.

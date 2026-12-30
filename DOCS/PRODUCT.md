@@ -6,7 +6,7 @@
 
 Start in Sprints and open Placement challenge 01. Try explaining the first step aloud before choosing a hint. After submission, read the explanation and return time. Finish the three questions. The result shows three marks and independent solves. The optional invitation always reopens the same set. To work on a weakness, open Review on the original browser. Early practice uses public examples. After 24 hours select Retry. Leaving an opened check consumes one of the three available examples. Once exhausted, repeats are still useful for rehearsal.
 
-[Practice](Library.png) covers 23 skills across 12 subjects. Try “CN” for TCP byte streams, “OOPS” for method overriding or “apti” for the four aptitude skills. Read the reason for your choice, open the other explanations and try explaining the same skill in Recall. Each skill has a short printable note.
+[Practice](Library.png) covers 26 skills across 12 subjects. Try “CN” for TCP byte streams, “OOPS” for method overriding or “apti” for the four aptitude skills. Read the reason for your choice, open the other explanations and try explaining the same skill in Recall. Each skill has a short printable note.
 
 After a miss, hint or timeout, [last-minute practice](Last-minute.png) appears in Practice and Notes. It takes up to three unresolved skills, prioritising incorrect answers and then older attempts. A successful warm-up leaves the delayed check in Review. Another miss, hint or timeout starts a new 24-hour interval.
 
@@ -14,11 +14,15 @@ Choose **Resume later** during a set or close the tab after saving. Reopen in th
 
 Before travelling, open **Offline & backup** from the workspace footer, download the starter and check readiness. Before switching devices, export a private file. Import it on the new device, check the target and totals, then confirm. [Phase 2 evidence](PHASE-2.md) covers these flows. The journey and curriculum below describe the larger product.
 
+## Practise with or without a topic label
+
+Use [Practice](CURRICULUM.md) for direct questions, chapter exercises, four whole-subject sets and the company directory. Use Notes to read, search, print and return to the same chapter. Use Code lab to practise the thought process. In Choose a pattern, reason through the constraint, method and justification. Check the worked failure of the alternative and then trace the algorithm or try a graded public example. A recommendation after reveal comes from stored graded evidence. None of the three recognition choices changes XP.
+
 ## Explain a coding decision
 
-Open [Code lab](http://127.0.0.1:4382/#code). Try Binary search, Two pointers, Frequency maps, Sliding windows and Prefix sums. Read the rule that must remain true. Predict a change, step forward and justify it. Step back to test a different prediction. Compare the example with a boundary and an empty array. The final costs describe the algorithm. A prediction is private practice.
+Open [Code lab](http://127.0.0.1:4382/#code). Try Binary search, Two pointers, Frequency maps, Sliding windows, Prefix sums, Stacks, Queues and Monotonic stacks. Read the rule that must remain true. Predict a change, step forward and justify it. Step back to test a different prediction. Compare the example with a boundary and an empty array. The final costs describe the algorithm. A prediction is private practice.
 
-Switch to Interview for a different problem. Choose untimed first, then five minutes if useful. Speak the constraints, approach, walk-through, edge cases and cost. Reveal only as many hints as you need. Compare your answer with the reference and tick only claims you could explain. Print before switching patterns. No microphone, answer upload, voice grading or saved checklist. Use the next practice action for a recorded attempt. Planner offers two weeks with three topics per day. The eight days after today include every skill in the current plan.
+Switch to Interview for a different problem. Choose untimed first, then five minutes if useful. Speak the constraints, approach, walk-through, edge cases and cost. Reveal only as many hints as you need. Compare your answer with the reference and tick only claims you could explain. Print before switching patterns. No microphone, answer upload, voice grading or saved checklist. Use the next practice action for a recorded attempt. Planner offers two weeks with three topics per day. The nine days after today include every skill in the current plan.
 
 ## Find a starting point
 

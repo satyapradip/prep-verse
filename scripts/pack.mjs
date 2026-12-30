@@ -25,11 +25,12 @@ for (const url of paths) {
 }
 const version = digest(JSON.stringify(files)).slice(0, 12);
 const size = files.reduce((n, f) => n + f.size, 0);
+console.log("Measured starter", size, files.length);
 if (size > 1300000 || files.length > 40)
   throw Error("Review the starter download budget before expanding.");
 writeFileSync(
   "out/starter.json",
-  JSON.stringify({ catalog: 8, version, size, files }),
+  JSON.stringify({ catalog: 9, version, size, files }),
 );
 copyFileSync("scripts/worker.js", "out/prepverse-worker.js");
 console.log("Offline starter", version, files.length, "files", size, "bytes");

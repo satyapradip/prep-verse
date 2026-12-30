@@ -1,0 +1,198 @@
+.termList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.termList button {
+  background: #f4f8f4;
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 550;
+  border: 1px solid var(--line);
+  padding: 8px 13px;
+}
+.termList button:hover {
+  background: var(--light);
+}
+.mixedEntry,
+.mystery {
+  border-radius: 16px;
+  background: var(--light);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.mixedEntry strong {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.mixedEntry p {
+  margin: 3px 0 0;
+}
+.recognition {
+  margin: 18px 0;
+}
+.recognition h2,
+.subjects h2,
+.subjects h3 {
+  margin-block: 14px;
+}
+.recognition .mystery,
+.subjects .mystery {
+  font-size: clamp(17px, 2vw, 21px);
+  color: var(--ink);
+  line-height: 1.45;
+  margin-block: 18px;
+}
+.recognition .labChoices button,
+.subjects .labChoices button {
+  font: inherit;
+  text-align: left;
+}
+.labChoices button:hover,
+.bookTabs button:hover,
+.bookLevels button:hover {
+  background: var(--light);
+}
+.bookTabs,
+.bookTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+.bookTools label {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 240px;
+  font-weight: 700;
+  gap: 6px;
+}
+.bookTools :is(select, input) {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border: 1px solid #789784;
+  color: var(--ink);
+  padding: 10px;
+  border-radius: 10px;
+  min-height: 46px;
+  font: inherit;
+  font-weight: 500;
+}
+.bookLevels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 12px;
+}
+.bookTabs button,
+.bookLevels button {
+  background: white;
+  border: 1px solid #a0bbab;
+  border-radius: 14px;
+  padding: 10px 15px;
+  font-weight: 650;
+}
+.bookLevels button {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px;
+}
+.bookLevels strong {
+  font-size: 18px;
+}
+.bookLevels small {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--sub);
+}
+.bookLevels b,
+.bookCard small {
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: auto;
+}
+.bookTabs [aria-pressed="true"],
+.bookLevels [aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--light);
+}
+.bookTabs [aria-pressed="true"] {
+  background: var(--primary);
+  color: white;
+}
+.bookCard {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+.bookCard h3 {
+  margin: 6px 0;
+}
+.bookCard p,
+.subjects p {
+  margin: 8px 0 14px;
+  line-height: 1.55;
+  color: var(--sub);
+}
+.bookCard strong {
+  font-size: 15px;
+}
+.bookCard small {
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.subjects,
+.recognition {
+  overflow-wrap: anywhere;
+}
+.subjects button {
+  text-wrap: pretty;
+  white-space: normal;
+}
+.subjects .quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.subjects .scopeTitle {
+  margin-top: 30px;
+}
+@media (max-width: 600px) {
+  .bookModes {
+    gap: 8px 14px;
+    font-size: 14px;
+  }
+  .subjects.box,
+  .recognition.box {
+    padding: 16px;
+  }
+  .bookTabs {
+    gap: 6px;
+  }
+  .bookTabs button {
+    padding: 8px 12px;
+  }
+}
+@media print {
+  .workspace .bookModes,
+  .workspace .subjects > :not(.bookPages),
+  .workspace .mixedEntry,
+  .workspace .subjects button,
+  .workspace:has(.recognition) .recognition {
+    display: none !important;
+  }
+  .workspace .subjects.box {
+    padding: 0;
+    break-inside: auto;
+    border: 0;
+  }
+  .bookCard p {
+    color: black;
+    margin: 4px 0;
+  }
+}
