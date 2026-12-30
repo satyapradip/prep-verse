@@ -255,6 +255,7 @@ async (page) => {
     await show("3 of 40 correct")
     assert(JSON.stringify(await read(a)) === JSON.stringify(graded), "rescore")
     await click("Practise untimed")
+    await a.locator(".prompt h2").waitFor()
     assert(
       (await read(a)).session.opening.itemId === "objects.method-i",
       "wrong recommended item",
@@ -270,6 +271,7 @@ async (page) => {
     await show("Diamond problem")
     await shot("note")
     await click("Graded practice · Diamond problem →")
+    await a.locator(".prompt h2").waitFor()
     assert(
       (await read(a)).session.opening.itemId === "hierarchy.diamond-i",
       "note link",

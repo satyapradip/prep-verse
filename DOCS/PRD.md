@@ -44,6 +44,10 @@ The [expanded library](PHASE-3.md) has 48 active prompts, 12 skills and 10 subje
 
 [Mixed recognition](PHASE-9.md) presents two original unlabelled situations for each of eight patterns. Give a choice of untimed or 90 seconds per problem, two hints, an explanation of the tempting alternative, private retry and optional graded next practice. Extend the graded bank to 208. Preserve due work and cover 26 skills in nine base days. [Subject study](CURRICULUM.md) supports a single concept, chapter, full subject and company navigation. Seven subjects have four 40-question self-study levels with shared concept content. Show the difference between self-study and graded assessment. Keep targeted notes printable.
 
+## Phase 13 scope
+
+[Networks](NETWORKS.md) must support a progression from recognising the layer to tracing the timing or state behind a decision. Provide four independent complete sets, 24 chapter forms, 40 topic progressions and three delayed checks per skill. Cover all skills on days 2–18 after prioritising due work today. Let students choose individual offline subjects, check sizes and remove files separately from learning history. Preserve existing subject downloads through interruption, bad data, quota failures and retries. [Evidence](PHASE-13.md).
+
 ## Phase 12 scope
 
 [Operating Systems](OS.md) gives students a choice of 40 concept drills, 28 chapter forms and four independent 40-question assessments. Teach how to trace a scheduling decision, resource dependency, memory reference or disk movement. Keep coaching in practice and solutions after submission. Prioritise due checks today and expose every skill in the following 15 days. Preserve the original timed Advanced DBMS draft through a damaged update and retry. [Evidence](PHASE-12.md).

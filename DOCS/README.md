@@ -4,11 +4,13 @@
 
 ## Combined student workspace
 
+[Phase 13 evidence](PHASE-13.md) · [Networks matrix](NETWORKS.md) · [Practice](http://127.0.0.1:4382/#networks) · [Notes](http://127.0.0.1:4382/#networks-notes) · [Subject downloads](Networks-packs.png)
+
 [Phase 12 evidence](PHASE-12.md) · [OS matrix](OS.md) · [OS assessments](http://127.0.0.1:4382/#os) · [OS notes](http://127.0.0.1:4382/#os-notes)
 
 [Phase 11 evidence](PHASE-11.md) · [DBMS matrix](DBMS.md) · [DBMS assessments](http://127.0.0.1:4382/#dbms) · [DBMS notes](http://127.0.0.1:4382/#dbms-notes)
 
-[Phase 10 evidence](PHASE-10.md) · [OOP matrix](OOP.md) · [Authoring](CONTENT.md) · [Phase 13 master prompt](NEXT-PROMPT.md) · [Two-group script](LAUNCH.md#two-group-script)
+[Phase 10 evidence](PHASE-10.md) · [OOP matrix](OOP.md) · [Authoring](CONTENT.md) · [Phase 14 master prompt](NEXT-PROMPT.md) · [Two-group script](LAUNCH.md#two-group-script)
 
 Try the [placement diagnostic](http://127.0.0.1:4382/#diagnostic) in Sprints. See [area results](Diagnostic-report.png), then open your [revision plan](http://127.0.0.1:4382/#revision) from Planner. [Phone](Diagnostic-phone.png) · [Print preview](Diagnostic-print.png)
 
@@ -20,7 +22,7 @@ Open [Companies](http://127.0.0.1:4382/#companies) and search for TCS, Infosys, 
 
 [Build a mock](http://127.0.0.1:4382/#mock) from Sprints or Planner. Choose placement, backend developer or custom subjects. Check the coverage and repeat count. Try a flag, skip and return before you submit. [Builder](Mock-builder.png) · [Phone exam](Mock-exam-phone.png) · [Private report](Mock-report.png)
 
-For offline practice, run `npm.cmd run check` then `python -m http.server 4382 --bind 127.0.0.1 --directory out`. Open [the static app](http://127.0.0.1:4382/). Choose **Offline & backup** at the bottom of the workspace. Wait for **Ready offline** before disconnecting. Keep using the same profile, hostname and port. Offline installation is disabled in development.
+For offline practice, run `npm.cmd run check` then `python -m http.server 4382 --bind 127.0.0.1 --directory out`. Open [the static app](http://127.0.0.1:4382/). Choose **Offline & backup** at the bottom of the workspace. Wait for **Ready offline**, then select the required graded subjects under **Subject packs**. Verify **Saved offline** for each before disconnecting. Keep using the same profile, hostname and port. Offline installation is disabled in development.
 
 [Saved set](Resume-set.png) · [Offline pack](Offline-ready.png) · [Restore on mobile](Restore-phone.png) · [Earlier milestone](PHASE-1.md)
 
@@ -28,7 +30,7 @@ For offline practice, run `npm.cmd run check` then `python -m http.server 4382 -
 
 Run `npm ci` and `npm run dev` from the project root, then open [the student workspace](http://localhost:3000/). The app combines the five selected concepts in one interface. Start a mix, use a hint and check Review. Submitted progress stays in this browser. The [original studies](http://localhost:3000/designs/) use sample data.
 
-Try [Placement challenge 01](http://localhost:3000/challenge/placement-01/) from Sprints or the [interactive SQL guide](http://localhost:3000/sql/count-after-left-join/) from Notes. Both routes are local previews. Search [Practice](Library.png) for CN or OOPS. The library covers 45 skills across 12 subjects, with at least five public practice examples and three reserved checks per skill. See [coverage](Coverage-dsa.png) and [repeated rounds](Mock-repeat.png).
+Try [Placement challenge 01](http://localhost:3000/challenge/placement-01/) from Sprints or the [interactive SQL guide](http://localhost:3000/sql/count-after-left-join/) from Notes. Both routes are local previews. Search [Practice](Library.png) for CN or OOPS. The library covers 51 skills across 12 subjects, with at least five public practice examples and three reserved checks per skill. See [coverage](Coverage-dsa.png) and [repeated rounds](Mock-repeat.png).
 
 [Phone screenshot](Workspace-390.png) · [Challenge](Challenge.png) · [Result](Challenge-result.png) · [Guide](SQL-guide.png)
 
@@ -70,7 +72,7 @@ Indicative schedule for one full-time builder with part-time technical review. S
 
 ### Original engineering backlog
 
-The [verification record](PHASE-3.md) covers the sage-green redesign, expanded library and offline upgrades. The [mock milestone](PHASE-4.md) adds configurable rehearsal. [Phase 5](PHASE-5.md) adds deeper practice and rotation. [Phase 6](PHASE-6.md) adds company paths. [Phase 7](PHASE-7.md) adds placement foundations and printable revision. [Phase 8](PHASE-8.md) adds DSA traces, interviews and a two-week planner. [Phase 9](PHASE-9.md) adds mixed recognition, subject sets and short notes. [Phase 10](PHASE-10.md) adds an assessed OOP curriculum. [Phase 11](PHASE-11.md) adds DBMS with SQL. [Phase 12](PHASE-12.md) adds Operating Systems. The [next milestone](NEXT-PROMPT.md) proposes Computer Networks and separate offline downloads. Public release requires a separate decision.
+The [verification record](PHASE-3.md) covers the sage-green redesign, expanded library and offline upgrades. The [mock milestone](PHASE-4.md) adds configurable rehearsal. [Phase 5](PHASE-5.md) adds deeper practice and rotation. [Phase 6](PHASE-6.md) adds company paths. [Phase 7](PHASE-7.md) adds placement foundations and printable revision. [Phase 8](PHASE-8.md) adds DSA traces, interviews and a two-week planner. [Phase 9](PHASE-9.md) adds mixed recognition, subject sets and short notes. [Phase 10](PHASE-10.md) adds an assessed OOP curriculum. [Phase 11](PHASE-11.md) adds DBMS with SQL. [Phase 12](PHASE-12.md) adds Operating Systems. [Phase 13](PHASE-13.md) adds Computer Networks and separate offline subject downloads. The [next milestone](NEXT-PROMPT.md) proposes Java. Public release requires a separate decision.
 
 1. **Content** — define a skill, four variants, answer keys, hint, runnable fixture, short note and editorial review record for counting after a left join. Fail the build on broken references or wrong outputs.
 2. **Practice** — render a guest question immediately. Support keyboard, touch, untimed, optional clock, stuck, hint and first submission. Freeze the first result on refresh.

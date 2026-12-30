@@ -1,10 +1,16 @@
 # Project memory
 
+## 31 December 2026 · Phase 13
+
+- [Computer Networks](NETWORKS.md) is the fourth assessed subject. Open #networks or #networks-notes. Six chapters add six skills, 160 public and 18 reserved items. Keep TCP byte streams separate. Totals are 923 graded, 770 public, 153 reserved, 51 skills, 12 subjects, 280 cards and 272 assessed subject definitions. Days 2–18 cover the full rotation after due work.
+- Catalogue 13 separates a 21-file starter (1,197,699 bytes) from optional OOP, DBMS, OS and Networks downloads. An upgrade carries existing subjects forward. Remove individual downloads without deleting progress. Preserve current and older drafts. See [architecture](ARCHITECTURE.md) and [verification](PHASE-13.md). Keep output/phase12-baseline for offline tests.
+- [Archived request](PHASE-13-BRIEF.md) · [Next prompt](NEXT-PROMPT.md). Java follows the supplied syllabus and has a 40-card book and local compiler. C remains a separate future curriculum decision. No public release or independent sign-off.
+
 ## 31 December 2026 · Phase 12
 
 - [Operating Systems](OS.md) is the third assessed subject. Use #os and #os-notes. Seven chapters share six new skills. Keep the earlier Deadlock conditions skill. Totals are 745 graded, 610 public, 135 reserved, 45 skills, 12 subjects, 280 self-study cards and 204 assessed subject definitions.
 - Days 2–16 cover all skills even with three reviews today. Keep three reachable forecast pages. Starter catalogue 12 includes all three assessed books at 1,293,027 bytes and 40 files. The prior export is under output/phase11-baseline. No profile or backup migration.
-- [Brief](PHASE-12-BRIEF.md) · [Checks](PHASE-12.md) · [Next prompt](NEXT-PROMPT.md). Keep release closed. Preserve the Phase 12 build before adding Networks and addressing the full starter.
+- [Brief](PHASE-12-BRIEF.md) · [Checks](PHASE-12.md) · [Phase 13](PHASE-13-BRIEF.md). Keep release closed. Preserve the Phase 12 build before adding Networks and addressing the full starter.
 
 ## 31 December 2026 · Phase 11
 

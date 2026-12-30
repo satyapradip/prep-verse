@@ -45,6 +45,41 @@
   flex-wrap: wrap;
   gap: 10px;
 }
+.subjectDownloads {
+  margin-top: 24px;
+}
+.subjectDownload {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.subjectDownload > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.subjectDownload span {
+  background: var(--light);
+  color: var(--ink);
+  font-size: 14px;
+  border-radius: 12px;
+  padding: 4px 10px;
+}
+.subjectDownload .row {
+  margin-top: 6px;
+}
+.subjectDownload .quiet {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.subjectDownload button {
+  min-height: 44px;
+}
 .packInfo {
   border-radius: 14px;
   padding: 14px 16px;

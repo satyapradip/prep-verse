@@ -35,7 +35,7 @@ assert.equal(
   pack.size,
   pack.files.reduce((sum, f) => sum + f.size, 0),
 );
-assert.equal(pack.catalog, 12);
+assert.equal(pack.catalog, 13);
 assert.ok(pack.size <= 1300000 && pack.files.length <= 40);
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 assert.equal(pack.version, hash(JSON.stringify(pack.files)).slice(0, 12));
@@ -47,9 +47,37 @@ import {
   shardPath,
   unpack,
 } from "../lib/subjectBank.ts";
+import { validateManifest } from "../lib/offline.ts";
+await validateManifest(pack);
+// The shape, identity, membership, paths, ordering and sizes must all match.
+for (const edit of [
+  (p) => p.subjects.pop(),
+  (p) => p.subjects.reverse(),
+  (p) => p.subjects[0].files.pop(),
+  (p) => (p.subjects[1].version = "000000000000"),
+  (p) => p.subjects[0].size++,
+  (p) => (p.subjects[0].files[0].hash = "f".repeat(64)),
+  (p) => (p.subjects[0].files[0].url = "https://example.invalid/questions"),
+  (p) => (p.files[0].url = "//example.invalid/"),
+  (p) => (p.files[0].size = -1),
+  (p) => p.files.push(p.files[0]),
+  (p) => (p.active = {}),
+  (p) => (p.subjects[0].files[0].foreign = true),
+]) {
+  const altered = structuredClone(pack);
+  edit(altered);
+  await assert.rejects(validateManifest(altered));
+}
 for (const t of indexedSkills) {
   const path = packedPath(t);
-  assert.ok(urls.has(path));
+  assert.ok(!urls.has(path));
+  const asset = pack.subjects
+    .flatMap((s) => s.files)
+    .filter((f) => f.url === path);
+  assert.equal(asset.length, 1);
+  const bytes = readFileSync("out" + path);
+  assert.equal(asset[0].size, bytes.length);
+  assert.equal(asset[0].hash, hash(bytes));
   const data = await unpack(
     t,
     Uint8Array.from(readFileSync("out" + path)).buffer,

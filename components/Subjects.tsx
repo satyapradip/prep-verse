@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { SubjectPractice } from "./SubjectPractice";
+import { netNotes } from "../lib/content/netNotes";
 import { osNotes } from "../lib/content/osNotes";
 import { dbNotes } from "../lib/content/dbNotes";
 import { oopNotes } from "../lib/content/oopNotes";
@@ -42,8 +43,16 @@ export function Subjects({
 }: Props) {
   const { book, group } = selection;
   const [graded, grade] = useState(true);
-  const assessed = book === "OOP" || book === "DBMS" || book === "OS";
-  const extra = book === "OS" ? osNotes : book === "DBMS" ? dbNotes : oopNotes;
+  const assessed =
+    book === "Networks" || book === "OOP" || book === "DBMS" || book === "OS";
+  const extra =
+    book === "Networks"
+      ? netNotes
+      : book === "OS"
+        ? osNotes
+        : book === "DBMS"
+          ? dbNotes
+          : oopNotes;
   const assessment = assessed && graded;
   const [level, choose] = useState(0);
   const [query, search] = useState("");
@@ -149,11 +158,13 @@ export function Subjects({
               value={query}
               onChange={(e) => search(e.target.value)}
               placeholder={
-                book === "OS"
-                  ? "Try paging or SRTF"
-                  : book === "DBMS"
-                    ? "Try joins or BCNF"
-                    : "Find a concept"
+                book === "Networks"
+                  ? "Try CIDR or flow control"
+                  : book === "OS"
+                    ? "Try paging or SRTF"
+                    : book === "DBMS"
+                      ? "Try joins or BCNF"
+                      : "Find a concept"
               }
             />
           </label>

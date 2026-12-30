@@ -41,16 +41,16 @@ function answer(id: ItemId) {
   const q = question(id);
   return q.choices[q.key];
 }
-test("745 active prompts meet the five plus three contract and all goals are present", () => {
+test("923 active prompts meet the five plus three contract and all goals are present", () => {
   assert.equal(
     createHash("sha256")
       .update(JSON.stringify(items.slice(0, 96)))
       .digest("hex"),
     "bd65ff6d610e1d251d8d923fddba73bd602e16f307c4315f8180f571d52b5db1",
   );
-  assert.equal(items.length, 745);
-  assert.equal(publicItems.length, 610);
-  assert.equal(items.flatMap((q) => q.reasons.filter(Boolean)).length, 2235);
+  assert.equal(items.length, 923);
+  assert.equal(publicItems.length, 770);
+  assert.equal(items.flatMap((q) => q.reasons.filter(Boolean)).length, 2769);
   for (const t of topics) {
     assert.ok(goals[t].trim());
     const n = publicItems.filter((q) => q.topic === t).length;
@@ -347,7 +347,10 @@ test("all filters, warm-up recommendations and mock draws stay in the public poo
     const result = preview(initial, { ...all, subjects: [subject] });
     assert.equal(
       result.available,
-      subject === "OOP" || subject === "DBMS" || subject === "OS"
+      subject === "OOP" ||
+        subject === "DBMS" ||
+        subject === "OS" ||
+        subject === "Networks"
         ? 165
         : 5 * list.length,
     );
@@ -359,9 +362,9 @@ test("all filters, warm-up recommendations and mock draws stay in the public poo
   }
   assert.equal(recommend(initial, []), null);
 });
-test("twenty-five 24-question rounds are disjoint, the next takes remaining unseen first, previews stay pinned", () => {
+test("thirty-two 24-question rounds are disjoint, the next takes remaining unseen first, previews stay pinned", () => {
   let state = initial;
-  for (const [i, expected] of [...Array(25).fill(0), 14].entries()) {
+  for (const [i, expected] of [...Array(32).fill(0), 22].entries()) {
     const p = preview(state, all);
     const started = startMock(state, all, "r" + i, 100 + i);
     assert.equal(p.repeats, expected);
@@ -377,7 +380,7 @@ test("twenty-five 24-question rounds are disjoint, the next takes remaining unse
   }
   assert.equal(coverageFor(state).unseen, 0);
   assert.equal(state.attempts.length, 0);
-  assert.equal(state.seen.length, 610);
+  assert.equal(state.seen.length, 770);
   assert.ok(state.seen.every((id) => question(id).role === "practice"));
 });
 test("subject and skill rotation handle small and exhausted mocks without immediate reuse", () => {

@@ -97,7 +97,19 @@ export function readProfile(raw: unknown): Profile {
 
 // Compare, mutate and verify under one exclusive transaction. A new token also
 // invalidates delayed writes from tabs that were asleep during reset or restore.
+// Downloads never block grading. Only deletion takes the exclusive draft guard.
+export const draftGuard = "prepverse-draft-guard";
 export async function transaction(
+  expected?: string,
+  change?: (profile: Profile) => Profile,
+): Promise<Profile> {
+  if (change && globalThis.navigator?.locks)
+    return navigator.locks.request(draftGuard, { mode: "shared" }, () =>
+      commit(expected, change),
+    );
+  return commit(expected, change);
+}
+async function commit(
   expected?: string,
   change?: (profile: Profile) => Profile,
 ): Promise<Profile> {

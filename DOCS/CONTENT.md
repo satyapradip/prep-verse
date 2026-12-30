@@ -1,6 +1,6 @@
 # Authoring a Prepverse skill
 
-[Current library](PHASE-11.md) · [Subject sets](CURRICULUM.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
+[Current library](PHASE-13.md) · [Subject sets](CURRICULUM.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
 
 ## Add a skill
 
@@ -12,15 +12,19 @@
 
 ## Mock eligibility
 
-Only public examples (at least five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 610 items. Generic mocks remain capped at 24. Published subject forms may contain 40. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
+Only public examples (at least five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 770 items. Generic mocks remain capped at 24. Published subject forms may contain 40. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
 
 ## Preserve history
 
 Keep [the original questions](../lib/content/legacy.ts), the [legacy feedback](../lib/content/feedback.ts) and [v1 mappings](../lib/storage.ts) readable. Append a revision to the catalogue in increasing order for wording changes. Keep ID, skill and role stable. Open sets display and grade their exact revision. Imported attempts preserve their original result. For example, os.order revision 2 states the unique lock ordering explicitly. The key is unchanged. If a grading defect appears, pause use of the item until a correction and migration policy is tested. Never silently rescore old results or recycle a retired ID.
 
+## Phase 13 verification ledger
+
+See [Networks decisions and references](NETWORKS.md), the [six immutable files](../public/networks), [index](../lib/content/netIndex.ts), [answer tests](../tests/phase13.test.mts) and [numerical checks](../tests/networks.test.mts). The 923 active items include 770 public and 153 reserved across 51 skills. Each of the 2,769 incorrect choices has specific feedback. The earlier TCP byte streams pool stays separate. Educator approval remains pending.
+
 ## Phase 12 verification ledger
 
-The [OS matrix and transfer ledger](OS.md) maps all 178 authored items to decisions and displayed keys. Six [immutable files](../public/os) add 160 public questions and 18 reserved checks. Keep [index ordering](../lib/content/osIndex.ts), [key assertions](../tests/phase12.test.mts) and [calculation fixtures](../tests/os-traces.test.mts) distinct. Current totals are 745 active, 610 public and 135 reserved with 2,235 wrong-choice explanations across 45 skills. Keep the original Deadlock conditions IDs. No independent sign-off.
+The [OS matrix and transfer ledger](OS.md) maps all 178 authored items to decisions and displayed keys. Six [immutable files](../public/os) add 160 public questions and 18 reserved checks. Keep [index ordering](../lib/content/osIndex.ts), [key assertions](../tests/phase12.test.mts) and [calculation fixtures](../tests/os-traces.test.mts) distinct. Phase 12 totals were 745 active, 610 public and 135 reserved with 2,235 wrong-choice explanations across 45 skills. Keep the original Deadlock conditions IDs. No independent sign-off.
 
 ## Phase 11 verification ledger
 

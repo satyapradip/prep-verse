@@ -1,3 +1,4 @@
+import { netSkills } from "./netIndex.ts";
 import { osSkills } from "./osIndex.ts";
 import { dbSkills } from "./dbIndex.ts";
 import { oopSkills } from "./oopIndex.ts";
@@ -46,9 +47,61 @@ export const topics = [
   ...oopSkills,
   ...dbSkills,
   ...osSkills,
+  ...netSkills,
 ] as const;
 export type Topic = (typeof topics)[number];
 export const skills = {
+  base: {
+    id: "base",
+    name: "Network models and delay",
+    rule: "Draw the path and mark which links can transmit simultaneously.",
+    say: "Why can a faster link leave propagation unchanged?",
+    answer:
+      "Propagation depends on distance and medium. Rate controls serialisation.",
+    subject: "Networks",
+  },
+  links: {
+    id: "links",
+    name: "Framing and local delivery",
+    rule: "Mark boundaries and outstanding frames. A switch learns sources and forwards by destination.",
+    say: "Why might a correct frame arrive twice?",
+    answer: "Loss of an acknowledgement can trigger retransmission.",
+    subject: "Networks",
+  },
+  routes: {
+    id: "routes",
+    name: "IP addressing and routing",
+    rule: "Separate route selection for one prefix from longest matching prefix forwarding.",
+    say: "What makes a default route special?",
+    answer:
+      "It matches every destination and loses to any longer matching prefix.",
+    subject: "Networks",
+  },
+  transport: {
+    id: "transport",
+    name: "Transport and windows",
+    rule: "Track both directions. ACK the first missing byte and compare receiver credit with the path limit.",
+    say: "Why can an ACK stay fixed after receiving data?",
+    answer: "A gap blocks cumulative progress despite later bytes arriving.",
+    subject: "Networks",
+  },
+  services: {
+    id: "services",
+    name: "Application protocols",
+    rule: "Follow who initiates each exchange. Distinguish name resolution, connection setup and application time.",
+    say: "Why might FTP login work while file transfer stalls?",
+    answer: "Control and data use separate connections.",
+    subject: "Networks",
+  },
+  protection: {
+    id: "protection",
+    name: "Network protection",
+    rule: "Draw the protected path and identify who owns each key. Check authorisation separately.",
+    say: "Why use HTTPS inside a VPN?",
+    answer:
+      "The tunnel may end before the application server. HTTPS can protect the remaining route.",
+    subject: "Networks",
+  },
   execution: {
     id: "execution",
     name: "Kernel, processes and threads",
@@ -461,6 +514,12 @@ export const skills = {
   };
 };
 export const goals: Record<Topic, string> = {
+  base: "Match each service to a layer and compute end-to-end delay.",
+  links: "Trace a frame from sender to next hop.",
+  routes: "Select a matching prefix and justify the next hop.",
+  transport: "Track sequence numbers and available send credit.",
+  services: "Choose a protocol and trace each message exchange.",
+  protection: "Identify the endpoint, trust boundary and remaining exposure.",
   execution: "Trace control from boot to a thread switch.",
   scheduling: "Predict CPU service, delays and fairness.",
   sync: "Find unsafe interleavings and enforce ordering.",
@@ -509,6 +568,14 @@ export const goals: Record<Topic, string> = {
   mutable: "Trace shared objects through mutations and copies.",
 };
 export const keywords: Record<Topic, string> = {
+  base: "topology mesh osi tcp/ip lan man wan layers bandwidth delay",
+  links:
+    "framing crc hamming stop sliding window mac arp csma cd ca ethernet switch",
+  routes: "ipv4 ipv6 subnet cidr nat rip ospf bgp icmp routing",
+  transport: "tcp udp handshake flow congestion slow start aimd port socket",
+  services: "http https dns dhcp ftp smtp pop imap ssh",
+  protection:
+    "security firewall ssl tls symmetric asymmetric encryption vpn encapsulation",
   execution:
     "system call booting monolithic microkernel process states pcb context switching user kernel threads multithreading models",
   scheduling:

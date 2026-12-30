@@ -21,16 +21,29 @@ import {
   osTransfers,
   type OsSkill,
 } from "./content/osIndex.ts";
-type Skill = OopSkill | DbSkill | OsSkill;
-function book(t: Skill) {
+import {
+  netShards,
+  netSkills,
+  netPositions,
+  netTransfers,
+  type NetSkill,
+} from "./content/netIndex.ts";
+type Skill = NetSkill | OopSkill | DbSkill | OsSkill;
+export function book(t: Skill) {
+  if (Object.hasOwn(netShards, t)) return "Networks";
   return Object.hasOwn(osShards, t)
     ? "OS"
     : Object.hasOwn(dbShards, t)
       ? "DBMS"
       : "OOP";
 }
-export const shards = { ...oopShards, ...dbShards, ...osShards };
-export const indexedSkills: Skill[] = [...oopSkills, ...dbSkills, ...osSkills];
+export const shards = { ...oopShards, ...dbShards, ...osShards, ...netShards };
+export const indexedSkills: Skill[] = [
+  ...oopSkills,
+  ...dbSkills,
+  ...osSkills,
+  ...netSkills,
+];
 export const levels = ["Beginner", "Intermediate", "Advanced", "Pro"] as const;
 export const codes = "biap";
 type Body = Pick<
@@ -44,7 +57,8 @@ const list = (skills: Skill[]) =>
   );
 export const concepts = list(oopSkills),
   dbConcepts = list(dbSkills),
-  osConcepts = list(osSkills);
+  osConcepts = list(osSkills),
+  netConcepts = list(netSkills);
 const loaded = new Map<Skill, Map<string, Body>>();
 function requireBody(topic: Skill, id: string) {
   const found = loaded.get(topic)?.get(id);
@@ -107,10 +121,11 @@ function bank(skills: Skill[], positions: string[], transferPositions: string) {
 export const oopItems = bank(oopSkills, positions, transferPositions);
 export const dbItems = bank(dbSkills, dbPositions, dbTransfers);
 export const osItems = bank(osSkills, osPositions, osTransfers);
+export const netItems = bank(netSkills, netPositions, netTransfers);
 const bySkill = new Map(
   indexedSkills.map((t) => [t, new Map<string, (typeof oopItems)[number]>()]),
 );
-for (const q of [...oopItems, ...dbItems, ...osItems])
+for (const q of [...oopItems, ...dbItems, ...osItems, ...netItems])
   bySkill.get(q.topic)!.set(q.id, q);
 export const shardPath = (t: Skill) =>
   "/" + book(t).toLowerCase() + "/" + t + "-v1.txt";
@@ -215,7 +230,13 @@ async function installedShard(t: Skill) {
     cacheName: "prepverse-index",
   });
   if (!pointer) return;
-  const meta = await pointer.json();
+  const root = await pointer.json();
+  const selected = root.subjects?.find(
+    (entry: { name: string }) => entry.name === book(t),
+  );
+  const meta = selected
+    ? { cache: root.active?.[selected.name], files: selected.files }
+    : root;
   if (
     typeof meta.cache !== "string" ||
     !meta.cache.startsWith("prepverse-pack-") ||
@@ -232,6 +253,8 @@ async function fetchSkill(t: Skill) {
   try {
     await installedShard(t).catch(() => undefined);
     if (loaded.has(t)) return;
+    if (globalThis.navigator?.onLine === false)
+      throw Error("Subject is not saved offline");
     const res = await fetch(shardPath(t), {
       credentials: "omit",
       redirect: "error",
@@ -243,7 +266,7 @@ async function fetchSkill(t: Skill) {
     await acceptShard(t, await res.arrayBuffer());
   } catch {
     throw Error(
-      `Could not verify ${book(t)} questions. Reconnect or update Offline & backup, then retry. Saved progress is unchanged.`,
+      `Could not verify ${book(t)} questions. Reconnect or download ${book(t)} in Offline & backup, then retry. Saved progress is unchanged.`,
     );
   } finally {
     inFlight.delete(t);

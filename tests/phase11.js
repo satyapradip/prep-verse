@@ -260,6 +260,7 @@ async (page) => {
     await show("3 of 40 correct")
     assert(JSON.stringify(await read(a)) === JSON.stringify(graded), "rescore")
     await click("Practise untimed")
+    await a.locator(".prompt h2").waitFor()
     assert(
       (await read(a)).session.opening.itemId === "models.independence-i",
       "wrong recommended item",
@@ -276,6 +277,7 @@ async (page) => {
     await show("Inner join")
     await shot("note")
     await click("Graded practice · Inner join →")
+    await a.locator(".prompt h2").waitFor()
     assert(
       (await read(a)).session.opening.itemId === "queries.inner-i",
       "note link",

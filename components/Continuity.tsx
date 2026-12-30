@@ -18,6 +18,10 @@ import {
   parseBackup,
 } from "../lib/backup";
 import {
+  changeSubject,
+  retained,
+  type SubjectPack,
+  type Installed,
   available,
   installed,
   supported,
@@ -27,7 +31,7 @@ import {
 } from "../lib/offline";
 import { challengePath } from "../lib/share";
 import { xp, type State } from "../lib/practice";
-import { topics } from "../lib/catalogue";
+import { items, skills } from "../lib/catalogue";
 
 function Export({ state }: { state: State }) {
   const [error, tell] = useState(false);
@@ -197,13 +201,16 @@ export function Continuity({
 
 function Starter({ unfinished }: { unfinished: boolean }) {
   const [pack, offer] = useState<Pack | null>(null);
-  const [saved, ready] = useState<Pack | null>(null);
+  const [saved, ready] = useState<Installed | null>(null);
+  const [target, choose] = useState<SubjectPack | null>(null);
+  const channel = useRef<BroadcastChannel | null>(null);
   const [busy, lock] = useState(true);
   const [error, warn] = useState("");
   const [progress, count] = useState(0);
   const [broken, repair] = useState(false);
   const canUse = supported();
   async function inspect() {
+    choose(null);
     lock(true);
     warn("");
     count(0);
@@ -225,28 +232,44 @@ function Starter({ unfinished }: { unfinished: boolean }) {
     }
   }
   useEffect(() => {
-    if (canUse) void inspect();
+    if (!canUse) return;
+    void inspect();
+    if (typeof BroadcastChannel === "function") {
+      const updates = (channel.current = new BroadcastChannel(
+        "prepverse-downloads",
+      ));
+      updates.onmessage = () => void inspect();
+      return () => {
+        channel.current = null;
+        updates.close();
+      };
+    }
   }, [canUse]);
-  async function change(deleting: boolean) {
+  async function change(deleting: boolean, subject?: SubjectPack) {
+    choose(subject ?? null);
     lock(true);
     warn("");
     count(0);
     try {
-      if (deleting) {
-        await remove();
+      if (subject && saved) {
+        ready(await changeSubject(saved, subject.name, deleting, count));
+      } else if (deleting) {
+        await remove(saved);
         ready(null);
       } else if (pack) ready(await download(pack, count));
       repair(false);
+      channel.current?.postMessage("refresh");
     } catch {
       warn(
         deleting
-          ? "Removal failed. Retry when browser storage is available."
+          ? "Removal blocked. Check for an open set or changes in another tab, then refresh."
           : "Download failed. Check space and connection, then retry. Any working copy stays active.",
       );
     } finally {
       lock(false);
     }
   }
+  const keep = pack ? retained(pack, saved) : [];
   const label = (p: Pack) =>
     Math.ceil(p.size / 1024) +
     " KiB (" +
@@ -262,10 +285,10 @@ function Starter({ unfinished }: { unfinished: boolean }) {
         Offline starter
       </h3>
       <p>
-        Keep all {topics.length} skills, compressed OS, DBMS and OOP sets,
-        mocks, the placement challenge, the SQL guide and company rehearsals on
-        this device. Publisher links need internet access. Removing the pack
-        keeps your progress.
+        Save the app, notes, 208 core questions, company guides and challenge.
+        Add subject packs below for graded sets, reviews and mixed mocks.
+        Removing the starter also removes its downloads. Your progress stays
+        here.
       </p>
       {canUse ? (
         <>
@@ -277,32 +300,34 @@ function Starter({ unfinished }: { unfinished: boolean }) {
                   Ready offline
                 </strong>
                 {label(saved)}
-                {saved.catalog !== 12 && (
+                {saved.catalog !== 13 && (
                   <p>
                     Earlier pack ·{" "}
                     {saved.catalog === undefined
                       ? 20
-                      : saved.catalog === 11
-                        ? 567
-                        : saved.catalog === 10
-                          ? 389
-                          : saved.catalog === 9
-                            ? 208
-                            : saved.catalog === 8
-                              ? 184
-                              : saved.catalog === 7
-                                ? 160
-                                : saved.catalog === 6
-                                  ? 112
-                                  : saved.catalog === 5
-                                    ? 96
-                                    : 48}{" "}
+                      : saved.catalog === 12
+                        ? 745
+                        : saved.catalog === 11
+                          ? 567
+                          : saved.catalog === 10
+                            ? 389
+                            : saved.catalog === 9
+                              ? 208
+                              : saved.catalog === 8
+                                ? 184
+                                : saved.catalog === 7
+                                  ? 160
+                                  : saved.catalog === 6
+                                    ? 112
+                                    : saved.catalog === 5
+                                      ? 96
+                                      : 48}{" "}
                     questions. Update before using the expanded library offline.
                   </p>
                 )}
               </>
             ) : broken ? (
-              "Offline copy incomplete. Download again to repair."
+              "Offline copy incomplete. Download again to repair. If the index is unreadable, repair includes all four subjects."
             ) : busy ? (
               "Checking files…"
             ) : (
@@ -311,14 +336,24 @@ function Starter({ unfinished }: { unfinished: boolean }) {
             {pack && pack.version !== saved?.version && (
               <p>
                 {saved ? "Update available" : "Download"} · {label(pack)}
+                {keep.length > 0 && (
+                  <>
+                    {" "}
+                    plus {keep.map((s) => s.name).join(", ")} ·{" "}
+                    {keep.reduce((n, s) => n + s.size, 0)} bytes
+                  </>
+                )}
               </p>
             )}
             {busy && progress > 0 && (
               <p>
-                Checking file {progress} of {pack?.files.length}
+                Checking file {progress} of{" "}
+                {target?.files.length ??
+                  (pack?.files.length ?? 0) +
+                    keep.reduce((n, s) => n + s.files.length, 0)}
               </p>
             )}
-            {error && <p>{error}</p>}
+            {error && !target && <p>{error}</p>}
           </div>
           <div className="row">
             {pack && (
@@ -327,7 +362,7 @@ function Starter({ unfinished }: { unfinished: boolean }) {
                 disabled={busy}
                 onClick={() => change(false)}
               >
-                {error
+                {error && !target
                   ? "Retry download"
                   : saved
                     ? "Update pack"
@@ -346,6 +381,63 @@ function Starter({ unfinished }: { unfinished: boolean }) {
               </button>
             )}
           </div>
+          {(saved?.subjects ?? pack?.subjects) && (
+            <div className="subjectDownloads">
+              <h4>Subject packs</h4>
+              <p>
+                {saved?.subjects
+                  ? "Choose the sets you need before disconnecting."
+                  : "Download or update the starter first."}
+              </p>
+              {(saved?.subjects ?? pack?.subjects)?.map((s) => {
+                const has = !!saved?.active?.[s.name],
+                  active = target?.name === s.name;
+                const total = items.filter(
+                  (q) => q.difficulty && skills[q.topic].subject === s.name,
+                );
+                return (
+                  <div key={s.name} className="subjectDownload">
+                    <div>
+                      <strong>{s.name}</strong>
+                      <span role="status">
+                        {has ? "Saved offline" : "Online only"}
+                      </span>
+                    </div>
+                    <small>
+                      {total.filter((q) => q.role === "practice").length}{" "}
+                      practice ·{" "}
+                      {total.filter((q) => q.role === "followup").length}{" "}
+                      reviews · {s.size.toLocaleString("en-US")} bytes
+                    </small>
+                    <small>Version {s.version}</small>
+                    <div className="row">
+                      <button
+                        className={has ? "quiet" : "cta"}
+                        disabled={busy || !saved?.subjects}
+                        onClick={() => change(false, s)}
+                      >
+                        {busy && active
+                          ? "Working…"
+                          : has
+                            ? "Update " + s.name
+                            : "Download " + s.name}
+                      </button>
+                      {has && (
+                        <button
+                          className="quiet"
+                          disabled={busy || unfinished}
+                          onClick={() => change(true, s)}
+                        >
+                          Remove {s.name}
+                        </button>
+                      )}
+                    </div>
+                    {active && error && <p role="alert">{error}</p>}
+                  </div>
+                );
+              })}
+            </div>
+          )}
           {unfinished && (saved || broken) && (
             <p>
               Finish or discard your open set before removing offline files. You

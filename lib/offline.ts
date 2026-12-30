@@ -1,12 +1,18 @@
-import { indexedSkills, packedPath, unpack } from "./subjectBank.ts";
+import { dependencies } from "./dependencies.ts";
+import { draftGuard, transaction } from "./database.ts";
+import { book, indexedSkills, packedPath, unpack } from "./subjectBank.ts";
 type Asset = { url: string; size: number; hash: string };
+type Payload = { version: string; size: number; files: Asset[] };
+export type SubjectPack = Payload & { name: ReturnType<typeof book> };
+type Selection = Partial<Record<SubjectPack["name"], string>>;
 export type Pack = {
+  subjects?: SubjectPack[];
   version: string;
   size: number;
   files: Asset[];
   catalog?: number;
 };
-type Installed = Pack & { cache: string };
+export type Installed = Pack & { cache: string; active?: Selection };
 const pointer = "/starter.json",
   prefix = "prepverse-pack-",
   index = "prepverse-index";
@@ -36,7 +42,8 @@ function validate(pack: Pack) {
         pack.catalog === 9 ||
         pack.catalog === 10 ||
         pack.catalog === 11 ||
-        pack.catalog === 12) &&
+        pack.catalog === 12 ||
+        pack.catalog === 13) &&
       pack.files.length <= 40 &&
       pack.size <= 1300000,
   );
@@ -45,7 +52,8 @@ function validate(pack: Pack) {
   for (const f of pack.files) {
     check(
       typeof f.url === "string" &&
-        new URL(f.url, location.origin).href === location.origin + f.url,
+        new URL(f.url, "https://local.invalid").href ===
+          "https://local.invalid" + f.url,
     );
     check(
       pages.includes(f.url) ||
@@ -83,28 +91,25 @@ export function supported() {
     !!navigator.locks
   );
 }
-export async function available(): Promise<Pack> {
-  const response = await fetch(pointer, {
-    ...options,
-    signal: AbortSignal.timeout(15000),
-  });
-  check(response.ok);
-  const pack = validate(await response.json());
-  requireCurrent(pack);
-  return pack;
-}
-function requireCurrent(pack: Pack) {
-  check(
-    pack.catalog === 12 &&
-      indexedSkills.every((t) =>
-        pack.files.some((f) => f.url === packedPath(t)),
-      ),
-  );
-}
 async function verify(response: Response | undefined, f: Asset) {
   check(response?.ok);
-  const bytes = await response.arrayBuffer();
-  check(bytes.byteLength === f.size);
+  const reader = response.body?.getReader();
+  check(reader);
+  const bytes = new Uint8Array(f.size);
+  let offset = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      check(offset + value.length <= f.size);
+      bytes.set(value, offset);
+      offset += value.length;
+    }
+  } finally {
+    void reader.cancel().catch(() => {});
+  }
+  check(offset === f.size);
+
   const hash = await crypto.subtle.digest("SHA-256", bytes);
   check(
     [...new Uint8Array(hash)]
@@ -112,88 +117,277 @@ async function verify(response: Response | undefined, f: Asset) {
       .join("") === f.hash,
   );
   const t = indexedSkills.find((t) => packedPath(t) === f.url);
-  if (t) await unpack(t, bytes);
+  if (t) await unpack(t, bytes.buffer);
+  return bytes;
 }
-async function verifyCache({ cache, files }: Installed) {
-  check(typeof cache === "string" && cache.startsWith(prefix));
-  const data = await caches.open(cache);
-  for (const file of files) await verify(await data.match(file.url), file);
+
+function fields(obj: object, keys: string) {
+  check(Object.keys(obj).sort().join(",") === keys);
 }
-export async function installed(): Promise<Installed | null> {
-  const meta = await caches.match(pointer, { cacheName: index });
-  if (!meta) return null;
-  const pack: Installed = await meta.json();
+async function verifyList(p: Payload) {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(JSON.stringify(p.files)),
+  );
+  check(
+    p.version ===
+      [...new Uint8Array(digest)]
+        .slice(0, 6)
+        .map((x) => x.toString(16).padStart(2, "0"))
+        .join(""),
+  );
+  check(p.files.reduce((n, f) => n + f.size, 0) === p.size);
+  for (const f of p.files) {
+    fields(f, "hash,size,url");
+    check(
+      typeof f.hash === "string" &&
+        /^[a-f0-9]{64}$/.test(f.hash) &&
+        Number.isSafeInteger(f.size) &&
+        f.size > 0,
+    );
+  }
+}
+export async function validateManifest(pack: Pack) {
+  fields(pack, "catalog,files,size,subjects,version");
   validate(pack);
-  if (pack.catalog === 12) requireCurrent(pack);
-  await verifyCache(pack);
-  const reg = await navigator.serviceWorker.getRegistration("/");
-  check(reg?.active?.scriptURL === location.origin + worker);
+  check(
+    pack.catalog === 13 &&
+      pack.files.every(
+        (f) => !f.url.endsWith(".bin") && !f.url.endsWith(".txt"),
+      ),
+  );
+  await verifyList(pack);
+  const names = [...new Set(indexedSkills.map(book))];
+  check(Array.isArray(pack.subjects) && pack.subjects.length === names.length);
+  for (const [i, s] of pack.subjects.entries()) {
+    fields(s, "files,name,size,version");
+    const paths = indexedSkills
+      .filter((t) => book(t) === names[i])
+      .map(packedPath);
+    check(
+      s.name === names[i] &&
+        Array.isArray(s.files) &&
+        s.files.length === paths.length &&
+        s.files.every((f, j) => f.url === paths[j] && f.size <= 64000),
+    );
+    await verifyList(s);
+  }
+}
+export async function available(): Promise<Pack> {
+  const response = await fetch(pointer, {
+    ...options,
+    signal: AbortSignal.timeout(15000),
+  });
+  check(response.ok);
+  const pack = await response.json();
+  await validateManifest(pack);
   return pack;
 }
-async function cleanup(keep?: string) {
-  for (const key of await caches.keys())
-    if (key.startsWith(prefix) && key !== keep) await caches.delete(key);
-}
-export async function download(pack: Pack, progress: (n: number) => void) {
-  check(supported());
-  requireCurrent(validate(pack));
-  return navigator.locks.request(index, async () => {
-    const cache = prefix + pack.version + "-" + crypto.randomUUID();
-    const stage = await caches.open(cache);
-    const next: Installed = { ...pack, cache };
-    try {
-      const reg = await navigator.serviceWorker.getRegistration("/");
-      if (reg?.active && reg.active.scriptURL !== location.origin + worker)
-        throw Error(
-          "An unrelated worker controls this site. Use a separate origin.",
-        );
-      let n = 0;
-      for (const file of pack.files) {
-        const response = await fetch(file.url, {
-          ...options,
-          signal: AbortSignal.timeout(15000),
-        });
-        await verify(response.clone(), file);
-        await stage.put(file.url, response);
-        progress(++n);
-      }
-      await verifyCache(next);
-      await navigator.serviceWorker.register(worker, {
-        scope: "/",
-        updateViaCache: "none",
-      });
-      await Promise.race([
-        navigator.serviceWorker.ready,
-        new Promise((_, reject) =>
-          setTimeout(
-            () => reject(Error("Worker activation timed out.")),
-            15000,
+async function current(): Promise<Installed | null> {
+  const meta = await caches.match(pointer, { cacheName: index });
+  if (!meta) return null;
+  const installed: Installed = await meta.json();
+  const { cache, active, ...pack } = installed;
+  check(typeof cache === "string" && cache.startsWith(prefix));
+  if (pack.catalog === 13) {
+    await validateManifest(pack);
+    check(
+      active &&
+        Object.keys(active).every((n) =>
+          pack.subjects?.some(
+            (s) =>
+              s.name === n &&
+              active[s.name]?.startsWith(prefix + s.version + "-"),
           ),
         ),
-      ]);
-      check(
-        (await navigator.serviceWorker.getRegistration("/"))?.active
-          ?.scriptURL ===
-          location.origin + worker,
-      );
-      // The pointer is the commit point. Prior downloads stay live until this write succeeds.
-      await (
-        await caches.open(index)
-      ).put(pointer, new Response(JSON.stringify(next)));
-    } catch (e) {
-      await caches.delete(cache);
-      throw e;
+    );
+  } else {
+    check(!("subjects" in pack) && active === undefined);
+    validate(pack);
+  }
+  return installed;
+}
+async function verifyCache(cache: string, p: Payload, shell = false) {
+  check(await caches.has(cache));
+  const data = await caches.open(cache);
+  const required = new Set(pages);
+  for (const f of p.files) {
+    const bytes = await verify(await data.match(f.url), f);
+    if (shell && (pages.includes(f.url) || f.url.endsWith(".css")))
+      for (const dep of dependencies(f.url, new TextDecoder().decode(bytes)))
+        required.add(dep);
+  }
+  if (shell)
+    check(
+      required.size === p.files.length &&
+        p.files.every((f) => required.has(f.url)),
+    );
+}
+export async function installed() {
+  return navigator.locks.request(index, { mode: "shared" }, async () => {
+    const p = await current();
+    if (!p) return null;
+    await verifyCache(p.cache, p, p.catalog === 13);
+    for (const s of p.subjects ?? []) {
+      const key = p.active?.[s.name];
+      if (key) await verifyCache(key, s);
     }
-    await cleanup(cache).catch(() => {});
-    return next;
+    const reg = await navigator.serviceWorker.getRegistration("/");
+    check(reg?.active?.scriptURL === location.origin + worker);
+    return p;
   });
 }
-export async function remove() {
-  await navigator.locks.request(index, async () => {
-    await caches.delete(index);
-    await cleanup();
-    const reg = await navigator.serviceWorker.getRegistration("/");
-    if (reg?.active?.scriptURL === location.origin + worker)
-      await reg.unregister();
+async function cleanup(p?: Installed) {
+  const live = new Set([p?.cache, ...Object.values(p?.active ?? {})]);
+  for (const key of await caches.keys())
+    if (key.startsWith(prefix) && !live.has(key)) await caches.delete(key);
+}
+async function stage(payload: Payload, staged: string[], progress: () => void) {
+  const key = prefix + payload.version + "-" + crypto.randomUUID();
+  staged.push(key);
+  const data = await caches.open(key);
+  for (const f of payload.files) {
+    const res = await fetch(f.url, {
+      ...options,
+      signal: AbortSignal.timeout(15000),
+    });
+    const bytes = await verify(res, f);
+    // Preserve original MIME and security headers, discard transport encodings.
+    const headers = new Headers(res.headers);
+    for (const name of ["content-encoding", "content-length", "vary"])
+      headers.delete(name);
+    await data.put(f.url, new Response(bytes, { headers }));
+    progress();
+  }
+  await verifyCache(key, payload, "catalog" in payload);
+  return key;
+}
+// One index entry is the commit point for the shell and all its selected subjects.
+async function publish(next: Installed) {
+  await (
+    await caches.open(index)
+  ).put(pointer, new Response(JSON.stringify(next)));
+  await cleanup(next).catch(() => {});
+  return next;
+}
+async function atomic(work: (staged: string[]) => Promise<Installed>) {
+  check(supported());
+  return navigator.locks.request(index, async () => {
+    const staged: string[] = [];
+    try {
+      return await work(staged);
+    } catch (error) {
+      await Promise.allSettled(staged.map((id) => caches.delete(id)));
+      throw error;
+    }
   });
+}
+async function guard<T>(work: () => Promise<T>) {
+  return navigator.locks.request(draftGuard, async () => {
+    const p = await transaction();
+    if (p.session || (p.mock && !p.mock.submitted))
+      throw Error("Finish your open set before removing files.");
+    return work();
+  });
+}
+export function retained(pack: Pack, prior: Pack | null) {
+  return (pack.subjects ?? []).filter(
+    (s) =>
+      prior &&
+      (("active" in prior && (prior as Installed).active?.[s.name]) ||
+        prior.files.some((f) =>
+          f.url.startsWith("/" + s.name.toLowerCase() + "/"),
+        )),
+  );
+}
+export function download(pack: Pack, progress: (n: number) => void) {
+  return atomic(async (staged) => {
+    await validateManifest(pack);
+    const prior = await current().catch(async (error) => {
+      // A malformed pointer cannot be used for recovery. Rebuild all subjects
+      // if the user explicitly requests repair, retaining any usable files until commit.
+      if (error instanceof DOMException) throw error;
+      return {
+        files: pack.subjects!.flatMap((s) => s.files),
+        version: "",
+        size: 0,
+      };
+    });
+    // A previous process may have died while staging. Never drop a live cache.
+    if (prior && "cache" in prior && typeof prior.cache === "string")
+      await cleanup(prior as Installed).catch(() => {});
+    const reg = await navigator.serviceWorker.getRegistration("/");
+    if (reg?.active && reg.active.scriptURL !== location.origin + worker)
+      throw Error("An unrelated service worker controls this site.");
+    let n = 0;
+    const tick = () => progress(++n);
+    const next: Installed = {
+      ...pack,
+      cache: await stage(pack, staged, tick),
+      active: {},
+    };
+    for (const s of retained(pack, prior))
+      next.active![s.name] = await stage(s, staged, tick);
+    await navigator.serviceWorker.register(worker, {
+      scope: "/",
+      updateViaCache: "none",
+    });
+    await Promise.race([
+      navigator.serviceWorker.ready,
+      new Promise((_, reject) =>
+        setTimeout(() => reject(Error("Worker activation timed out.")), 15000),
+      ),
+    ]);
+    check(
+      (await navigator.serviceWorker.getRegistration("/"))?.active
+        ?.scriptURL ===
+        location.origin + worker,
+    );
+    return publish(next);
+  });
+}
+export function changeSubject(
+  saved: Installed,
+  name: SubjectPack["name"],
+  deleting: boolean,
+  progress: (n: number) => void,
+) {
+  return atomic(async (staged) => {
+    const live = await current();
+    check(
+      live &&
+        live.cache === saved.cache &&
+        live.active &&
+        live.active[name] === saved.active?.[name],
+    );
+    const s = live.subjects?.find((x) => x.name === name);
+    check(s);
+    await cleanup(live).catch(() => {});
+    const active = { ...live.active };
+    if (deleting) {
+      delete active[name];
+      return guard(() => publish({ ...live, active }));
+    }
+    let n = 0;
+    active[name] = await stage(s, staged, () => progress(++n));
+    return publish({ ...live, active });
+  });
+}
+export async function remove(expected?: Installed | null) {
+  await navigator.locks.request(index, async () =>
+    guard(async () => {
+      if (expected) {
+        const live = await current();
+        check(
+          live?.cache === expected.cache &&
+            JSON.stringify(live.active) === JSON.stringify(expected.active),
+        );
+      }
+      await caches.delete(index);
+      await cleanup();
+      const reg = await navigator.serviceWorker.getRegistration("/");
+      if (reg?.active?.scriptURL === location.origin + worker)
+        await reg.unregister();
+    }),
+  );
 }

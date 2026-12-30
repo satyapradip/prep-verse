@@ -1,5 +1,11 @@
 # Project rules
 
+## Networks and optional downloads
+
+State units, topology, timing, protocol version and assumptions wherever they affect an answer. Distinguish a teaching model from a protocol requirement. Use original scenarios, local fixtures and [the reference ledger](NETWORKS.md). Keep security examples defensive and conceptual.
+
+Keep the starter under 1,300,000 bytes and at most 40 assets. List separate downloads and their coverage, size and state. Verify membership and both stored and unpacked content before activation. Keep the prior pointer until all requested files pass. Reject stale removals and guard unfinished work under a lock. Missing question bodies must leave scoring, history and deadlines intact. Never place progress or private answers in Cache Storage.
+
 ## Operating Systems content
 
 Specify the model, units and initial conditions wherever they affect the answer. State scheduling tie, arrival and switch semantics, page hit handling and disk sweep bounds. Use [separate trace calculations](../tests/os-traces.test.mts) and check the displayed key for each [objective](OS.md). Keep platform-specific behaviour scoped to its reference. Recheck future planner pages with three due reviews today.

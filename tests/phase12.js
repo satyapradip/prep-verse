@@ -260,6 +260,7 @@ async (page) => {
     await show("3 of 40 correct")
     assert(JSON.stringify(await read(a)) === JSON.stringify(graded), "rescore")
     await click("Practise untimed")
+    await a.locator(".prompt h2").waitFor()
     assert(
       (await read(a)).session.opening.itemId === "execution.boot-i",
       "wrong recommended item",
@@ -279,6 +280,7 @@ async (page) => {
     assert(await a.locator(".bookCard:visible").count()===1, "print selection")
     await a.emulateMedia({ media: "screen" })
     await click("Graded practice · Round robin →")
+    await a.locator(".prompt h2").waitFor()
     assert(
       (await read(a)).session.opening.itemId === "scheduling.rr-i",
       "note link",
