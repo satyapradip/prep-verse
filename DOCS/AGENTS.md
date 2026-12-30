@@ -40,6 +40,8 @@ Use [the transactional adapter](../lib/database.ts) for mutations. The localStor
 
 14. For [Phase 11](PHASE-11.md), read the [DBMS ledger](DBMS.md), then run the Node 24 suite, [SQL fixtures](../tests/sql.test.mts), [DBMS walkthrough](../tests/phase11.js) and earlier browser scripts. Keep the installed starter compatible with the previous OOP draft. Include --phase10 in the offline matrix. Before Phase 12 preserve a verified Phase 11 export under output/phase11-baseline. Never execute student input.
 
+15. For [Phase 12](PHASE-12.md), use the [OS ledger](OS.md), [trace fixtures](../tests/os-traces.test.mts), [form tests](../tests/phase12.test.mts) and [walkthrough](../tests/phase12.js). Include --phase11 in offline checks. Save a verified output/phase12-baseline before new work. The 40 starter entries are all used. Keep the existing byte and file caps, verify every forecast page and preserve active drafts before changing downloads.
+
 ## Milestone handoff
 
 The owner wants a copy-ready next-step master prompt at the end of every Prep-verse milestone. Keep [the current brief](NEXT-PROMPT.md) aligned with verified progress, open issues, cost constraints and acceptance checks. Ask only for information or authorisation that materially blocks the next step. A proposed future prompt is not an instruction to start that work in the current turn.

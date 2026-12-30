@@ -4,7 +4,7 @@
 
 ## Add a skill
 
-1. Pick a stable, short ID in [skills](../lib/content/skills.ts). Keep subject labels, search aliases and keywords separate from identity. Include a concise learning goal, one printable rule, a question to answer aloud and an answer that states the reasoning. Add the ID to every [base plan](../lib/practice.ts). Check the rolling coverage test and two-week forecast.
+1. Pick a stable, short ID in [skills](../lib/content/skills.ts). Keep subject labels, search aliases and keywords separate from identity. Include a concise learning goal, one printable rule, a question to answer aloud and an answer that states the reasoning. Add the ID to every [base plan](../lib/practice.ts). Check the rolling coverage test and full forecast.
 2. Write at least eight original items using [item](../lib/content/author.ts) in [systems](../lib/content/systems.ts), [languages](../lib/content/languages.ts) or [reasoning](../lib/content/reasoning.ts). Include new modules in the catalogue. Use a unique lowercase slug, a first-step hint, a worked answer and optional code as plain text. Supply exactly four choice and rationale pairs. Mark only the correct rationale null. Give each other choice a distinct explanation of the misconception.
 3. Use at least five public practice contexts and three reserved follow-ups. Change the reasoning context for transfer. Avoid cosmetic substitutions that give away the method. Never expose a reserved question through search, a guide, an early warm-up or a challenge. A static bundle can be inspected. These boundaries apply to the learner interface.
 4. Add author-owned fixtures or reproducible reasoning checks. Test the wrong options, mobile rendering and keyboard flow. Run `npm.cmd run check` and the [browser checks](PHASE-9.md). Review any digest change against the actual additions. A new baseline must retain regression coverage for the older revision.
@@ -12,15 +12,19 @@
 
 ## Mock eligibility
 
-Only public examples (at least five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 450 items. Generic mocks remain capped at 24. Published subject forms may contain 40. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
+Only public examples (at least five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 610 items. Generic mocks remain capped at 24. Published subject forms may contain 40. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
 
 ## Preserve history
 
 Keep [the original questions](../lib/content/legacy.ts), the [legacy feedback](../lib/content/feedback.ts) and [v1 mappings](../lib/storage.ts) readable. Append a revision to the catalogue in increasing order for wording changes. Keep ID, skill and role stable. Open sets display and grade their exact revision. Imported attempts preserve their original result. For example, os.order revision 2 states the unique lock ordering explicitly. The key is unchanged. If a grading defect appears, pause use of the item until a correction and migration policy is tested. Never silently rescore old results or recycle a retired ID.
 
+## Phase 12 verification ledger
+
+The [OS matrix and transfer ledger](OS.md) maps all 178 authored items to decisions and displayed keys. Six [immutable files](../public/os) add 160 public questions and 18 reserved checks. Keep [index ordering](../lib/content/osIndex.ts), [key assertions](../tests/phase12.test.mts) and [calculation fixtures](../tests/os-traces.test.mts) distinct. Current totals are 745 active, 610 public and 135 reserved with 2,235 wrong-choice explanations across 45 skills. Keep the original Deadlock conditions IDs. No independent sign-off.
+
 ## Phase 11 verification ledger
 
-[DBMS matrix and source checks](DBMS.md) list all four objectives per concept and the separate transfer ledger. The [six files](../public/dbms) use the same format below. [Immutable index](../lib/content/dbIndex.ts) and [published keys](../tests/phase11.test.mts) are checked separately. The bank has 567 active questions, 450 public and 117 reserved across 39 skills with 1,701 distractor explanations. Keep atomicity and SQL identities intact. Run the [SQL fixtures](../tests/sql.test.mts) in addition to the form and backup checks. Treat each dialect separately. No independent sign-off.
+[DBMS matrix and source checks](DBMS.md) list all four objectives per concept and the separate transfer ledger. The [six files](../public/dbms) use the same format below. [Immutable index](../lib/content/dbIndex.ts) and [published keys](../tests/phase11.test.mts) are checked separately. At Phase 11 the bank had 567 active questions, 450 public and 117 reserved across 39 skills with 1,701 distractor explanations. Keep atomicity and SQL identities intact. Run the [SQL fixtures](../tests/sql.test.mts) in addition to the form and backup checks. Treat each dialect separately. No independent sign-off.
 
 ## Phase 10 verification ledger
 

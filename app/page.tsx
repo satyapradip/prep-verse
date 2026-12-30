@@ -87,9 +87,12 @@ export default function Workspace() {
   const [seconds, pace] = useState(0);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (["#dbms", "#dbms-notes"].includes(location.hash)) {
-      setSelection({ book: "DBMS", group: "" });
-      select(location.hash === "#dbms" ? "Practice" : "Notes");
+    if (["#dbms", "#dbms-notes", "#os", "#os-notes"].includes(location.hash)) {
+      setSelection({
+        book: location.hash.startsWith("#os") ? "OS" : "DBMS",
+        group: "",
+      });
+      select(location.hash.endsWith("-notes") ? "Notes" : "Practice");
       openBooks(true);
     }
     if (location.hash === "#sets" || location.hash === "#notes") {
@@ -127,6 +130,8 @@ export default function Workspace() {
     openBooks(false);
     setRevising(showPlan);
     if (
+      location.hash === "#os" ||
+      location.hash === "#os-notes" ||
       location.hash === "#dbms" ||
       location.hash === "#dbms-notes" ||
       location.hash === "#sets" ||

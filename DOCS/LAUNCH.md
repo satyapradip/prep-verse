@@ -2,6 +2,10 @@
 
 [Plan](README.md) · [Product](PRODUCT.md) · [Architecture](ARCHITECTURE.md)
 
+## Phase 12 release gates
+
+[Local evidence](PHASE-12.md) covers automated checks. Before any authorised pilot obtain an independent OS review of scheduling assumptions, counterexamples, answer clarity and difficulty. Check screen readers, real devices, print and cache pressure. Confirm safe updates at the full 40-file limit. No public release or indexing.
+
 ## Phase 11 release gates
 
 Require independent review of [database keys](DBMS.md), terminology, dialects, plausible alternatives and difficulty. Pilot null handling, grouping and time pressure only after permission. Confirm actual assistive technology, phone storage eviction, platform gzip support, interrupted updates and serving binary files without accidental content decoding. Keep public indexing and deployment off.
@@ -28,7 +32,7 @@ Validate [the evidence ledger](COMPANY-PREP.md) with an independent reviewer, es
 
 ## Phase 5 release gates
 
-[Verification](PHASE-5.md) covers synthetic profiles. All 567 current questions still need independent review. Before release observe students choosing a new example, explaining why a repeat appears, and returning for an independent check. Confirm keyboard and screen reader use and offline recovery on real devices. Keep indexing disabled. Review [company evidence](COMPANY-PREP.md) separately before presenting an employer-specific path.
+[Verification](PHASE-5.md) covers synthetic profiles. All 745 current questions still need independent review. Before release observe students choosing a new example, explaining why a repeat appears, and returning for an independent check. Confirm keyboard and screen reader use and offline recovery on real devices. Keep indexing disabled. Review [company evidence](COMPANY-PREP.md) separately before presenting an employer-specific path.
 
 ## Choose a reason to return
 

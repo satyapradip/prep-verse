@@ -1,10 +1,16 @@
 # Project memory
 
+## 31 December 2026 · Phase 12
+
+- [Operating Systems](OS.md) is the third assessed subject. Use #os and #os-notes. Seven chapters share six new skills. Keep the earlier Deadlock conditions skill. Totals are 745 graded, 610 public, 135 reserved, 45 skills, 12 subjects, 280 self-study cards and 204 assessed subject definitions.
+- Days 2–16 cover all skills even with three reviews today. Keep three reachable forecast pages. Starter catalogue 12 includes all three assessed books at 1,293,027 bytes and 40 files. The prior export is under output/phase11-baseline. No profile or backup migration.
+- [Brief](PHASE-12-BRIEF.md) · [Checks](PHASE-12.md) · [Next prompt](NEXT-PROMPT.md). Keep release closed. Preserve the Phase 12 build before adding Networks and addressing the full starter.
+
 ## 31 December 2026 · Phase 11
 
 - [DBMS and SQL](DBMS.md) is the second fully assessed subject. Open #dbms for sets and #dbms-notes for search. Six skills add 160 public and 18 reserved questions. The bank totals 567 active, 450 public and 117 reserved across 39 skills and 12 subjects. Preserve the earlier 389 questions, 280 cards, 12 company recipes and all pinned forms. The base rotation covers days 2–14 after due work.
 - [Current evidence](PHASE-11.md) covers 68 new definitions and 64 OOP definitions. Catalogue 11 stores 13 compressed skill files within the opt-in starter, 1,245,167 bytes and 34 files in total. The loader checks each decompressed body against the application index. Online reads use the individual text files. Profile v4, state v2 and export format 1 continue.
-- The original prompt is [archived](PHASE-11-BRIEF.md). No public launch, indexing, external grading or independent review. [Next prompt](NEXT-PROMPT.md) proposes OS and safe scaling beyond a two-week rotation.
+- The original prompt is [archived](PHASE-11-BRIEF.md). No public launch, indexing, external grading or independent review. [Phase 12](PHASE-12-BRIEF.md) proposes OS and safe scaling beyond a two-week rotation.
 
 ## 31 December 2026 · Phase 10
 

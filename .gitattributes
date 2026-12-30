@@ -1,2 +1,3 @@
+public/os/*.txt text eol=lf
 public/dbms/*.txt text eol=lf
 public/oop/*.txt text eol=lf

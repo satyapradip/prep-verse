@@ -1,8 +1,10 @@
+import { osSkills } from "./content/osIndex.ts";
 import { dbSkills } from "./content/dbIndex.ts";
 import { oopSkills } from "./content/oopIndex.ts";
 import { expose, selectPublic } from "./coverage.ts";
 import {
   skills,
+  topics,
   items,
   question,
   type ItemId,
@@ -39,6 +41,7 @@ export const tracks = {
     "mono",
     ...oopSkills,
     ...dbSkills,
+    ...osSkills,
   ],
   TCS: [
     "aptitude",
@@ -69,6 +72,7 @@ export const tracks = {
     "mono",
     ...oopSkills,
     ...dbSkills,
+    ...osSkills,
   ],
   Amazon: [
     "dsa",
@@ -99,6 +103,7 @@ export const tracks = {
     "mono",
     ...oopSkills,
     ...dbSkills,
+    ...osSkills,
   ],
 } as const satisfies Record<string, readonly Topic[]>;
 export type Track = keyof typeof tracks;
@@ -285,6 +290,7 @@ export function grade(
     },
   };
 }
+export const forecastDays = 1 + Math.ceil(topics.length / 3);
 export function planFor(state: State, offset: number, now: number) {
   const order = tracks[state.track];
   // Anchor rotation to the oldest retained attempt, using local calendar days.

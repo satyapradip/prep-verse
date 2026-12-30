@@ -35,7 +35,8 @@ function validate(pack: Pack) {
         pack.catalog === 8 ||
         pack.catalog === 9 ||
         pack.catalog === 10 ||
-        pack.catalog === 11) &&
+        pack.catalog === 11 ||
+        pack.catalog === 12) &&
       pack.files.length <= 40 &&
       pack.size <= 1300000,
   );
@@ -94,7 +95,7 @@ export async function available(): Promise<Pack> {
 }
 function requireCurrent(pack: Pack) {
   check(
-    pack.catalog === 11 &&
+    pack.catalog === 12 &&
       indexedSkills.every((t) =>
         pack.files.some((f) => f.url === packedPath(t)),
       ),
@@ -123,7 +124,7 @@ export async function installed(): Promise<Installed | null> {
   if (!meta) return null;
   const pack: Installed = await meta.json();
   validate(pack);
-  if (pack.catalog === 11) requireCurrent(pack);
+  if (pack.catalog === 12) requireCurrent(pack);
   await verifyCache(pack);
   const reg = await navigator.serviceWorker.getRegistration("/");
   check(reg?.active?.scriptURL === location.origin + worker);

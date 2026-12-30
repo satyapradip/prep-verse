@@ -35,7 +35,8 @@ test("preserve the Phase 8 catalogue and ten recipe definitions", () => {
     "6e7a14e17fd40f80a85725d8abf8d10fa95fe02ab3e0394aaad35d5010b2b059",
   );
   assert.deepEqual(matchingTopics("lifo", ""), ["stack"]);
-  assert.deepEqual(matchingTopics("fifo", ""), ["queue"]);
+  assert.deepEqual(matchingTopics("fifo", ""), ["queue", "memory"]);
+  assert.deepEqual(matchingTopics("fifo", "DSA"), ["queue"]);
   assert.deepEqual(matchingTopics("next greater", ""), ["mono"]);
 });
 test("stack answers via edit replay, capacity, exhaustive interleavings and prefix minima", () => {
@@ -190,7 +191,7 @@ test("all seven supplied subjects have forty complete concept cards", () => {
       );
   }
 });
-test("three independent checks fill today and all 39 skills remain scheduled", () => {
+test("three independent checks fill today and all 45 skills remain scheduled", () => {
   let s = initial;
   for (const topic of ["stack", "queue", "mono"] as const) {
     const a = openItem(s, { mode: "practice", topic }, topic, 2);
@@ -204,7 +205,7 @@ test("three independent checks fill today and all 39 skills remain scheduled", (
     );
     assert.deepEqual(
       new Set(
-        Array.from({ length: 13 }, (_, i) =>
+        Array.from({ length: 15 }, (_, i) =>
           planFor(state, i + 1, dayMs + 4),
         ).flat(),
       ),

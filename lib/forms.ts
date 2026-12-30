@@ -1,5 +1,7 @@
 import {
   concepts,
+  osConcepts,
+  osItems,
   dbConcepts,
   dbItems,
   levels,
@@ -68,7 +70,7 @@ export function formAnalysis(
     if (slot.choice !== null) entry.total++;
     if (outcome === "Correct") entry.right++;
     if (outcome === "Incorrect") {
-      const tag = subjectFor(q.id) === "DBMS" ? dbMistakes[i] : mistakes[i];
+      const tag = registry[subjectFor(q.id)!].mistakes[i];
       errors.set(tag, (errors.get(tag) ?? 0) + 1);
     }
     concepts.set(i, entry);
@@ -125,8 +127,71 @@ const dbMistakes = [
   "Graph traversal",
 ];
 const registry = {
-  OOP: { chapters, boundaries: [7, 14, 21, 27, 40], concepts, bank: oopItems },
+  OOP: {
+    mistakes,
+    chapters,
+    boundaries: [7, 14, 21, 27, 40],
+    concepts,
+    bank: oopItems,
+  },
+  OS: {
+    chapters: [
+      "System basics",
+      "Processes and threads",
+      "CPU scheduling",
+      "Synchronisation",
+      "Deadlocks",
+      "Memory",
+      "Files and storage",
+    ],
+    boundaries: [3, 9, 16, 22, 27, 35, 40],
+    concepts: osConcepts,
+    bank: osItems,
+    mistakes: [
+      "Kernel entry",
+      "Service boundaries",
+      "Boot sequence",
+      "State transitions",
+      "Saved state",
+      "Dispatch cost",
+      "Address space",
+      "Runtime scheduling",
+      "Thread mapping",
+      "Time accounting",
+      "Arrival order",
+      "Burst estimates",
+      "Preemption",
+      "Ready queue order",
+      "Priority rules",
+      "Queue policy",
+      "Interleaving",
+      "Critical section",
+      "Lock ownership",
+      "Permit balance",
+      "Buffer ordering",
+      "Resource sharing",
+      "Necessary conditions",
+      "Resource graph",
+      "Prevention",
+      "Safe sequence",
+      "Victim selection",
+      "Page mapping",
+      "Segment bounds",
+      "Translation",
+      "Fault handling",
+      "Load order",
+      "Recency",
+      "Future use",
+      "Working set",
+      "Seek distance",
+      "Sweep direction",
+      "Extent layout",
+      "Block pointers",
+      "Path resolution",
+    ],
+  },
   DBMS: {
+    mistakes: dbMistakes,
     chapters: [
       "Foundations",
       "Relational model",

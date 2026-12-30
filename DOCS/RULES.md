@@ -1,5 +1,9 @@
 # Project rules
 
+## Operating Systems content
+
+Specify the model, units and initial conditions wherever they affect the answer. State scheduling tie, arrival and switch semantics, page hit handling and disk sweep bounds. Use [separate trace calculations](../tests/os-traces.test.mts) and check the displayed key for each [objective](OS.md). Keep platform-specific behaviour scoped to its reference. Recheck future planner pages with three due reviews today.
+
 ## Database content
 
 Use [the DBMS ledger](DBMS.md) for examples of schema, order, null, multiplicity and isolation assumptions. Keep SQL and learner responses inert in the client. Test each authored SQL example in a separate disposable database. Assert actual rows with multiplicities or a specified failure. Keep reference-based dialect claims separate from executed fixtures. Save the previous export and test both compressed file integrity and decompressed identity before changing delivery.

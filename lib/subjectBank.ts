@@ -14,9 +14,23 @@ import {
   dbTransfers,
   type DbSkill,
 } from "./content/dbIndex.ts";
-type Skill = OopSkill | DbSkill;
-export const shards = { ...oopShards, ...dbShards };
-export const indexedSkills: Skill[] = [...oopSkills, ...dbSkills];
+import {
+  osShards,
+  osSkills,
+  osPositions,
+  osTransfers,
+  type OsSkill,
+} from "./content/osIndex.ts";
+type Skill = OopSkill | DbSkill | OsSkill;
+function book(t: Skill) {
+  return Object.hasOwn(osShards, t)
+    ? "OS"
+    : Object.hasOwn(dbShards, t)
+      ? "DBMS"
+      : "OOP";
+}
+export const shards = { ...oopShards, ...dbShards, ...osShards };
+export const indexedSkills: Skill[] = [...oopSkills, ...dbSkills, ...osSkills];
 export const levels = ["Beginner", "Intermediate", "Advanced", "Pro"] as const;
 export const codes = "biap";
 type Body = Pick<
@@ -29,7 +43,8 @@ const list = (skills: Skill[]) =>
     shards[topic].concepts.map((slug) => ({ slug, topic })),
   );
 export const concepts = list(oopSkills),
-  dbConcepts = list(dbSkills);
+  dbConcepts = list(dbSkills),
+  osConcepts = list(osSkills);
 const loaded = new Map<Skill, Map<string, Body>>();
 function requireBody(topic: Skill, id: string) {
   const found = loaded.get(topic)?.get(id);
@@ -91,12 +106,14 @@ function bank(skills: Skill[], positions: string[], transferPositions: string) {
 }
 export const oopItems = bank(oopSkills, positions, transferPositions);
 export const dbItems = bank(dbSkills, dbPositions, dbTransfers);
+export const osItems = bank(osSkills, osPositions, osTransfers);
 const bySkill = new Map(
   indexedSkills.map((t) => [t, new Map<string, (typeof oopItems)[number]>()]),
 );
-for (const q of [...oopItems, ...dbItems]) bySkill.get(q.topic)!.set(q.id, q);
+for (const q of [...oopItems, ...dbItems, ...osItems])
+  bySkill.get(q.topic)!.set(q.id, q);
 export const shardPath = (t: Skill) =>
-  (Object.hasOwn(dbShards, t) ? "/dbms/" : "/oop/") + t + "-v1.txt";
+  "/" + book(t).toLowerCase() + "/" + t + "-v1.txt";
 export const packedPath = (t: Skill) => shardPath(t).replace(".txt", ".bin");
 export async function unpack(t: Skill, bytes: ArrayBuffer) {
   check(bytes.byteLength <= 64000);
@@ -226,7 +243,7 @@ async function fetchSkill(t: Skill) {
     await acceptShard(t, await res.arrayBuffer());
   } catch {
     throw Error(
-      `Could not verify ${Object.hasOwn(dbShards, t) ? "DBMS" : "OOP"} questions. Reconnect or update Offline & backup, then retry. Saved progress is unchanged.`,
+      `Could not verify ${book(t)} questions. Reconnect or update Offline & backup, then retry. Saved progress is unchanged.`,
     );
   } finally {
     inFlight.delete(t);

@@ -35,7 +35,7 @@ assert.equal(
   pack.size,
   pack.files.reduce((sum, f) => sum + f.size, 0),
 );
-assert.equal(pack.catalog, 11);
+assert.equal(pack.catalog, 12);
 assert.ok(pack.size <= 1300000 && pack.files.length <= 40);
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 assert.equal(pack.version, hash(JSON.stringify(pack.files)).slice(0, 12));

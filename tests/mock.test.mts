@@ -50,7 +50,7 @@ test("complete pool, presets, scarcity and unseen preference protect the reserve
     assert.equal(p.selected.length, config.count);
   }
   const full = preview(initial, all);
-  assert.equal(full.available, 450);
+  assert.equal(full.available, 610);
   assert.equal(new Set(full.selected.map((q) => q.id)).size, 24);
   assert.ok(full.selected.every((q) => q.role === "practice"));
   const seen = items

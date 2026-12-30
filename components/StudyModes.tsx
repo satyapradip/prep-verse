@@ -15,6 +15,7 @@ import {
   topics,
   shiftDate,
   tracks,
+  forecastDays,
   planFor,
   isTrack,
   type Track,
@@ -205,7 +206,8 @@ export function Planner({
   recall: (id: Topic) => void;
 }) {
   const [day, select] = useState(0);
-  const week = day < 7 ? 0 : 7;
+  const week = Math.floor(day / 7) * 7;
+  const end = Math.min(week + 7, forecastDays);
   const list = planFor(state, day, now);
   return (
     <section className="agenda planView">
@@ -228,16 +230,35 @@ export function Planner({
       </div>
       <p>
         Unofficial practice mix · Three skills a day. Due checks come first
-        today. The next thirteen days cover every skill.
+        today. The next {forecastDays - 1} days cover every skill.
       </p>
       <div className="between planWeek">
-        <strong>{week ? "Days 8–14" : "Days 1–7"}</strong>
-        <button className="quiet" onClick={() => select(week ? 0 : 7)}>
-          {week ? "Previous week" : "Next week"}
-        </button>
+        <strong aria-live="polite">
+          Days {week + 1}–{end}
+        </strong>
+        <div className="row">
+          <button
+            className="quiet"
+            aria-label="Previous week"
+            disabled={!week}
+            onClick={() => select(week - 7)}
+          >
+            <ArrowLeft size={16} />
+            Previous
+          </button>
+          <button
+            className="quiet"
+            aria-label="Next week"
+            disabled={end === forecastDays}
+            onClick={() => select(end)}
+          >
+            Next
+            <ArrowRight size={16} />
+          </button>
+        </div>
       </div>
       <div className="week">
-        {Array.from({ length: 7 }, (_, index) => {
+        {Array.from({ length: end - week }, (_, index) => {
           const i = week + index;
           const d = shiftDate(now, i);
           return (

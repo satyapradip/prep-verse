@@ -34,6 +34,10 @@ Run `npm.cmd run build` to generate `out/starter.json` and `out/prepverse-worker
 
 [Typed modules](CONTENT.md) feed the existing static export. Search uses a small in-memory index of skill names and aliases. The full pack grew by 37,166 body bytes with the same 27 files. Keep the existing stack and dependencies. Reassess on-demand subject downloads before the 40-file or 1,300,000-byte limit is reached. [Measurements](PHASE-3.md) use decoded bodies on loopback. Hosting bills depend on real transfer and traffic.
 
+## Phase 12 delivery
+
+The existing static Next.js export, IndexedDB, Cache Storage and gzip path support [OS](PHASE-12.md) without an added runtime. All 40 starter entries are used. Measure versioned subject downloads separately before expanding. Keep offline scoring independent of text availability.
+
 ## Phase 11 delivery
 
 Native Node zlib produces [versioned gzip assets](../scripts/pack.mjs). Native DecompressionStream verifies and opens compressed skills in the optional starter. Static text remains available online. Verify with Node 24.14.1 and its built-in SQLite 3.51.2 for isolated author tests. No SQLite runtime in the site. No new dependency or service. [Measurements](PHASE-11.md).

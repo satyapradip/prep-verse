@@ -38,11 +38,15 @@ The [expanded library](PHASE-3.md) has 48 active prompts, 12 skills and 10 subje
 
 ## Phase 8 scope
 
-[Code lab](PHASE-8.md) helps a guest practise reasoning aloud. Offer five patterns, reversible traces, prediction feedback, boundary and empty examples, and a separate rehearsal with optional five-minute pacing. Give two hints on demand and a reference approach with a printable checklist. A checklist or prediction changes no progress. Link to a graded public exercise or a due independent review. Let the learner inspect two weeks of three-skill plans.
+[Code lab](PHASE-8.md) helps a guest practise reasoning aloud. Offer five patterns, reversible traces, prediction feedback, boundary and empty examples, and a separate rehearsal with optional five-minute pacing. Give two hints on demand and a reference approach with a printable checklist. A checklist or prediction changes no progress. Link to a graded public exercise or a due independent review. Let the learner inspect the full forecast of three-skill plans.
 
 ## Phase 9 scope
 
 [Mixed recognition](PHASE-9.md) presents two original unlabelled situations for each of eight patterns. Give a choice of untimed or 90 seconds per problem, two hints, an explanation of the tempting alternative, private retry and optional graded next practice. Extend the graded bank to 208. Preserve due work and cover 26 skills in nine base days. [Subject study](CURRICULUM.md) supports a single concept, chapter, full subject and company navigation. Seven subjects have four 40-question self-study levels with shared concept content. Show the difference between self-study and graded assessment. Keep targeted notes printable.
+
+## Phase 12 scope
+
+[Operating Systems](OS.md) gives students a choice of 40 concept drills, 28 chapter forms and four independent 40-question assessments. Teach how to trace a scheduling decision, resource dependency, memory reference or disk movement. Keep coaching in practice and solutions after submission. Prioritise due checks today and expose every skill in the following 15 days. Preserve the original timed Advanced DBMS draft through a damaged update and retry. [Evidence](PHASE-12.md).
 
 ## Phase 11 scope
 

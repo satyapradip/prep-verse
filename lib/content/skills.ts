@@ -1,3 +1,4 @@
+import { osSkills } from "./osIndex.ts";
 import { dbSkills } from "./dbIndex.ts";
 import { oopSkills } from "./oopIndex.ts";
 export const subjects = {
@@ -44,9 +45,64 @@ export const topics = [
   "mono",
   ...oopSkills,
   ...dbSkills,
+  ...osSkills,
 ] as const;
 export type Topic = (typeof topics)[number];
 export const skills = {
+  execution: {
+    id: "execution",
+    name: "Kernel, processes and threads",
+    rule: "Track who owns the address space, what can run and who chooses the next task. Entering the kernel can keep the same process.",
+    say: "Why can five runnable user tasks use only one core in a many-to-one runtime?",
+    answer:
+      "Only one kernel thread carries them. The runtime can rotate tasks but cannot execute them simultaneously.",
+    subject: "OS",
+  },
+  scheduling: {
+    id: "scheduling",
+    name: "CPU scheduling",
+    rule: "Draw a timeline with arrivals, ready jobs and remaining bursts. Mark first service and completion separately. Include idle gaps and any specified switching cost.",
+    say: "How do you resolve a tie at a quantum boundary?",
+    answer:
+      "Apply the stated queue rule before dispatch. Show both possibilities if the rule is unspecified and changes the answer.",
+    subject: "OS",
+  },
+  sync: {
+    id: "sync",
+    name: "Process synchronisation",
+    rule: "Write the invariant first. Guard the complete operation. A mutex controls access, a semaphore accounts for permits and a condition wait needs a predicate loop.",
+    say: "Why reserve a free buffer slot before taking the buffer mutex?",
+    answer:
+      "A full buffer requires a consumer to acquire that mutex to make space.",
+    subject: "OS",
+  },
+  deadlocks: {
+    id: "deadlocks",
+    name: "Resource allocation and safety",
+    rule: "For detection, use outstanding requests. For Banker’s test, compare remaining maximum claims with available units component by component. On completion return the original holdings.",
+    say: "Why can an unsafe state still make progress?",
+    answer:
+      "A maximum is an upper bound. A task may finish without asking for its full claim.",
+    subject: "OS",
+  },
+  memory: {
+    id: "memory",
+    name: "Virtual memory and replacement",
+    rule: "Split page number and offset before translation. Mark hits and faults. FIFO updates arrival order on loads, LRU updates recency on every access, and optimal examines future uses.",
+    say: "Can a TLB miss happen without a page fault?",
+    answer:
+      "Yes. A page-table entry can already map a resident page even when the cached translation is absent.",
+    subject: "OS",
+  },
+  files: {
+    id: "files",
+    name: "Disk scheduling and files",
+    rule: "Add absolute head movements in service order. Check disk endpoints and wrap charges. A file name, its metadata and its allocated blocks are separate facts.",
+    say: "How can a directory entry survive but fail to reach a file?",
+    answer:
+      "A symbolic link can still contain a pathname whose target has been removed.",
+    subject: "OS",
+  },
   models: {
     id: "models",
     name: "Data modelling",
@@ -405,6 +461,12 @@ export const skills = {
   };
 };
 export const goals: Record<Topic, string> = {
+  execution: "Trace control from boot to a thread switch.",
+  scheduling: "Predict CPU service, delays and fairness.",
+  sync: "Find unsafe interleavings and enforce ordering.",
+  deadlocks: "Check safety, identify deadlocked tasks and choose recovery.",
+  memory: "Trace addresses, page faults and working sets.",
+  files: "Calculate seek travel and explain file placement.",
   models: "Choose a consistent model and preserve its contracts.",
   relational: "Test identifiers, references and set expressions.",
   queries: "Trace rows through joins, grouping and database routines.",
@@ -447,6 +509,17 @@ export const goals: Record<Topic, string> = {
   mutable: "Trace shared objects through mutations and copies.",
 };
 export const keywords: Record<Topic, string> = {
+  execution:
+    "system call booting monolithic microkernel process states pcb context switching user kernel threads multithreading models",
+  scheduling:
+    "metrics fcfs sjf srtf round robin rr priority multilevel queue aging turnaround waiting response",
+  sync: "synchronization concurrency race critical section mutex semaphore producer consumer dining philosophers",
+  deadlocks:
+    "deadlock conditions graph prevention avoidance banker detection recovery",
+  memory:
+    "paging segmentation virtual memory demand fifo lru optimal thrashing fragmentation tlb",
+  files:
+    "storage seek fcfs sstf scan c-scan contiguous linked indexed allocation directory structures",
   models:
     "file system schema architecture independence er eer diagrams weak entity",
   relational: "superkey candidate primary foreign algebra calculus constraints",
