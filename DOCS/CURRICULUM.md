@@ -1,6 +1,12 @@
 # Practice, Code lab and Notes
 
-31 December 2026 · [Try subject sets](http://127.0.0.1:4382/#sets) · [Try notes](http://127.0.0.1:4382/#notes) · [Phase 9](PHASE-9.md)
+31 December 2026 · [Try subject sets](http://127.0.0.1:4382/#sets) · [Try notes](http://127.0.0.1:4382/#notes) · [Phase 10](PHASE-10.md)
+
+## Graded OOP
+
+[OOP matrix](OOP.md) covers the entire supplied OOP outline with one original item per concept in each of four independent public forms. In Practice → Subject sets → OOP, use Graded assessment for all 40 questions or narrow by chapter or topic. A chapter keeps the chosen level. A topic combines the four levels. Learn with hints offers one public question. Each [note](OOP-note.png) has an extra example, a trap or contrast, a graded link and a self-study link.
+
+The seven new skills track related decisions. Each has three reserved transfers in addition to the public material. A weak skill can cover several concepts, so read the topic accuracy table for finer detail. The five other chapter collections and DSA remain self-study at this depth. Earlier graded skills remain in Graded topics. The table below describes the original shared study library.
 
 ## Where to go
 
@@ -31,7 +37,7 @@ The [subject source](../lib/content/books.ts) contains 280 original short cards 
 
 The five other graded subject labels remain accessible in Graded topics and Quick revision. The DBMS collection includes SQL concepts. A dedicated SQL set and full subject sets for JavaScript, aptitude, verbal and reasoning are outside this seven-subject edition.
 
-## What a level means
+## What a self-study level means
 
 1. Beginner recognises a concept from a short description.
 2. Intermediate selects the right rule for a named concept.
@@ -42,4 +48,4 @@ There are four 40-question modes per full subject. They share the same 40 concep
 
 ## Assessment relevance
 
-Base new items on a concrete learning objective, explicit constraints and a verifiable key. Label a worked example, editorial simulation, official sample and verified paper separately. A published skill area cannot establish the probability of a particular question appearing. Retain dates, role, region and primary source for company claims. No scraped or copied practice banks. [The next milestone](NEXT-PROMPT.md) proposes four independently authored assessment forms for OOP with coverage and ambiguity checks before extending to other subjects.
+Base new items on a concrete learning objective, explicit constraints and a verifiable key. Label a worked example, editorial simulation, official sample and verified paper separately. A published skill area cannot establish the probability of a particular question appearing. Retain dates, role, region and primary source for company claims. No scraped or copied practice banks. [The next milestone](NEXT-PROMPT.md) proposes applying these checks to DBMS and SQL.

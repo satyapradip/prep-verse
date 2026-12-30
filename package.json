@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test": "node --experimental-strip-types --test tests/*.test.mts",
+    "test": "node --experimental-strip-types --import ./scripts/validate.mjs --test tests/*.test.mts",
     "check": "npm test && npm run typecheck && npm run build && node tests/export.mjs",
     "dev": "next dev",
-    "build": "next build && node scripts/pack.mjs",
+    "build": "node scripts/validate.mjs && next build && node scripts/pack.mjs",
     "typecheck": "tsc --noEmit",
     "start": "serve out"
   },

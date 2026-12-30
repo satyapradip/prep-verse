@@ -1,6 +1,6 @@
 # Authoring a Prepverse skill
 
-[Current library](PHASE-9.md) · [Subject sets](CURRICULUM.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
+[Current library](PHASE-10.md) · [Subject sets](CURRICULUM.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
 
 ## Add a skill
 
@@ -12,15 +12,27 @@
 
 ## Mock eligibility
 
-Only public examples (currently five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 130 items. The round limit stays at 24. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
+Only public examples (at least five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 290 items. Generic mocks remain capped at 24. Published subject forms may contain 40. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
 
 ## Preserve history
 
 Keep [the original questions](../lib/content/legacy.ts), the [legacy feedback](../lib/content/feedback.ts) and [v1 mappings](../lib/storage.ts) readable. Append a revision to the catalogue in increasing order for wording changes. Keep ID, skill and role stable. Open sets display and grade their exact revision. Imported attempts preserve their original result. For example, os.order revision 2 states the unique lock ordering explicitly. The key is unchanged. If a grading defect appears, pause use of the item until a correction and migration policy is tested. Never silently rescore old results or recycle a retired ID.
 
+## Phase 10 verification ledger
+
+See [the complete matrix, source notes and transfer list](OOP.md). The current catalogue contains 389 active prompts with 1,167 distractor explanations across 33 skills. Preserve the 208 previous prompts including legacy roles and revisions. The existing overriding group stays distinct. No human sign-off yet.
+
+New subjects can follow [the indexed OOP loader](../lib/oop.ts). Each LF-terminated UTF-8 row in [the versioned files](../public/oop) has 13 pipe-delimited fields in this order.
+
+1. Slug, objective, prompt with optional tilde followed by code. Use a literal backslash-n for a code line break.
+2. First hint, second hint, correct choice, worked reasoning.
+3. Three wrong choice and misconception pairs.
+
+Keep fields nonempty and at most 640 characters. Keep each file under 64,000 bytes. Never include delimiter characters inside prose. List exact IDs and SHA-256 hashes in [the index](../lib/content/oopIndex.ts). Preserve concept order, answer positions and reserve order. A future correction needs a new file and revision with historical lookup. [Validation](../scripts/validate.mjs) fails the production build on inconsistent text. Technical answer checks and language traces live in [the Phase 10 suite](../tests/phase10.test.mts).
+
 ## Phase 9 verification ledger
 
-[New linear structures](../lib/content/linear.ts) add 24 original revision 1 prompts. [Independent calculations](../tests/phase9.test.mts) check each correct choice, the first 184 items and the earlier ten company recipes. Current totals are 208 graded items, 130 public, 78 reserved, 624 distractor explanations and 26 skills across 12 subjects. Independent approval remains pending.
+[New linear structures](../lib/content/linear.ts) add 24 original revision 1 prompts. [Independent calculations](../tests/phase9.test.mts) check each correct choice, the first 184 items and the earlier ten company recipes. Phase 9 totals were 208 graded items, 130 public, 78 reserved, 624 distractor explanations and 26 skills across 12 subjects. Independent approval remains pending.
 
 | Skill | Public suffixes | Reserved suffixes | Reproduce the answer |
 | --- | --- | --- | --- |

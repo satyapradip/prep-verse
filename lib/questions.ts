@@ -14,6 +14,13 @@ import {
   ListTree,
 } from "lucide-react";
 const icons = {
+  objects: Boxes,
+  boundary: Braces,
+  hierarchy: ListTree,
+  binding: ArrowLeftRight,
+  relations: Network,
+  solid: Scale,
+  patterns: Layers3,
   stack: Layers3,
   queue: ArrowLeftRight,
   mono: ListTree,

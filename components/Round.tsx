@@ -77,6 +77,9 @@ export default function Round({ round, study, summary, close, review }: Props) {
     key,
     explanation: why,
     hint: firstStep,
+    difficulty,
+    secondHint,
+    objective,
     reasons,
   } = lookup(opening.itemId, question.revision);
   const s = skill(topic);
@@ -127,7 +130,7 @@ export default function Round({ round, study, summary, close, review }: Props) {
         <div className="exercise">
           <div className="prompt">
             <div className="eyebrow">
-              {s.subject} ·{" "}
+              {s.subject} {difficulty} ·{" "}
               {opening.kind === "fresh"
                 ? "Fresh check"
                 : opening.kind === "repeat"
@@ -138,17 +141,21 @@ export default function Round({ round, study, summary, close, review }: Props) {
             {code && (
               <div className="editor">
                 <div className="row">
-                  {topic === "sql"
-                    ? "report.sql"
-                    : topic === "js"
-                      ? "closure.js"
-                      : topic === "atomicity"
-                        ? "stock.sql"
-                        : topic === "strings" || topic === "override"
-                          ? "Example.java"
-                          : topic === "mutable"
-                            ? "example.py"
-                            : "Pseudocode"}
+                  {difficulty
+                    ? prompt.startsWith("Java")
+                      ? "Java 21"
+                      : "C++20"
+                    : topic === "sql"
+                      ? "report.sql"
+                      : topic === "js"
+                        ? "closure.js"
+                        : topic === "atomicity"
+                          ? "stock.sql"
+                          : topic === "strings" || topic === "override"
+                            ? "Example.java"
+                            : topic === "mutable"
+                              ? "example.py"
+                              : "Pseudocode"}
                 </div>
                 <pre>
                   {code.split("\n").map((line, i) => (
@@ -164,6 +171,22 @@ export default function Round({ round, study, summary, close, review }: Props) {
               <p role="status">
                 <b>First step. </b>
                 {firstStep}
+                {secondHint &&
+                  (round.secondHint ? (
+                    <>
+                      <br />
+                      <b>Next step. </b>
+                      {secondHint}
+                    </>
+                  ) : (
+                    <button
+                      className="quiet"
+                      disabled={busy}
+                      onClick={() => step({ type: "more" })}
+                    >
+                      Show second hint
+                    </button>
+                  ))}
               </p>
             )}
           </div>
@@ -194,6 +217,11 @@ export default function Round({ round, study, summary, close, review }: Props) {
                 {!graded.correct && choice !== null && (
                   <p>
                     <b>Your choice · {"ABCD"[choice]}</b> {reasons[choice]}
+                  </p>
+                )}
+                {objective && (
+                  <p>
+                    <b>{objective}</b>
                   </p>
                 )}
                 <p>{why}</p>

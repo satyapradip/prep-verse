@@ -6,6 +6,7 @@ import {
   type ItemId,
   type Topic,
 } from "./catalogue.ts";
+import { form, formSetup } from "./forms.ts";
 import { recipes, companySetup, isRecipe, type Recipe } from "./recipes.ts";
 import { subjects, type Subject } from "./content/skills.ts";
 import { coverageFor, selectPublic, expose } from "./coverage.ts";
@@ -31,6 +32,7 @@ export type Preset = keyof typeof presets;
 export type Setup = {
   preset: Preset;
   recipe?: Recipe;
+  form?: string;
   subjects: Subject[];
   count: number;
   minutes: number;
@@ -54,6 +56,7 @@ export type Mock = {
   id: string;
   preset: Preset;
   recipe?: Recipe;
+  form?: string;
   plan: Slot[];
   index: number;
   started: number;
@@ -63,9 +66,11 @@ export type Mock = {
   resumed: boolean;
 };
 export const mockName = (mock: Mock) =>
-  mock.recipe
-    ? recipes[mock.recipe].name + " · Prepverse original"
-    : presets[mock.preset].name;
+  mock.form
+    ? "OOP · " + form(mock.form)!.name
+    : mock.recipe
+      ? recipes[mock.recipe].name + " · Prepverse original"
+      : presets[mock.preset].name;
 export type Action =
   | { type: "choose"; choice: number }
   | { type: "go"; index: number }
@@ -90,6 +95,19 @@ function check(ok: unknown): asserts ok {
     );
 }
 function validSetup(s: Setup) {
+  if (s.form !== undefined) {
+    if (!form(s.form)) return false;
+    const goal = formSetup(s.form, s.minutes !== 0);
+    return (
+      s.preset === "custom" &&
+      s.recipe === undefined &&
+      s.minutes === goal.minutes &&
+      s.count === goal.count &&
+      Array.isArray(s.subjects) &&
+      s.subjects.length === 1 &&
+      s.subjects[0] === "OOP"
+    );
+  }
   if (s.preset === "diagnostic")
     return (
       s.recipe === undefined &&
@@ -125,18 +143,26 @@ function validSetup(s: Setup) {
 }
 // Selection is deterministic against the profile token checked by the write transaction.
 export function preview(state: State, setup: Setup) {
+  const pinned = form(setup.form);
   const fixed = isRecipe(setup.recipe) ? recipes[setup.recipe].topics : null;
   const list =
     fixed ?? topics.filter((t) => setup.subjects.includes(skills[t].subject));
-  const selected = !validSetup(setup)
+  const selected: ReturnType<typeof selectPublic> = !validSetup(setup)
     ? []
-    : setup.preset === "diagnostic"
-      ? areas.flatMap((a) => selectPublic(state, [a], 2, undefined, true))
-      : fixed
-        ? fixed.map((t) => selectPublic(state, setup.subjects, 1, t)[0])
-        : selectPublic(state, setup.subjects, setup.count);
+    : pinned
+      ? pinned.items
+      : setup.preset === "diagnostic"
+        ? areas.flatMap((a) => selectPublic(state, [a], 2, undefined, true))
+        : fixed
+          ? fixed.map((t) => selectPublic(state, setup.subjects, 1, t)[0])
+          : selectPublic(state, setup.subjects, setup.count);
   return {
-    ...coverageFor(state, list),
+    ...(pinned
+      ? {
+          available: selected.length,
+          unseen: selected.filter((q) => !state.seen.includes(q.id)).length,
+        }
+      : coverageFor(state, list)),
     selected,
     repeats: selected.filter((q) => state.seen.includes(q.id)).length,
     coverage: [...new Set(selected.map((q) => skills[q.topic].subject))],
@@ -158,6 +184,7 @@ export function startMock(state: State, setup: Setup, id: string, now: number) {
   const mock: Mock = {
     id,
     preset: setup.preset,
+    ...(setup.form ? { form: setup.form } : {}),
     ...(setup.recipe ? { recipe: setup.recipe } : {}),
     plan,
     index: 0,
@@ -181,7 +208,7 @@ export function validateMock(m: Mock, state: State) {
   );
   check(
     Array.isArray(m.plan) &&
-      integer(m.plan.length, 1, maxQuestions) &&
+      integer(m.plan.length, 1, m.form !== undefined ? 40 : maxQuestions) &&
       integer(m.index, 0, m.plan.length - 1),
   );
   check(
@@ -195,6 +222,24 @@ export function validateMock(m: Mock, state: State) {
         integer((m.deadline - m.started) / 60000, 1, maxMinutes) &&
         (m.submitted ? m.lastAt <= m.deadline : m.lastAt < m.deadline)),
   );
+  if (m.form !== undefined) {
+    const pinned = form(m.form);
+    check(
+      pinned &&
+        m.preset === "custom" &&
+        m.recipe === undefined &&
+        m.plan.length === pinned.items.length,
+    );
+    check(
+      pinned.items.every(
+        (q, i) => m.plan[i]?.id === q.id && m.plan[i].revision === q.revision,
+      ),
+    );
+    check(
+      m.deadline === null ||
+        m.deadline === m.started + formSetup(m.form, true).minutes * 60000,
+    );
+  }
   if (m.recipe !== undefined) {
     check(isRecipe(m.recipe) && m.preset === "custom");
     const r = recipes[m.recipe];
@@ -236,9 +281,7 @@ export function validateMock(m: Mock, state: State) {
           (v) => typeof v === "boolean",
         ),
     );
-    check(
-      slot.choice === null || integer(slot.choice, 0, q.choices.length - 1),
-    );
+    check(slot.choice === null || integer(slot.choice, 0, 3));
     check(!slot.skipped || slot.choice === null);
     check(
       slot.visited || (!slot.flagged && !slot.skipped && slot.choice === null),

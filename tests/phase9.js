@@ -167,6 +167,7 @@ async (page) => {
           hasText: new RegExp("^" + name.replace(" (CN)", "") + "( |$)"),
         })
         .click()
+      if (name === "OOP") await click("Self-study")
       await button("Start Beginner set").waitFor()
       assert(
         await a
@@ -235,6 +236,8 @@ async (page) => {
     await show("Question 1 of 4")
     await click("Leave set")
     await click("Practise this chapter")
+    if ((await button("Self-study").getAttribute("aria-pressed")) === "false")
+      await click("Self-study")
     await click("Single inheritance")
     await show("Question 1 of 4")
     await click("Leave set")

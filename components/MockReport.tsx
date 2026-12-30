@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowLeft,
@@ -13,21 +13,67 @@ import { diagnosticTarget } from "../lib/diagnostic";
 import type { State } from "../lib/practice";
 import { clock } from "./MockRound";
 
-export function MockReport({
-  mock,
-  back,
-  practice,
-  disabled,
-  state,
-  revision,
-}: {
+import { missing, prepare } from "../lib/oop";
+import { conceptFor, nextOnConcept, formAnalysis } from "../lib/forms";
+import { cards } from "../lib/content/books";
+import type { ItemId } from "../lib/catalogue";
+const notes = cards("OOP");
+type Props = {
   mock: Mock;
   back: () => void;
-  practice: (topic: Topic) => void;
+  practice: (topic: Topic, id?: ItemId) => void;
   disabled: boolean;
   state: State;
   revision: () => void;
-}) {
+};
+export function MockReport(props: Props) {
+  const { mock } = props;
+  const [attempt, retry] = useState(0);
+  const [error, tell] = useState("");
+  const [ready, setReady] = useState(
+    () => !missing(mock.plan.map((p) => p.id)).length,
+  );
+  useEffect(() => {
+    if (ready) return;
+    let active = true;
+    prepare(mock.plan.map((p) => p.id)).then(
+      () => {
+        if (active) setReady(true);
+      },
+      () => {
+        if (active)
+          tell(
+            "Saved report retained. Reconnect or repair your offline pack to load the explanations.",
+          );
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [attempt, mock, ready]);
+  if (!ready)
+    return (
+      <section className="box mockSaved">
+        <p role="status">{error || "Loading your saved solutions…"}</p>
+        {error && (
+          <button
+            className="cta"
+            onClick={() => {
+              tell("");
+              retry((n) => n + 1);
+            }}
+          >
+            Retry solutions
+          </button>
+        )}
+        <button className="quiet" onClick={props.back}>
+          Go back
+        </button>
+      </section>
+    );
+  return <Results {...props} />;
+}
+function Results({ mock, back, practice, disabled, state, revision }: Props) {
   const r = debrief(mock);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -37,12 +83,27 @@ export function MockReport({
   const diagnostic = mock.preset === "diagnostic";
   const target = diagnostic ? diagnosticTarget(state, r) : r.target;
   const missed = r.answered - r.correct;
+  const focusRow =
+    r.rows.find(
+      ({ q, outcome }) => q.topic === target && outcome === "Incorrect",
+    ) ??
+    r.rows.find(({ slot }) => slot.choice === null) ??
+    r.rows[0];
+  const follow = mock.form
+    ? nextOnConcept(focusRow.q.id, state.seen)
+    : undefined;
+  const { concepts, errors } = formAnalysis(mock.form ? r.rows : []);
+
   return (
     <div className="mockFrame report">
       <div className="mockTop">
         <button className="row" onClick={back}>
           <ArrowLeft size={17} />
-          {mock.recipe ? "Back to Companies" : "Back to Sprints"}
+          {mock.form
+            ? "Back to OOP"
+            : mock.recipe
+              ? "Back to Companies"
+              : "Back to Sprints"}
         </button>
         <button className="row" onClick={() => window.print()}>
           <Printer size={16} />
@@ -89,7 +150,13 @@ export function MockReport({
               <span>{skills[topic].name}</span>
               <strong>
                 {answered
-                  ? correct + " of " + answered + " correct"
+                  ? correct +
+                    " of " +
+                    answered +
+                    " correct" +
+                    (mock.form
+                      ? " · " + Math.round((100 * correct) / answered) + "%"
+                      : "")
                   : "No attempt"}
               </strong>
             </div>
@@ -107,31 +174,85 @@ export function MockReport({
                   ? "All six answers were correct. Try an area of the syllabus this round didn’t cover."
                   : "Explain your first solution aloud, then try the same skill again."}
           </p>
+          {follow && (
+            <p>
+              <strong>
+                {notes[conceptFor(follow.id)!].term} · {follow.difficulty}
+              </strong>
+              <br />
+              {follow.objective} ·{" "}
+              {state.seen.includes(follow.id) ? "Repeat" : "Unseen"}
+            </p>
+          )}
           <button
             className="cta"
             disabled={disabled}
-            onClick={() => practice(target)}
+            onClick={() => practice(target, follow?.id)}
           >
             Practise untimed <ArrowRight size={17} />
           </button>
+          {mock.form && (
+            <button className="quiet" onClick={revision}>
+              Open revision plan
+            </button>
+          )}
           <small>
             Public practice may repeat a question. It won’t clear a pending
             review.
           </small>
         </aside>
       </div>
+      {mock.form && (
+        <section className="box oopBreakdown">
+          <h2>Topic accuracy</h2>
+          <p>
+            Correct / answered · An empty topic has no score. Mistakes are
+            grouped by the rule tested.
+          </p>
+          {missed > 0 && (
+            <ul>
+              {errors.map(([rule, n]) => (
+                <li key={rule}>
+                  {rule} · {n} missed
+                </li>
+              ))}
+            </ul>
+          )}
+          <details>
+            <summary>
+              See {concepts.size} {concepts.size === 1 ? "topic" : "topics"}
+            </summary>
+            <dl>
+              {[...concepts].map(([i, c]) => (
+                <div key={i}>
+                  <dt>{notes[i].term}</dt>
+                  <dd>{c.total ? c.right + " / " + c.total : "No answer"}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        </section>
+      )}
       <section className="solutions">
         <h2>Review your answers</h2>
         {r.rows.map(({ q, slot, outcome }, i) => (
           <details key={q.id} className="box">
             <summary>
               <span>
-                {i + 1}. {skills[q.topic].name}{" "}
+                {i + 1}.{" "}
+                {conceptFor(q.id) !== undefined
+                  ? notes[conceptFor(q.id)!].term
+                  : skills[q.topic].name}{" "}
                 {slot.flagged && <Flag size={15} aria-label="Flagged" />}
                 {slot.repeat ? " · Repeat" : ""}
               </span>
               <b data-result={outcome}>{outcome}</b>
             </summary>
+            {q.objective && (
+              <p>
+                {q.difficulty} · {q.objective} · {q.id} v{q.revision}
+              </p>
+            )}
             <h3>{q.prompt}</h3>
             {q.code && (
               <pre>
@@ -153,6 +274,16 @@ export function MockReport({
               </strong>
               <p>{q.explanation}</p>
             </div>
+            {q.objective &&
+              q.reasons.map(
+                (why, j) =>
+                  why &&
+                  slot.choice !== j && (
+                    <p key={j}>
+                      <strong>{q.choices[j]}</strong> · {why}
+                    </p>
+                  ),
+              )}
           </details>
         ))}
       </section>

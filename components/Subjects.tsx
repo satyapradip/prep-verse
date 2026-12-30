@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { OopPractice } from "./OopPractice";
+import { oopNotes } from "../lib/content/oopNotes";
+import { form, drillId } from "../lib/forms";
+import type { StudyControls } from "./useStudy";
 import { ArrowRight, BookOpen } from "lucide-react";
 import {
   subjects,
@@ -21,13 +25,22 @@ function drill(card: Card) {
 }
 export type Selection = { book: Book; group: string };
 type Props = {
+  study: StudyControls;
   selection: Selection;
   select: (s: Selection) => void;
   notes?: boolean;
   switchMode: () => void;
 };
-export function Subjects({ selection, select, notes, switchMode }: Props) {
+export function Subjects({
+  study,
+  selection,
+  select,
+  notes,
+  switchMode,
+}: Props) {
   const { book, group } = selection;
+  const [graded, grade] = useState(true);
+  const assessment = book === "OOP" && graded;
   const [level, choose] = useState(0);
   const [query, search] = useState("");
   const [set, begin] = useState<Task[] | null>(null);
@@ -35,7 +48,14 @@ export function Subjects({ selection, select, notes, switchMode }: Props) {
   const groups = Array.from(new Set(all.map((c) => c.group)));
   const chosen = all.filter((c) => !group || c.group === group);
   const matches = chosen.filter((c) =>
-    (c.group + " " + c.term + " " + c.note)
+    (
+      c.group +
+      " " +
+      c.term +
+      " " +
+      c.note +
+      (book === "OOP" ? " " + oopNotes[all.indexOf(c)].join(" ") : "")
+    )
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
   );
@@ -70,7 +90,9 @@ export function Subjects({ selection, select, notes, switchMode }: Props) {
       <p>
         {notes
           ? "Pick a subject and a chapter. Use each recall question to test your explanation."
-          : "Practise a full subject or narrow it to a chapter. Each level revisits the same concepts in a different way."}
+          : assessment
+            ? "Choose a full form, a chapter or one topic. Each level has its own original questions."
+            : "Practise a full subject or narrow it to a chapter. Each level revisits the same concepts in a different way."}
       </p>
       <div className="bookTabs">
         {subjects.map((s) => (
@@ -86,6 +108,16 @@ export function Subjects({ selection, select, notes, switchMode }: Props) {
           </button>
         ))}
       </div>
+      {!notes && book === "OOP" && (
+        <div className="labModes">
+          <button aria-pressed={graded} onClick={() => grade(true)}>
+            Graded assessment
+          </button>
+          <button aria-pressed={!graded} onClick={() => grade(false)}>
+            Self-study
+          </button>
+        </div>
+      )}
       <div className="bookTools">
         <label>
           Chapter
@@ -117,7 +149,9 @@ export function Subjects({ selection, select, notes, switchMode }: Props) {
           </label>
         )}
       </div>
-      {notes ? (
+      {!notes && assessment ? (
+        <OopPractice key={group} study={study} group={group} all={all} />
+      ) : notes ? (
         <div className="bookPages">
           <div className="labTitle">
             <h3>
@@ -140,8 +174,35 @@ export function Subjects({ selection, select, notes, switchMode }: Props) {
               {matches[i - 1]?.group !== c.group && <small>{c.group}</small>}
               <h3>{c.term}</h3>
               <p>{c.note}</p>
+              {book === "OOP" && (
+                <>
+                  <code className="oopExample">
+                    {oopNotes[all.indexOf(c)][0]}
+                  </code>
+                  <p>{oopNotes[all.indexOf(c)][1]}</p>
+                </>
+              )}
               <strong>Recall · {c.cue}</strong>
               <div>
+                {book === "OOP" && (
+                  <button
+                    className="textLink"
+                    disabled={study.busy || study.stale}
+                    onClick={() => {
+                      const pool = form(drillId(all.indexOf(c)))!.items;
+                      const next =
+                        pool.find((q) => !study.state.seen.includes(q.id)) ??
+                        pool[0];
+                      void study.begin(
+                        "OOP · " + c.term,
+                        [{ mode: "focused", itemId: next.id }],
+                        0,
+                      );
+                    }}
+                  >
+                    Graded practice · {c.term} →
+                  </button>
+                )}
                 <button className="textLink" onClick={() => begin(drill(c))}>
                   Drill {c.term} →
                 </button>

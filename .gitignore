@@ -12,6 +12,8 @@ output/phase5-baseline/
 output/phase6-baseline/
 output/phase7-baseline/
 output/phase8-baseline/
+output/phase9-baseline/
+output/java10/
 output/playwright/ref*
 output/playwright/*-view.png
 output/playwright/*-sm.png

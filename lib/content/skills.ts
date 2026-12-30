@@ -1,3 +1,4 @@
+import { oopSkills } from "./oopIndex.ts";
 export const subjects = {
   SQL: ["structured query language"],
   Aptitude: ["apti", "quant", "quantitative aptitude", "numerical"],
@@ -40,9 +41,72 @@ export const topics = [
   "stack",
   "queue",
   "mono",
+  ...oopSkills,
 ] as const;
 export type Topic = (typeof topics)[number];
 export const skills = {
+  objects: {
+    id: "objects",
+    name: "Objects and lifetime",
+    subject: "OOP",
+    rule: "Count objects separately from the references pointing to them. In C++, unwind completed local objects in reverse construction order.",
+    say: "When two names refer to a box, what does replacing one name change?",
+    answer:
+      "Only that binding changes. The other name still points to the old box.",
+  },
+  boundary: {
+    id: "boundary",
+    name: "Encapsulation and abstraction",
+    subject: "OOP",
+    rule: "Encapsulation guards state. Abstraction lets clients rely on a small contract. Avoid leaking writable internals through inputs or results.",
+    say: "Can a private list still be changed by a caller?",
+    answer: "Yes, if the caller has a reference to that same mutable list.",
+  },
+  hierarchy: {
+    id: "hierarchy",
+    name: "Inheritance paths",
+    subject: "OOP",
+    rule: "Draw each path to a base. Distinguish inherited behaviour from construction and ask whether shared ancestors contribute distinct state.",
+    say: "What does a virtual base change in a C++ diamond?",
+    answer:
+      "Branches using the same virtual base share its subobject, initialized by the most-derived constructor.",
+  },
+  binding: {
+    id: "binding",
+    name: "Dispatch and modifiers",
+    subject: "OOP",
+    rule: "First determine the visible signature. Then resolve virtual overrides on the actual receiver. Binding a reference and mutating a target are different operations.",
+    say: "Does Java final freeze an object through a reference?",
+    answer:
+      "It prevents rebinding, but methods on a mutable object can still change its contents.",
+  },
+  relations: {
+    id: "relations",
+    name: "Relationships and cohesion",
+    subject: "OOP",
+    rule: "Check which parts can outlive the whole. Cohesion concerns one unit’s purpose. Coupling concerns dependencies between units.",
+    say: "When does a reference imply ownership?",
+    answer:
+      "A reference alone says nothing about lifetime. Check the domain contract for exclusive responsibility.",
+  },
+  solid: {
+    id: "solid",
+    name: "SOLID principles",
+    subject: "OOP",
+    rule: "Group reasons to change. Extend stable boundaries. Preserve client promises. Narrow interfaces and let policy depend on abstractions.",
+    say: "How can a subtype break a valid client?",
+    answer:
+      "It may reject previously valid inputs or stop providing a promised result or side effect.",
+  },
+  patterns: {
+    id: "patterns",
+    name: "Object design patterns",
+    subject: "OOP",
+    rule: "A factory encapsulates creation. Singleton limits instance count in a scope. Observer connects a publisher to changing subscribers.",
+    say: "Can a factory return different objects on each call?",
+    answer:
+      "Yes. Construction policy and instance limits are separate decisions.",
+  },
   stack: {
     id: "stack",
     subject: "DSA",
@@ -285,6 +349,13 @@ export const skills = {
   };
 };
 export const goals: Record<Topic, string> = {
+  objects: "Track construction, identity, state and cleanup.",
+  boundary: "Protect invariants and expose a minimal contract.",
+  hierarchy: "Trace base construction and member lookup.",
+  binding: "Resolve calls, receivers and mutation limits.",
+  relations: "Distinguish links, ownership and change impact.",
+  solid: "Test a design against a client’s contract.",
+  patterns: "Select creation, sharing and notification mechanisms.",
   frequency: "Count occurrences without reusing a position.",
   window: "Update a contiguous range without recomputing it.",
   prefix: "Translate query endpoints into cumulative totals.",
@@ -313,6 +384,16 @@ export const goals: Record<Topic, string> = {
   mutable: "Trace shared objects through mutations and copies.",
 };
 export const keywords: Record<Topic, string> = {
+  objects: "class object constructor destructor identity method instance field",
+  boundary:
+    "access modifiers abstract interface getter setter encapsulation abstraction",
+  hierarchy:
+    "single multilevel hierarchical multiple diamond inheritance super this",
+  binding: "overloading overriding polymorphism runtime static final const",
+  relations: "association aggregation composition coupling cohesion",
+  solid:
+    "single responsibility open closed liskov substitution interface segregation dependency inversion solid",
+  patterns: "singleton factory observer design pattern",
   frequency: "hashmap hash map dictionary histogram counts multiset",
   window: "sliding window rolling sum contiguous fixed width subarray",
   prefix: "prefix sum cumulative range queries running total",

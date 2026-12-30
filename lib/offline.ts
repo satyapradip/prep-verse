@@ -1,3 +1,5 @@
+import { shards, oopSkills } from "./content/oopIndex.ts";
+import { shardPath } from "./oop.ts";
 type Asset = { url: string; size: number; hash: string };
 export type Pack = {
   version: string;
@@ -32,7 +34,8 @@ function validate(pack: Pack) {
         pack.catalog === 6 ||
         pack.catalog === 7 ||
         pack.catalog === 8 ||
-        pack.catalog === 9) &&
+        pack.catalog === 9 ||
+        pack.catalog === 10) &&
       pack.files.length <= 40 &&
       pack.size <= 1300000,
   );
@@ -45,6 +48,7 @@ function validate(pack: Pack) {
     );
     check(
       pages.includes(f.url) ||
+        /^\/oop\/[a-z]+-v[1-9]\d*\.txt$/.test(f.url) ||
         /^\/_next\/static\/(chunks|media)\/[\w.-]+\.(js|css|woff2)$/.test(
           f.url,
         ) ||
@@ -83,7 +87,14 @@ export async function available(): Promise<Pack> {
   });
   check(response.ok);
   const pack = validate(await response.json());
-  check(pack.catalog === 9);
+  check(
+    pack.catalog === 10 &&
+      oopSkills.every((t) =>
+        pack.files.some(
+          (f) => f.url === shardPath(t) && f.hash === shards[t].hash,
+        ),
+      ),
+  );
   return pack;
 }
 async function verify(response: Response | undefined, f: Asset) {

@@ -89,6 +89,14 @@ export function revisionPlan(state: State, now: number, mock: Mock | null) {
       r.due && !!r.unused.length,
       r.unused.length ? r.at + dayMs : null,
     );
+  if (mock?.submitted && mock.form) {
+    const r = debrief(mock);
+    for (const row of r.rows)
+      if (row.slot.choice === null)
+        add(row.q.topic, row.outcome + " in OOP · Try untimed");
+    if (r.correct === r.rows.length)
+      add(r.target, "OOP · Explain a solution from memory");
+  }
   if (mock?.submitted && mock.preset === "diagnostic") {
     const report = debrief(mock);
     for (const row of report.rows)

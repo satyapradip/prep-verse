@@ -2,7 +2,9 @@ import { readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 const digest = (data) => createHash("sha256").update(data).digest("hex");
 const routes = ["/", "/sql/count-after-left-join/", "/challenge/placement-01/"];
-const paths = new Set(routes);
+import { oopSkills } from "../lib/content/oopIndex.ts";
+import { shardPath } from "../lib/oop.ts";
+const paths = new Set([...routes, ...oopSkills.map(shardPath)]);
 const files = [];
 for (const url of paths) {
   const name = url.split("?")[0];
@@ -13,6 +15,9 @@ for (const url of paths) {
   if (routes.includes(url)) {
     for (const [, asset] of data
       .toString()
+      // This offline client requires module-capable browsers. Leave the
+      // online legacy fallback in the HTML but skip scripts they never load.
+      .replace(/<script\b(?=[^>]*\snomodule\b)[^>]*>/gi, "")
       .matchAll(/(?:href|src)="(\/_next\/static\/[^"]+|\/icon\.svg[^"]*)"/g))
       paths.add(asset);
   }
@@ -30,7 +35,7 @@ if (size > 1300000 || files.length > 40)
   throw Error("Review the starter download budget before expanding.");
 writeFileSync(
   "out/starter.json",
-  JSON.stringify({ catalog: 9, version, size, files }),
+  JSON.stringify({ catalog: 10, version, size, files }),
 );
 copyFileSync("scripts/worker.js", "out/prepverse-worker.js");
 console.log("Offline starter", version, files.length, "files", size, "bytes");

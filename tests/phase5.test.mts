@@ -41,22 +41,28 @@ function answer(id: ItemId) {
   const q = question(id);
   return q.choices[q.key];
 }
-test("208 active prompts meet the five plus three contract and all goals are present", () => {
+test("389 active prompts meet the five plus three contract and all goals are present", () => {
   assert.equal(
     createHash("sha256")
       .update(JSON.stringify(items.slice(0, 96)))
       .digest("hex"),
     "bd65ff6d610e1d251d8d923fddba73bd602e16f307c4315f8180f571d52b5db1",
   );
-  assert.equal(items.length, 208);
-  assert.equal(publicItems.length, 130);
-  assert.equal(items.flatMap((q) => q.reasons.filter(Boolean)).length, 624);
+  assert.equal(items.length, 389);
+  assert.equal(publicItems.length, 290);
+  assert.equal(items.flatMap((q) => q.reasons.filter(Boolean)).length, 1167);
   for (const t of topics) {
     assert.ok(goals[t].trim());
-    assert.deepEqual(coverageFor(initial, [t]), { available: 5, unseen: 5 });
+    const n = publicItems.filter((q) => q.topic === t).length;
+    assert.ok(n >= 5);
+    assert.deepEqual(coverageFor(initial, [t]), { available: n, unseen: n });
     for (const role of ["practice", "followup"]) {
-      const remove = items.find((q) => q.topic === t && q.role === role)!;
-      assert.throws(() => validateContent(items.filter((q) => q !== remove)));
+      const remove = items
+        .filter((q) => q.topic === t && q.role === role)
+        .slice(role === "practice" ? 4 : 2);
+      assert.throws(() =>
+        validateContent(items.filter((q) => !remove.includes(q))),
+      );
     }
   }
 });
@@ -316,14 +322,15 @@ const all: Setup = {
 test("all filters, warm-up recommendations and mock draws stay in the public pool", () => {
   for (const t of topics) {
     let state = initial;
-    for (let i = 0; i < 5; i++) {
+    const n = coverageFor(initial, [t]).available;
+    for (let i = 0; i < n; i++) {
       const q = openItem(state, { topic: t, mode: "practice" }, "test-" + i, i);
       assert.equal(q.opening.kind, "practice");
       assert.equal(question(q.opening.itemId).role, "practice");
       state = q.state;
-      assert.equal(coverageFor(state, [t]).unseen, 4 - i);
+      assert.equal(coverageFor(state, [t]).unseen, n - 1 - i);
     }
-    assert.equal(new Set(state.seen).size, 5);
+    assert.equal(new Set(state.seen).size, n);
     assert.equal(recommend(state, [t])?.repeat, true);
     const first = openItem(state, { topic: t, mode: "practice" }, "repeat", 20);
     const second = openItem(
@@ -338,7 +345,7 @@ test("all filters, warm-up recommendations and mock draws stay in the public poo
   for (const subject of all.subjects) {
     const list = matchingTopics("", subject);
     const result = preview(initial, { ...all, subjects: [subject] });
-    assert.equal(result.available, 5 * list.length);
+    assert.equal(result.available, subject === "OOP" ? 165 : 5 * list.length);
     assert.equal(result.unseen, result.available);
     assert.deepEqual(
       result.selected.map((q) => q.role),
@@ -347,9 +354,9 @@ test("all filters, warm-up recommendations and mock draws stay in the public poo
   }
   assert.equal(recommend(initial, []), null);
 });
-test("five 24-question rounds are disjoint, a sixth takes remaining unseen first, previews stay pinned", () => {
+test("twelve 24-question rounds are disjoint, a thirteenth takes remaining unseen first, previews stay pinned", () => {
   let state = initial;
-  for (const [i, expected] of [0, 0, 0, 0, 0, 14].entries()) {
+  for (const [i, expected] of [...Array(12).fill(0), 22].entries()) {
     const p = preview(state, all);
     const started = startMock(state, all, "r" + i, 100 + i);
     assert.equal(p.repeats, expected);
@@ -365,7 +372,7 @@ test("five 24-question rounds are disjoint, a sixth takes remaining unseen first
   }
   assert.equal(coverageFor(state).unseen, 0);
   assert.equal(state.attempts.length, 0);
-  assert.equal(state.seen.length, 130);
+  assert.equal(state.seen.length, 290);
   assert.ok(state.seen.every((id) => question(id).role === "practice"));
 });
 test("subject and skill rotation handle small and exhausted mocks without immediate reuse", () => {

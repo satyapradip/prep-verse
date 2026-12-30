@@ -193,6 +193,10 @@ export default function Workspace() {
     if (study.showMock && study.mock?.recipe) {
       chooseCompany(recipes[study.mock.recipe].company);
       navigate("Companies");
+    } else if (study.mock?.form) {
+      navigate("Practice");
+      setSelection({ book: "OOP", group: "" });
+      openBooks(true);
     } else navigate("Sprints");
   };
   if (study.draft)
@@ -212,8 +216,16 @@ export default function Workspace() {
           revision={revision}
           disabled={study.busy || study.stale}
           back={back}
-          practice={(topic) =>
-            begin("After mock", [{ mode: "practice", topic }], 0)
+          practice={(topic, id) =>
+            begin(
+              "After mock",
+              [
+                id
+                  ? { mode: "focused", itemId: id }
+                  : { mode: "practice", topic },
+              ],
+              0,
+            )
           }
         />
       </main>
@@ -462,6 +474,7 @@ export default function Workspace() {
             </div>
             {books && (
               <Subjects
+                study={study}
                 selection={selection}
                 select={setSelection}
                 notes={section === "Notes"}

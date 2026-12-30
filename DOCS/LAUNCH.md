@@ -2,6 +2,10 @@
 
 [Plan](README.md) · [Product](PRODUCT.md) · [Architecture](ARCHITECTURE.md)
 
+## Phase 10 release gates
+
+Obtain independent review of the [OOP matrix](OOP.md) for ambiguity, defensible alternatives, language assumptions, duplicates and difficulty. Compile the C++ cases against C++20. Verify the distinction between practice hints and closed assessments with consenting students. Check real devices, screen readers, keyboard navigation, large fonts, print, interrupted cache replacement, eviction and storage limits. Test for unintended scoring cues and excessive reading time. Keep all pages noindex. No invitations or deployment are authorized.
+
 ## Phase 9 release gates
 
 Before inviting students, have educators review the 208 graded prompts, 16 scenarios and 280 concept cards for ambiguity, accuracy, assumptions and coverage. Test whether students understand how self-study differs from graded Review. Ask them to solve an unfamiliar case and explain why one alternative fails. Check phones, speech output, printing, font coverage and real network performance. Record only consented outcomes. Keep all URLs unapproved for indexing until launch is authorised.

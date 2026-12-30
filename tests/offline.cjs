@@ -7,28 +7,31 @@ const { createServer } = require("node:http");
 const assert = require("node:assert/strict");
 const pack = JSON.parse(readFileSync("out/starter.json"));
 const phase3 = process.argv.includes("--phase3");
+const phase9 = process.argv.includes("--phase9");
 const phase8 = process.argv.includes("--phase8");
 const phase7 = process.argv.includes("--phase7");
 const phase6 = process.argv.includes("--phase6");
 const phase5 = process.argv.includes("--phase5");
 const phase4 = process.argv.includes("--phase4");
-const pinnedUpgrade = phase8 || phase7 || phase4 || phase5 || phase6;
+const pinnedUpgrade = phase9 || phase8 || phase7 || phase4 || phase5 || phase6;
 const upgrade = pinnedUpgrade || phase3 || process.argv.includes("--upgrade");
-let dir = phase8
-  ? "output/phase8-baseline"
-  : phase7
-    ? "output/phase7-baseline"
-    : phase6
-      ? "output/phase6-baseline"
-      : phase5
-        ? "output/phase5-baseline"
-        : phase4
-          ? "output/phase4-baseline"
-          : phase3
-            ? "output/phase3-baseline"
-            : upgrade
-              ? "output/phase2-baseline"
-              : "out";
+let dir = phase9
+  ? "output/phase9-baseline"
+  : phase8
+    ? "output/phase8-baseline"
+    : phase7
+      ? "output/phase7-baseline"
+      : phase6
+        ? "output/phase6-baseline"
+        : phase5
+          ? "output/phase5-baseline"
+          : phase4
+            ? "output/phase4-baseline"
+            : phase3
+              ? "output/phase3-baseline"
+              : upgrade
+                ? "output/phase2-baseline"
+                : "out";
 const baseline = JSON.parse(readFileSync(dir + "/starter.json"));
 const files = new Set([
   ...baseline.files.map((f) => f.url.split("?")[0]),
@@ -47,6 +50,7 @@ const server = createServer((req, res) => {
   }
   const file = path.endsWith("/") ? path + "index.html" : path;
   const mime = {
+    txt: "text/plain",
     js: "text/javascript",
     html: "text/html",
     woff2: "font/woff2",
@@ -57,7 +61,8 @@ const server = createServer((req, res) => {
   res.setHeader("Content-Type", mime);
   res.setHeader("Cache-Control", "no-store");
   res.end(
-    corrupt && path === "/challenge/placement-01/"
+    corrupt &&
+      path === (phase9 ? "/oop/solid-v1.txt" : "/challenge/placement-01/")
       ? "bad update"
       : readFileSync(dir + file),
   );
@@ -136,13 +141,22 @@ async function run() {
   const readMock = async (page) => (await readProfile(page)).mock;
   let pinned;
   const startMock = async (page) => {
-    if (phase8) {
+    if (phase8 || phase9) {
       await click(page, "Companies");
       await page.locator(".pathCard").filter({ hasText: "Amazon" }).click();
       await page
-        .getByLabel("Amazon · Sequence practice timer")
+        .getByLabel(
+          phase9
+            ? "Amazon · Event streams timer"
+            : "Amazon · Sequence practice timer",
+        )
         .selectOption("timed");
-      await click(page, "Start Amazon · Sequence practice");
+      await click(
+        page,
+        phase9
+          ? "Start Amazon · Event streams"
+          : "Start Amazon · Sequence practice",
+      );
     } else if (phase7) {
       await click(page, "Sprints");
       await page.getByLabel("Diagnostic timer").selectOption("timed");
@@ -173,7 +187,7 @@ async function run() {
     await click(page, "Next");
     await page
       .getByText(
-        phase8
+        phase9 || phase8
           ? "Question 2 of 4"
           : phase7
             ? "Question 2 of 6"
@@ -189,19 +203,21 @@ async function run() {
   if (upgrade) {
     assert.equal(
       baseline.catalog,
-      phase8
-        ? 8
-        : phase7
-          ? 7
-          : phase6
-            ? 6
-            : phase5
-              ? 5
-              : phase4
-                ? 4
-                : phase3
-                  ? 3
-                  : undefined,
+      phase9
+        ? 9
+        : phase8
+          ? 8
+          : phase7
+            ? 7
+            : phase6
+              ? 6
+              : phase5
+                ? 5
+                : phase4
+                  ? 4
+                  : phase3
+                    ? 3
+                    : undefined,
     );
     const download = p.waitForEvent("download");
     await click(p, "Export JSON");
@@ -216,11 +232,11 @@ async function run() {
       await click(p, "Resume later");
       await button(p, "Resume mock").waitFor();
       pinned = await readMock(p);
-      if (phase8) {
-        assert.equal(pinned.recipe, "sequences");
+      if (phase8 || phase9) {
+        assert.equal(pinned.recipe, phase9 ? "events" : "sequences");
         assert.equal(pinned.deadline - pinned.started, 540000);
         assert.equal(pinned.plan.length, 4);
-        assert.equal(pinned.plan[0].choice, 1);
+        assert.equal(pinned.plan[0].choice, phase9 ? 0 : 1);
         assert.ok(pinned.plan[0].flagged);
       }
       if (phase7) {
@@ -263,7 +279,7 @@ async function run() {
       assert.deepEqual(await readMock(p), pinned);
       assert.equal(
         await button(p, "Offline & backup").count(),
-        phase5 || phase6 || phase7 || phase8 ? 1 : 0,
+        phase5 || phase6 || phase7 || phase8 || phase9 ? 1 : 0,
       );
     } else {
       await button(p, "Resume set").waitFor();
@@ -332,7 +348,7 @@ async function run() {
   await click(p, "Resume mock");
   await p
     .getByText(
-      phase8
+      phase9 || phase8
         ? "Question 2 of 4"
         : phase7
           ? "Question 2 of 6"
@@ -344,7 +360,7 @@ async function run() {
     .waitFor();
   await p
     .getByText(
-      phase8
+      phase9 || phase8
         ? "1 answered · 3 unanswered"
         : phase7
           ? "1 answered · 5 unanswered"
@@ -359,7 +375,7 @@ async function run() {
   await click(p, "Submit mock");
   await click(p, "Confirm submission");
   await p.locator(".reportBanner").waitFor();
-  if (phase8) {
+  if (phase8 || phase9) {
     const snapshot = await readProfile(p);
     assert.equal(snapshot.state.attempts.length, 2);
     assert.equal(snapshot.state.pending.length, 1);
@@ -369,7 +385,7 @@ async function run() {
     await p.locator(".reportBanner").waitFor();
     assert.deepEqual(await readProfile(p), snapshot);
   }
-  if (phase6 || phase8) {
+  if (phase6 || phase8 || phase9) {
     await click(p, "Back to Companies");
     await click(p, "All companies");
   } else await click(p, "Back to Sprints");
@@ -407,7 +423,7 @@ async function run() {
     .getByRole("button", { name: "Practice", exact: true })
     .click();
   await p
-    .getByText(/130 available/)
+    .getByText(/290 available/)
     .first()
     .waitFor();
   await p.getByRole("searchbox").fill("cn");
@@ -418,6 +434,22 @@ async function run() {
   await p.locator(".prompt h2").waitFor();
   await click(p, "Exit set");
   await click(p, "Subject sets");
+  p.on("requestfailed", (r) => console.error("failed", r.url(), r.failure()));
+  await click(p, "Start Beginner assessment →");
+  await p.getByText("Question 1 of 40", { exact: true }).waitFor();
+  await click(p, "Question 40, Unvisited");
+  await p.getByRole("radio").first().click();
+  await p.locator(".exam[aria-busy=false] input:checked").waitFor();
+  const draft = await readMock(p);
+  await p.reload();
+  await button(p, "Resume mock").waitFor();
+  assert.deepEqual(await readMock(p), draft);
+  await click(p, "Resume mock");
+  await click(p, "Submit mock");
+  await click(p, "Confirm submission");
+  await p.locator(".oopBreakdown").waitFor();
+  await click(p, "Back to OOP");
+  await click(p, "Self-study");
   await click(p, "Start Beginner set");
   await click(p, "Leave set");
   await click(p, "Notes");
@@ -459,6 +491,7 @@ async function run() {
     phase5,
     phase6,
     phase7,
+    phase9,
     phase8,
     mockColdRestart: true,
     offlineColdRestart: true,
@@ -474,7 +507,7 @@ async function run() {
 }
 run()
   .catch(async (error) => {
-    console.error(error);
+    console.error(error, errors);
     if (context?.pages()[0])
       console.error(
         await context

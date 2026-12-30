@@ -36,6 +36,8 @@ Use [the transactional adapter](../lib/database.ts) for mutations. The localStor
 
 12. Follow [the curriculum contract](CURRICULUM.md), [Phase 9](PHASE-9.md) and [the mixed walkthrough](../tests/phase9.js). Use [independent fixtures](../tests/phase9.test.mts), preserve the original ten recipe definitions and test the Phase 8 Sequence practice upgrade with `node tests/offline.cjs --phase8`. Keep all earlier offline cases.
 
+13. Before changing graded subject content read [OOP coverage](OOP.md) and [Phase 10](PHASE-10.md). Keep immutable files LF-only, revision-specific and hash pinned. Run `npm.cmd run check` to hydrate and validate the complete bank. For individual Node tests use `node --import ./scripts/validate.mjs --test tests/phase10.test.mts`. Repeat the [browser checks](../tests/phase10.js), Java fixtures and offline runs including --phase9. Keep the Phase 10 export for the next upgrade.
+
 ## Milestone handoff
 
 The owner wants a copy-ready next-step master prompt at the end of every Prep-verse milestone. Keep [the current brief](NEXT-PROMPT.md) aligned with verified progress, open issues, cost constraints and acceptance checks. Ask only for information or authorisation that materially blocks the next step. A proposed future prompt is not an instruction to start that work in the current turn.

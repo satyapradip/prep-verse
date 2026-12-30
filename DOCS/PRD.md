@@ -44,6 +44,10 @@ The [expanded library](PHASE-3.md) has 48 active prompts, 12 skills and 10 subje
 
 [Mixed recognition](PHASE-9.md) presents two original unlabelled situations for each of eight patterns. Give a choice of untimed or 90 seconds per problem, two hints, an explanation of the tempting alternative, private retry and optional graded next practice. Extend the graded bank to 208. Preserve due work and cover 26 skills in nine base days. [Subject study](CURRICULUM.md) supports a single concept, chapter, full subject and company navigation. Seven subjects have four 40-question self-study levels with shared concept content. Show the difference between self-study and graded assessment. Keep targeted notes printable.
 
+## Phase 10 scope
+
+[Object-oriented programming](OOP.md) has 160 original public questions and 21 withheld transfers in seven new adaptive skills. Let students work on a single concept, a chapter or one level across all 40 concepts. Give two hints on request during learning. Keep assessments silent until submission. Pin question revisions, explain the timer and blank policy, and show observed accuracy and a specific next exercise. The existing overriding skill and all other earlier work remain available. [Verification](PHASE-10.md).
+
 Pilot criteria below also include future work. Human editorial sign-off and on-device student testing remain open.
 
 ## Pilot acceptance criteria

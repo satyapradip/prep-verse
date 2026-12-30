@@ -1,3 +1,4 @@
+import { oopSkills } from "./content/oopIndex.ts";
 import { expose, selectPublic } from "./coverage.ts";
 import {
   skills,
@@ -35,6 +36,7 @@ export const tracks = {
     "stack",
     "queue",
     "mono",
+    ...oopSkills,
   ],
   TCS: [
     "aptitude",
@@ -63,6 +65,7 @@ export const tracks = {
     "stack",
     "queue",
     "mono",
+    ...oopSkills,
   ],
   Amazon: [
     "dsa",
@@ -91,6 +94,7 @@ export const tracks = {
     "stack",
     "queue",
     "mono",
+    ...oopSkills,
   ],
 } as const satisfies Record<string, readonly Topic[]>;
 export type Track = keyof typeof tracks;
@@ -174,7 +178,8 @@ export function reviewQueue(state: State, now: number) {
 }
 export type Request =
   | { mode: "practice" | "review"; topic: Topic }
-  | { mode: "challenge"; itemId: ItemId };
+  | { mode: "challenge"; itemId: ItemId }
+  | { mode: "focused"; itemId: ItemId };
 export type Opening = {
   id: string;
   itemId: ItemId;
@@ -192,7 +197,7 @@ export function openItem(
 ) {
   let itemId: ItemId;
   let reviewId: string | undefined;
-  if (request.mode === "challenge") {
+  if (request.mode === "challenge" || request.mode === "focused") {
     itemId = request.itemId;
     if (question(itemId).role !== "practice")
       throw Error("Private review item");
@@ -238,7 +243,7 @@ export function grade(
   if (
     !Number.isInteger(choice) ||
     choice < 0 ||
-    choice >= q.choices.length ||
+    choice >= 4 ||
     !state.seen.includes(itemId)
   )
     throw Error("Invalid submission");

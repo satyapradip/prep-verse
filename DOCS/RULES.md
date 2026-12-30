@@ -23,6 +23,9 @@
 - Keep the [three study surfaces](CURRICULUM.md) distinct. Disclose when levels reuse concepts. Only explicitly graded evidence affects XP and independent recovery. Before revealing a mixed solution, remove pattern controls, recommendations and answer-bearing accessible labels from the DOM. Compare concept choices by stable term within the subject, even after the library is parsed again.
 - Check each question against its stated constraints and independent fixtures. Never label original practice as likely, frequently asked or previously used without reliable attributable evidence. Keep self-report, delivery counts, historical records and assessment claims separate.
 
+- A fixed subject form must match its published ordered IDs, revisions, duration and scope. Never increase generic mock limits to admit a form. A hint belongs only in learning mode. Commit both hint steps and restore assistance after interruption. Classify errors by the rule tested. Treat skipped work separately.
+- Verify versioned subject files before starting or resuming. Keep all fetching outside write transactions, validate digests and published scoring positions and allow retry on failure. Never treat a missing explanation as an empty bank or silently replace a pinned item. Keep all build paths reproducible from versioned source and the lockfile.
+
 ## Design and content
 
 - Reuse the shared sage action token on student surfaces. Recheck contrast along gradients, visible keyboard focus, narrow layouts, print and 200% zoom. Keep the archive isolated.

@@ -34,6 +34,10 @@ Run `npm.cmd run build` to generate `out/starter.json` and `out/prepverse-worker
 
 [Typed modules](CONTENT.md) feed the existing static export. Search uses a small in-memory index of skill names and aliases. The full pack grew by 37,166 body bytes with the same 27 files. Keep the existing stack and dependencies. Reassess on-demand subject downloads before the 40-file or 1,300,000-byte limit is reached. [Measurements](PHASE-3.md) use decoded bodies on loopback. Hosting bills depend on real transfer and traffic.
 
+## Phase 10 delivery
+
+Keep Node 24, Next static export, local text, native Web Crypto, Cache Storage and IndexedDB. [Seven immutable files](../public/oop) total 101,289 bytes. Each has LF line endings and a compiled digest. The production app needs a secure context such as localhost or HTTPS for Web Crypto. Offline also requires modern module-capable browsers with Web Locks. The manifest excludes the unused legacy nomodule script and verifies all modern route assets. No third-party loader, interpreter, additional dependency or public hosting. Java checks use a local JDK only during author verification. [Measurements](PHASE-10.md).
+
 ## Phase 9 delivery
 
 The first full export measured 1,326,685 bytes. [Display fonts](../app/display-fonts.css) retain the Latin variable faces of Space Grotesk and Fraunces. DM Sans retains all installed subsets. Other display glyphs use the configured system fallback. Revisit this decision for localisation. [The final export](PHASE-9.md) uses 22 files and 1,241,192 bytes without additional services or packages. Headroom is 58,808 bytes and 18 files. The workspace now loads more curriculum data. Measure route and pack sizes separately before expansion.

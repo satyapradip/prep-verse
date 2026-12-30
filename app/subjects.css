@@ -178,6 +178,83 @@
     padding: 8px 12px;
   }
 }
+.oopSummary {
+  background: var(--light);
+  padding: 20px;
+  border-radius: 16px;
+  margin: 18px 0 26px;
+}
+.oopSummary h3 {
+  margin: 8px 0;
+}
+.oopSummary small {
+  display: block;
+  margin-top: 12px;
+  color: var(--sub);
+}
+.oopLearn {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.oopStart .bookTools {
+  margin-top: 0;
+}
+.oopStart .bookLevels {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+}
+.oopLearn .quiet,
+.oopSummary .cta {
+  max-width: 100%;
+  height: auto;
+  min-height: 46px;
+  padding-block: 12px;
+}
+.oopExample {
+  display: block;
+  background: #edf5ef;
+  padding: 10px 14px;
+  border-radius: 10px;
+  line-height: 1.5;
+  color: #153e2f;
+  white-space: pre-wrap;
+}
+.bookCard .textLink {
+  margin: 10px 20px 0 0;
+}
+.oopBreakdown {
+  margin-block: 20px;
+}
+.oopBreakdown summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: 12px;
+}
+.oopBreakdown dl {
+  display: grid;
+  gap: 10px 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+}
+.oopBreakdown dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+}
+.oopBreakdown dd {
+  margin: 0;
+  flex: none;
+  font-weight: 700;
+}
+.oopBreakdown li {
+  margin-bottom: 6px;
+}
+.mockSpace .nextMock .quiet {
+  margin: 8px 0;
+}
+.mockSpace .report .box {
+  overflow-wrap: anywhere;
+}
 @media print {
   .workspace .bookModes,
   .workspace .subjects > :not(.bookPages),

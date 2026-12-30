@@ -54,6 +54,7 @@ self.addEventListener("fetch", (event) => {
     );
   } else if (
     url.pathname.startsWith("/_next/static/") ||
+    /^\/oop\/[a-z]+-v[1-9]\d*\.txt$/.test(url.pathname) ||
     url.pathname === "/icon.svg"
   ) {
     event.respondWith(

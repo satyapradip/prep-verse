@@ -1,5 +1,6 @@
+import { oopItems } from "./oop.ts";
 import { patterns } from "./content/patterns.ts";
-import {linear} from "./content/linear.ts";
+import { linear } from "./content/linear.ts";
 import { legacy } from "./content/legacy.ts";
 import { feedback } from "./content/feedback.ts";
 import { systems } from "./content/systems.ts";
@@ -36,6 +37,7 @@ const additions = [
   ...deduction,
   ...patterns,
   ...linear,
+  ...oopItems,
 ];
 export type ItemId =
   (typeof legacy)[number]["id"] | (typeof additions)[number]["id"];
@@ -79,10 +81,16 @@ export const challengeIds = [
 ] as const satisfies readonly ItemId[];
 export const editorialStatus = "awaiting independent review";
 
-export function validateContent(bank: readonly Authored[]) {
+export function validateContent(bank: readonly Authored[], indexOnly = false) {
   const ids = new Set<string>(),
     prompts = new Set<string>();
   for (const q of bank) {
+    if (indexOnly && q.difficulty) {
+      if (ids.has(q.id) || q.key < 0 || q.key > 3 || !topics.includes(q.topic))
+        throw Error("Invalid index");
+      ids.add(q.id);
+      continue;
+    }
     const text = [q.prompt, q.hint, q.explanation, ...q.choices];
     if (
       !topics.includes(q.topic) ||
@@ -132,8 +140,8 @@ export function validateContent(bank: readonly Authored[]) {
     if (!bank.some((q) => q.id === id && q.role === "practice"))
       throw Error("Unsafe challenge");
 }
-validateContent([...original, ...additions]);
-validateContent(items);
+validateContent([...original, ...additions], true);
+validateContent(items, true);
 
 export const publicItems = items.filter((q) => q.role === "practice");
 export const isTopic = (id: unknown): id is (typeof topics)[number] =>

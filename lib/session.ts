@@ -18,6 +18,7 @@ export type Session = {
   index: number;
   choice: number | null;
   helped: boolean;
+  secondHint?: boolean;
   results: string[];
   lastAt: number;
   deadline: number | null;
@@ -25,7 +26,7 @@ export type Session = {
 export type Study = { state: State; session: Session | null };
 export type Step =
   | { type: "choose"; choice: number }
-  | { type: "hint" | "submit" | "next" | "resume" };
+  | { type: "hint" | "more" | "submit" | "next" | "resume" };
 const fail = () => {
   throw Error(
     "This saved set is invalid or uses expired content. Discard it to start a new set.",
@@ -124,6 +125,10 @@ export function validateSession(s: Session, state: State) {
       Array.isArray(s.results) &&
       (s.results.length === s.index || s.results.length === s.index + 1),
   );
+  check(
+    s.secondHint === undefined ||
+      (s.secondHint === true && s.helped && !!question(o.itemId).difficulty),
+  );
   const attempts = state.attempts.slice(0, s.results.length).reverse();
   check(
     s.results.every(
@@ -201,6 +206,7 @@ export function advance(
         opening: next.opening,
         choice: null,
         helped: false,
+        secondHint: undefined,
         deadline: deadline(now, s.seconds),
       },
     };
@@ -210,7 +216,10 @@ export function advance(
     check(Number.isInteger(step.choice) && step.choice >= 0 && step.choice < 4);
     session.choice = step.choice;
   } else if (step.type === "hint") session.helped = true;
-  else {
+  else if (step.type === "more") {
+    check(s.helped && !!question(s.opening.itemId).difficulty);
+    session.secondHint = true;
+  } else {
     check(step.type === "submit" && s.choice !== null);
     const scored = grade(
       state,

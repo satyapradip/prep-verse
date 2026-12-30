@@ -47,6 +47,10 @@ The new Prepverse drills use fresh IDs. HackWithInfy Array patterns (`ranges`, e
 
 Practice now links directly to Companies. HackWithInfy Data structures (`structures`, eight minutes optional) uses queues, stacks and monotonic stacks. Amazon Event streams (`events`, nine minutes optional) uses frequency maps, queues, monotonic stacks and stacks. These are editorial combinations for practice. No new employer or recruitment claims were made. Keep the original ten recipes and all company histories. No source dates have been advanced. The Phase 8 upgrade retains the exact Sequence practice round.
 
+## Phase 10 preservation
+
+All twelve [company recipes](../lib/recipes.ts) match the Phase 9 digest. A timed Event streams assessment opened by the earlier build retained its exact plan, answers and deadline through a failed update and offline restarts. [OOP forms](OOP.md) are separate editorial practice. This milestone changes no company source, source date, history or hiring claim.
+
 ## Update procedure
 
 1. Check the original publisher before every drive and at least every 90 days. Record reviewer, date, scope and changes. Keep a local reference and the direct HTTPS link. Replace or withdraw stale claims. Older snapshots need their own supporting records before retention. No scraping, copying or automatic source requests from the app.

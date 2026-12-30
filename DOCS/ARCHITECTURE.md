@@ -6,6 +6,16 @@
 
 **Current implementation.** The [stack decision](STACK.md) powers a unified guest workspace at `/`. The comparison gallery lives at `/designs/` and retains five static concept routes. The offline starter runs locally. Accounts and production hosting remain planned work.
 
+### Phase 10 OOP assessments
+
+[Seven indexed skill files](../lib/content/oopIndex.ts) add 181 questions. [Catalogue](../lib/catalogue.ts) maintains a latest-ID map and a revision map. The new descriptors carry roles, stable keys and difficulty. [Text loading](../lib/oop.ts) groups the requested IDs by skill, deduplicates concurrent loads, verifies bytes against embedded SHA-256 and validates required fields, sizes, alternatives and complete ID coverage. It publishes a skill atomically to a memory map. Only display code needs the bodies. The build and test bootstrap loads every file for full validation. Treat the order of concepts, reserve IDs and option positions as part of the published version. Preserve old descriptors when introducing new revisions.
+
+[Form definitions](../lib/forms.ts) index four subject forms, twenty chapter forms and forty cross-level concept forms. Only valid definitions can exceed the general mock limit. Require a matching duration, ordered revision list, custom preset and no employer recipe. The explicit form identifier lives on profile v4 mocks. A focused single-item session follows the practice contract. An optional second hint requires a saved first hint. Sessions with neither new field remain readable. Attempts still use state v2 and backup format 1.
+
+[The shared hook](../components/useStudy.ts) prepares required files before opening a timed activity or taking over a draft. It rechecks the transaction token and resolves the plan against committed state. The clock begins in the transaction. A delayed start cannot replace a newer profile. The same immutable index grades a previously pinned deadline even if an explanation file is unavailable. A report retry reloads only content. A missing revision or invalid form fails closed. The old release may reject new IDs. Use a compatible forward fix for recovery.
+
+The starter includes all seven files under the existing byte and file limits. For an older controlling worker, the loader can read the active cache through its committed pointer. Check the exact URL and pinned digest, then verify the body. A failed stage never receives that pointer. Only same-origin requests are allowed. Student data remains in IndexedDB. [Cold restarts and timing probes](PHASE-10.md) cover both generations. The current planner rotates three slots over 33 skills, covering all of them in the eleven base days after today’s due checks.
+
 ### Phase 9 recognition and subject study
 
 [Recognition](../components/Recognition.tsx) is a transient mode inside Code lab. A per-entry shuffle visits all 16 scenarios. Each problem independently shuffles correct positions, uses a wall and monotonic countdown and rechecks expiry on interaction. Revealing, finishing or expiring shows decision feedback and a counterexample. Only an explicit next graded action enters the profile transaction. The recognition component excludes the pattern picker and prior suggestions until reveal. Content in a static bundle remains inspectable.

@@ -4,6 +4,9 @@ export type Question = {
   topic: Topic;
   revision: number;
   role: "practice" | "followup";
+  difficulty?: string;
+  objective?: string;
+  secondHint?: string;
   prompt: string;
   code: string;
   choices: readonly string[];

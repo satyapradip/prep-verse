@@ -1,6 +1,6 @@
 # Phase 9 · Choosing an approach and practising by subject
 
-31 December 2026 IST · [Archived brief](PHASE-9-BRIEF.md) · [Subject map](CURRICULUM.md) · [Acceptance](ACCEPTANCE.md) · [Next prompt](NEXT-PROMPT.md)
+31 December 2026 IST · [Archived brief](PHASE-9-BRIEF.md) · [Subject map](CURRICULUM.md) · [Acceptance](ACCEPTANCE.md) · [Next prompt](PHASE-10-BRIEF.md)
 
 ## Local walkthrough
 
@@ -48,4 +48,4 @@ Route sizes are decoded loopback responses. Two local #code navigations reported
 
 Content has technical fixtures, with independent subject review outstanding. The seven-subject library reuses 40 cards per subject across four different exercises. There are 208 graded questions overall. Temporary practice answers and self-ratings disappear on exit and never earn XP. No verified prediction of exam frequency, learner outcome, physical print, native zoom, physical phones, screen readers, cross-engine support or large-bank throughput.
 
-Retry interrupted updates through Offline & backup while online. Preserve the browser profile for drafts. Backup format 1 transfers committed study progress. A corrective rollback must preserve catalogue 9 IDs, old revisions, recipes, profile v3/v4 and pack compatibility. Test on a copy. An earlier unmodified app can reject newer content. Keep previous caches until replacement verification succeeds. Prioritise original OOP assessment forms and delivery measurement in [Phase 10](NEXT-PROMPT.md).
+Retry interrupted updates through Offline & backup while online. Preserve the browser profile for drafts. Backup format 1 transfers committed study progress. A corrective rollback must preserve catalogue 9 IDs, old revisions, recipes, profile v3/v4 and pack compatibility. Test on a copy. An earlier unmodified app can reject newer content. Keep previous caches until replacement verification succeeds. Prioritise original OOP assessment forms and delivery measurement in [Phase 10](PHASE-10-BRIEF.md).

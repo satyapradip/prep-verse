@@ -14,6 +14,10 @@ In [Practice](Library.png), put the recommendation and its reason near the filte
 | Sprint Club | Sprints and shared XP | Try a short challenge. Credit the best result per example. |
 | Agenda | Planner | Choose a target and day. Due reviews take priority in today's set. |
 
+## Assessed subject
+
+[OOP on desktop](OOP-sets.png) and [phone](OOP-sets-phone.png) opens with the graded option selected. Make the self-study alternative explicit. Group topic, chapter, timer, unseen counts and scoring before the primary action. Keep Learn with hints separate. In [the exam](OOP-exam-phone.png) keep focus on the current prompt and use labelled answer controls and a numbered map. Avoid answer cues, explanations and topic hints until submission. [Feedback](OOP-solution.png) distinguishes the selected distractor from the worked answer. Keep [topic notes](OOP-note.png) printable and link to public practice.
+
 ## Subject practice, notes and recognition
 
 Keep the [topic library](Library.png), [subject sets](Study-subjects.png) and company entry together under Practice. Levels explain the task and show the actual count for the selected chapter. Term buttons open a four-part drill. [Subject notes](Study-notes.png) filter within the chosen chapter and hide controls in print. Preserve Quick revision and the original graded recommendation.

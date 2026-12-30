@@ -1,4 +1,5 @@
 "use client";
+import { prepare } from "../lib/oop";
 import { useEffect, useRef, useState } from "react";
 import {
   blank,
@@ -20,6 +21,7 @@ import { resetStudy } from "../lib/storage";
 
 import {
   startMock,
+  preview,
   transition,
   due,
   type Setup,
@@ -90,12 +92,14 @@ export function useStudy() {
     };
   }, []);
 
-  async function write(change: (p: Profile) => Profile) {
+  async function write(change: (p: Profile) => Profile, load?: () => string[]) {
     if (pending.current || stale || status === "loading") return false;
     pending.current = true;
     lock(true);
     tell("");
     try {
+      // Never await network inside IndexedDB. The token guards this preflight.
+      if (load) await prepare(load());
       const next =
         status === "local"
           ? await transaction(profile.token, change)
@@ -114,16 +118,19 @@ export function useStudy() {
   }
   async function beginMock(setup: Setup) {
     if (status !== "local") return;
-    const ok = await write((p) => {
-      if (p.session || (p.mock && !p.mock.submitted))
-        throw Error("Resume or discard your saved set first.");
-      return {
-        ...p,
-        version: 4,
-        rollback: null,
-        ...startMock(p.state, setup, crypto.randomUUID(), Date.now()),
-      };
-    });
+    const ok = await write(
+      (p) => {
+        if (p.session || (p.mock && !p.mock.submitted))
+          throw Error("Resume or discard your saved set first.");
+        return {
+          ...p,
+          version: 4,
+          rollback: null,
+          ...startMock(p.state, setup, crypto.randomUUID(), Date.now()),
+        };
+      },
+      () => preview(state, setup).selected.map((q) => q.id),
+    );
     if (ok) {
       finish(null);
       activate(false);
@@ -132,11 +139,16 @@ export function useStudy() {
   }
   async function mockStep(action: Action) {
     let submitted = false;
-    const ok = await write((p) => {
-      const next = transition(p, action, Date.now());
-      submitted = !!next.mock?.submitted;
-      return { ...p, ...next };
-    });
+    const ok = await write(
+      (p) => {
+        const next = transition(p, action, Date.now());
+        submitted = !!next.mock?.submitted;
+        return { ...p, ...next };
+      },
+      action.type === "resume"
+        ? () => draft?.plan.map((q) => q.id) ?? []
+        : undefined,
+    );
     if (ok)
       displayMock(
         submitted || (action.type !== "leave" && action.type !== "discard"),
@@ -173,22 +185,32 @@ export function useStudy() {
       window.scrollTo(0, 0);
       return;
     }
-    const now = Date.now();
-    const started = await write((p) => {
-      const set = startSet(
-        p.state,
-        title,
-        requests,
-        seconds,
-        crypto.randomUUID(),
-        now,
-      );
-      if (status !== "local" && set.session.opening.kind === "fresh")
-        throw Error(
-          "A fresh check needs working storage. Choose public practice instead.",
+    const started = await write(
+      (p) => {
+        const set = startSet(
+          p.state,
+          title,
+          requests,
+          seconds,
+          crypto.randomUUID(),
+          Date.now(),
         );
-      return { ...p, ...set, rollback: null };
-    });
+        if (status !== "local" && set.session.opening.kind === "fresh")
+          throw Error(
+            "A fresh check needs working storage. Choose public practice instead.",
+          );
+        return { ...p, ...set, rollback: null };
+      },
+      () =>
+        startSet(
+          state,
+          title,
+          requests,
+          seconds,
+          "preview",
+          Date.now(),
+        ).session.plan.map((q) => q.itemId),
+    );
     if (started) {
       finish(null);
       displayMock(false);
@@ -197,10 +219,15 @@ export function useStudy() {
   }
   async function step(action: Step) {
     const now = Date.now();
-    const ok = await write((p) => ({
-      ...p,
-      ...advance(p, action, now, crypto.randomUUID()),
-    }));
+    const ok = await write(
+      (p) => ({
+        ...p,
+        ...advance(p, action, now, crypto.randomUUID()),
+      }),
+      action.type === "resume"
+        ? () => session?.plan.map((q) => q.itemId) ?? []
+        : undefined,
+    );
     if (
       ok &&
       action.type === "next" &&

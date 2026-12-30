@@ -35,11 +35,26 @@ assert.equal(
   pack.size,
   pack.files.reduce((sum, f) => sum + f.size, 0),
 );
-assert.equal(pack.catalog, 9);
+assert.equal(pack.catalog, 10);
 assert.ok(pack.size <= 1300000 && pack.files.length <= 40);
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 assert.equal(pack.version, hash(JSON.stringify(pack.files)).slice(0, 12));
 const urls = new Set(pack.files.map((f) => f.url));
+import { oopSkills, shards } from "../lib/content/oopIndex.ts";
+import { shardPath } from "../lib/oop.ts";
+for (const t of oopSkills)
+  assert.equal(
+    pack.files.find((f) => f.url === shardPath(t))?.hash,
+    shards[t].hash,
+  );
+for (const page of ["/", pages.guide.path, pages.challenge.path]) {
+  const tags =
+    read(page + "index.html").match(/<(?:script|link)\b[^>]+>/gi) ?? [];
+  for (const tag of tags) {
+    const url = tag.match(/(?:href|src)="(\/_next\/static\/[^"]+)"/)?.[1];
+    if (url && !/\bnomodule\b/i.test(tag)) assert.ok(urls.has(url), url);
+  }
+}
 assert.equal(urls.size, pack.files.length);
 for (const path of ["/", pages.guide.path, pages.challenge.path])
   assert.ok(urls.has(path));
@@ -47,7 +62,8 @@ for (const f of pack.files) {
   const path = f.url.split("?")[0];
   assert.ok(
     ["/", pages.guide.path, pages.challenge.path, "/icon.svg"].includes(path) ||
-      path.startsWith("/_next/static/"),
+      path.startsWith("/_next/static/") ||
+      /^\/oop\/[a-z]+-v1\.txt$/.test(path),
   );
   const bytes = readFileSync(
     join("out", path, path.endsWith("/") ? "index.html" : ""),

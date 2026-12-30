@@ -1,11 +1,18 @@
 # Project memory
 
+## 31 December 2026 · Phase 10
+
+- [OOP](OOP.md) is the first subject with four independent graded forms of 40. #sets opens OOP with full, chapter or topic scope, optional timer and a separate Learn with hints section. #notes opens searchable notes. Preserve the seven earlier self-study books and 280 original cards.
+- [Current bank](PHASE-10.md) has 389 active questions, 290 public and 99 reserved, across 33 skills in 12 subjects. The seven added OOP skills each have three delayed checks. Retain 12 recipes, every prior question and earlier drafts. Planner days 2–12 cover all skills.
+- The verified catalogue 10 pack is 1,256,177 bytes across 28 files. OOP delivery uses versioned skill files and a synchronous grading index. Preserve LF and pinned digests. Old-worker recovery reads the committed cache directly. Profile v4, state v2 and backup format 1 continue. Earlier releases may reject new question IDs.
+- Independent editorial review, C++20 compiler verification, physical devices and student outcomes remain open. No deployment or indexing. [Phase 11](NEXT-PROMPT.md) proposes DBMS with SQL and evidence-based delivery partitioning.
+
 ## 31 December 2026 · Phase 9
 
 - The owner wants topic, subject and company practice, four difficulty levels with 40 questions per whole subject, compact searchable notes covering every supplied heading, and a distinct reasoning lab. Preserve the seven-subject outline in [the curriculum contract](CURRICULUM.md). Prioritise assessment relevance and explain evidence limits. Never promise that questions will appear.
 - [Phase 9](PHASE-9.md) has 208 graded items, 130 public and 78 reserved, 26 skills, 12 subjects and 12 company mock definitions. Preserve the first 184 prompts, ten original recipes and all pinned revisions. Days 2–10 of the forecast cover every skill.
 - /#sets and /#notes share 280 concise concept cards across 45 chapters. Four 40-question modes per subject reuse the same concepts. Topic drills, sets, recognition and spoken rehearsals are temporary self-study. Count only graded attempts for XP and Review. /#code has eight traces, eight interviews and 16 unlabelled situations.
-- Pack catalogue 9 is 22 files, 1,241,192 bytes. Keep the original font weights and local assets. No profile or backup schema change. Phase 8 Sequence practice recovered across a failed update. Public deployment remains unauthorised. [Phase 10](NEXT-PROMPT.md) proposes distinct assessment sets for OOP first.
+- Pack catalogue 9 is 22 files, 1,241,192 bytes. Keep the original font weights and local assets. No profile or backup schema change. Phase 8 Sequence practice recovered across a failed update. Public deployment remains unauthorised. [Phase 10](PHASE-10-BRIEF.md) proposes distinct assessment sets for OOP first.
 
 ## 30 December 2026 · Phase 8
 

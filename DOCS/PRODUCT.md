@@ -6,13 +6,19 @@
 
 Start in Sprints and open Placement challenge 01. Try explaining the first step aloud before choosing a hint. After submission, read the explanation and return time. Finish the three questions. The result shows three marks and independent solves. The optional invitation always reopens the same set. To work on a weakness, open Review on the original browser. Early practice uses public examples. After 24 hours select Retry. Leaving an opened check consumes one of the three available examples. Once exhausted, repeats are still useful for rehearsal.
 
-[Practice](Library.png) covers 26 skills across 12 subjects. Try “CN” for TCP byte streams, “OOPS” for method overriding or “apti” for the four aptitude skills. Read the reason for your choice, open the other explanations and try explaining the same skill in Recall. Each skill has a short printable note.
+[Practice](Library.png) covers 33 skills across 12 subjects. Try “CN” for TCP byte streams, “OOPS” for method overriding or “apti” for the four aptitude skills. Read the reason for your choice, open the other explanations and try explaining the same skill in Recall. Each skill has a short printable note.
 
 After a miss, hint or timeout, [last-minute practice](Last-minute.png) appears in Practice and Notes. It takes up to three unresolved skills, prioritising incorrect answers and then older attempts. A successful warm-up leaves the delayed check in Review. Another miss, hint or timeout starts a new 24-hour interval.
 
 Choose **Resume later** during a set or close the tab after saving. Reopen in the same browser and choose **Resume set**. Timers keep running. **Exit set** ends the round. **Discard set** removes the checkpoint after confirmation and keeps submitted answers and question exposures.
 
 Before travelling, open **Offline & backup** from the workspace footer, download the starter and check readiness. Before switching devices, export a private file. Import it on the new device, check the target and totals, then confirm. [Phase 2 evidence](PHASE-2.md) covers these flows. The journey and curriculum below describe the larger product.
+
+## Practise OOP under pressure
+
+In [Subject sets](http://127.0.0.1:4382/#sets) choose OOP. Start with Learn with hints to reason through one question at your own pace, in 60 seconds or in 90 seconds. On a graded assessment choose a concept for a four-question progression, choose a chapter at one level, or keep the full 40-question form. The optional total timer allows approximately 90 seconds per question, rounded up to whole minutes for the set. Unanswered questions earn zero and do not diagnose a weakness.
+
+[Your private report](OOP-report.png) separates answers from blanks. Expand the topic table or a solution to check the reasoning. Try an alternate question on the selected concept, then use Planner and Review for actual follow-up work. Only a fresh delayed independent answer can clear a pending skill. Four-way self-study still works for all seven books without changing history.
 
 ## Practise with or without a topic label
 
