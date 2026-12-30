@@ -67,7 +67,7 @@ export type Mock = {
 };
 export const mockName = (mock: Mock) =>
   mock.form
-    ? "OOP · " + form(mock.form)!.name
+    ? form(mock.form)!.book + " · " + form(mock.form)!.name
     : mock.recipe
       ? recipes[mock.recipe].name + " · Prepverse original"
       : presets[mock.preset].name;
@@ -105,7 +105,7 @@ function validSetup(s: Setup) {
       s.count === goal.count &&
       Array.isArray(s.subjects) &&
       s.subjects.length === 1 &&
-      s.subjects[0] === "OOP"
+      s.subjects[0] === goal.subjects[0]
     );
   }
   if (s.preset === "diagnostic")

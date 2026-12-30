@@ -1,5 +1,5 @@
 import {
-  shards,
+  shards as oopShards,
   oopSkills,
   positions,
   transferPositions,
@@ -7,31 +7,39 @@ import {
 } from "./content/oopIndex.ts";
 import type { Authored } from "./content/author.ts";
 
+import {
+  dbShards,
+  dbSkills,
+  dbPositions,
+  dbTransfers,
+  type DbSkill,
+} from "./content/dbIndex.ts";
+type Skill = OopSkill | DbSkill;
+export const shards = { ...oopShards, ...dbShards };
+export const indexedSkills: Skill[] = [...oopSkills, ...dbSkills];
 export const levels = ["Beginner", "Intermediate", "Advanced", "Pro"] as const;
 export const codes = "biap";
 type Body = Pick<
   Authored,
   "prompt" | "code" | "hint" | "explanation" | "choices" | "reasons"
 > & { objective: string; secondHint: string };
-export type OopId = `${OopSkill}.${string}`;
-export const concepts = oopSkills.flatMap((topic) =>
-  shards[topic].concepts.map((slug) => ({ slug, topic })),
-);
-const loaded = new Map<OopSkill, Map<string, Body>>();
-function requireBody(topic: OopSkill, id: string) {
+type IndexedId = `${Skill}.${string}`;
+const list = (skills: Skill[]) =>
+  skills.flatMap((topic) =>
+    shards[topic].concepts.map((slug) => ({ slug, topic })),
+  );
+export const concepts = list(oopSkills),
+  dbConcepts = list(dbSkills);
+const loaded = new Map<Skill, Map<string, Body>>();
+function requireBody(topic: Skill, id: string) {
   const found = loaded.get(topic)?.get(id);
   if (!found) throw Error("Question text unavailable. Reconnect and retry.");
   return found;
 }
 // The grading index stays available without fetching any learner-facing text.
 // The published rotation is part of revision 1, including the order of distractors.
-function indexed(
-  topic: OopSkill,
-  slug: string,
-  letter: string,
-  level?: number,
-) {
-  const id: OopId = `${topic}.${slug}`;
+function indexed(topic: Skill, slug: string, letter: string, level?: number) {
+  const id: IndexedId = `${topic}.${slug}`;
   const body = () => requireBody(topic, id);
   return {
     id,
@@ -66,30 +74,60 @@ function indexed(
     },
   } satisfies Authored;
 }
-export const oopItems = [
-  ...levels.flatMap((_, level) =>
-    concepts.map(({ slug, topic }, i) =>
-      indexed(topic, slug + "-" + codes[level], positions[level][i], level),
+function bank(skills: Skill[], positions: string[], transferPositions: string) {
+  const concepts = list(skills);
+  return [
+    ...levels.flatMap((_, level) =>
+      concepts.map(({ slug, topic }, i) =>
+        indexed(topic, slug + "-" + codes[level], positions[level][i], level),
+      ),
     ),
-  ),
-  ...oopSkills.flatMap((topic, i) =>
-    shards[topic].reviews.map((slug, j) =>
-      indexed(topic, slug, transferPositions[3 * i + j]),
+    ...skills.flatMap((topic, i) =>
+      shards[topic].reviews.map((slug, j) =>
+        indexed(topic, slug, transferPositions[3 * i + j]),
+      ),
     ),
-  ),
-];
+  ];
+}
+export const oopItems = bank(oopSkills, positions, transferPositions);
+export const dbItems = bank(dbSkills, dbPositions, dbTransfers);
 const bySkill = new Map(
-  oopSkills.map((t) => [t, new Map<string, (typeof oopItems)[number]>()]),
+  indexedSkills.map((t) => [t, new Map<string, (typeof oopItems)[number]>()]),
 );
-for (const q of oopItems) bySkill.get(q.topic)!.set(q.id, q);
-export const shardPath = (t: OopSkill) => "/oop/" + t + "-v1.txt";
+for (const q of [...oopItems, ...dbItems]) bySkill.get(q.topic)!.set(q.id, q);
+export const shardPath = (t: Skill) =>
+  (Object.hasOwn(dbShards, t) ? "/dbms/" : "/oop/") + t + "-v1.txt";
+export const packedPath = (t: Skill) => shardPath(t).replace(".txt", ".bin");
+export async function unpack(t: Skill, bytes: ArrayBuffer) {
+  check(bytes.byteLength <= 64000);
+  const stream = new Blob([bytes])
+    .stream()
+    .pipeThrough(new DecompressionStream("gzip"))
+    .getReader();
+  const raw = new Uint8Array(64000);
+  let n = 0;
+  try {
+    while (true) {
+      const { value, done } = await stream.read();
+      if (done) break;
+      check(n + value.length <= raw.length);
+      raw.set(value, n);
+      n += value.length;
+    }
+  } finally {
+    await stream.cancel();
+  }
+  const result = raw.buffer.slice(0, n);
+  await verifyDigest(t, result);
+  return result;
+}
 function check(ok: unknown): asserts ok {
   if (!ok)
     throw Error(
       "Incompatible question file. Reconnect and update your offline pack.",
     );
 }
-export async function acceptShard(t: OopSkill, bytes: ArrayBuffer) {
+async function verifyDigest(t: Skill, bytes: ArrayBuffer) {
   check(bytes.byteLength <= 64000);
   const hash = await crypto.subtle.digest("SHA-256", bytes);
   check(
@@ -97,6 +135,9 @@ export async function acceptShard(t: OopSkill, bytes: ArrayBuffer) {
       b.toString(16).padStart(2, "0"),
     ).join("") === shards[t].hash,
   );
+}
+export async function acceptShard(t: Skill, bytes: ArrayBuffer) {
+  await verifyDigest(t, bytes);
   const incoming = new Map<string, Body>(),
     expected = bySkill.get(t)!;
   for (const line of new TextDecoder("utf-8", { fatal: true })
@@ -148,10 +189,10 @@ export async function acceptShard(t: OopSkill, bytes: ArrayBuffer) {
   check(incoming.size === expected.size);
   loaded.set(t, incoming);
 }
-const inFlight = new Map<OopSkill, Promise<void>>();
+const inFlight = new Map<Skill, Promise<void>>();
 // An old worker may still control a restored tab. Read only the committed
 // pack, never a partially staged cache. acceptShard verifies the body again.
-async function installedShard(t: OopSkill) {
+async function installedShard(t: Skill) {
   if (!("caches" in globalThis)) return;
   const pointer = await caches.match("/starter.json", {
     cacheName: "prepverse-index",
@@ -164,40 +205,37 @@ async function installedShard(t: OopSkill) {
     !Array.isArray(meta.files)
   )
     return;
-  const path = shardPath(t);
-  if (
-    meta.files.some(
-      (f: { url?: string; hash?: string }) =>
-        f?.url === path && f.hash === shards[t].hash,
-    )
-  )
-    return caches.match(path, { cacheName: meta.cache });
+  const path = packedPath(t);
+  if (!meta.files.some((f: { url?: string }) => f?.url === path)) return;
+  const response = await caches.match(path, { cacheName: meta.cache });
+  if (response?.ok)
+    await acceptShard(t, await unpack(t, await response.arrayBuffer()));
 }
-async function fetchSkill(t: OopSkill) {
+async function fetchSkill(t: Skill) {
   try {
-    const res =
-      (await installedShard(t).catch(() => undefined)) ??
-      (await fetch(shardPath(t), {
-        credentials: "omit",
-        redirect: "error",
-        mode: "same-origin",
-        referrerPolicy: "no-referrer",
-        signal: AbortSignal.timeout(15000),
-      }));
+    await installedShard(t).catch(() => undefined);
+    if (loaded.has(t)) return;
+    const res = await fetch(shardPath(t), {
+      credentials: "omit",
+      redirect: "error",
+      mode: "same-origin",
+      referrerPolicy: "no-referrer",
+      signal: AbortSignal.timeout(15000),
+    });
     check(res.ok && Number(res.headers.get("Content-Length")) <= 64000);
     await acceptShard(t, await res.arrayBuffer());
   } catch {
     throw Error(
-      "Could not verify OOP questions. Reconnect or update Offline & backup, then retry. Saved progress is unchanged.",
+      `Could not verify ${Object.hasOwn(dbShards, t) ? "DBMS" : "OOP"} questions. Reconnect or update Offline & backup, then retry. Saved progress is unchanged.`,
     );
   } finally {
     inFlight.delete(t);
   }
 }
 export function missing(ids: readonly string[]) {
-  const needed = new Set<OopSkill>();
+  const needed = new Set<Skill>();
   for (const id of ids) {
-    const t = id.split(".")[0] as OopSkill;
+    const t = id.split(".")[0] as Skill;
     if (bySkill.has(t) && !loaded.has(t)) needed.add(t);
   }
   return [...needed];

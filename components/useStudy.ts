@@ -1,5 +1,5 @@
 "use client";
-import { prepare } from "../lib/oop";
+import { prepare } from "../lib/subjectBank";
 import { useEffect, useRef, useState } from "react";
 import {
   blank,

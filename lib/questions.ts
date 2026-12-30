@@ -14,6 +14,12 @@ import {
   ListTree,
 } from "lucide-react";
 const icons = {
+  models: Network,
+  relational: Boxes,
+  queries: Database,
+  normal: Layers3,
+  transactions: DatabaseZap,
+  storage: ListTree,
   objects: Boxes,
   boundary: Braces,
   hierarchy: ListTree,

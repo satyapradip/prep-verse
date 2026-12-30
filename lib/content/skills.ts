@@ -1,3 +1,4 @@
+import { dbSkills } from "./dbIndex.ts";
 import { oopSkills } from "./oopIndex.ts";
 export const subjects = {
   SQL: ["structured query language"],
@@ -42,9 +43,64 @@ export const topics = [
   "queue",
   "mono",
   ...oopSkills,
+  ...dbSkills,
 ] as const;
 export type Topic = (typeof topics)[number];
 export const skills = {
+  models: {
+    id: "models",
+    name: "Data modelling",
+    subject: "DBMS",
+    rule: "Start with the facts and their cardinalities. Keep user views separate from logical definitions and physical layout.",
+    say: "Where does a score specific to one student and exam belong?",
+    answer:
+      "On the association between the two. Neither endpoint alone selects the score.",
+  },
+  relational: {
+    id: "relational",
+    name: "Keys and relational reasoning",
+    subject: "DBMS",
+    rule: "Chase dependencies until the closure stops growing. A candidate key determines everything and loses that power on any deletion.",
+    say: "Why can a superkey have redundant fields?",
+    answer:
+      "Additional attributes preserve uniqueness. Only a minimal superkey qualifies as a candidate.",
+  },
+  queries: {
+    id: "queries",
+    name: "SQL operations",
+    subject: "DBMS",
+    rule: "Build matched pairs first, then apply WHERE, grouping and HAVING. Track nulls separately from zero and duplicates separately from distinct values.",
+    say: "What is the danger of a filter on a nullable side of a left join?",
+    answer:
+      "A null-rejecting WHERE test removes padded rows. Restrict matches in ON when the left side must survive.",
+  },
+  normal: {
+    id: "normal",
+    name: "Normal forms",
+    subject: "DBMS",
+    rule: "Write the candidate keys before testing dependencies. Check proper subsets for 2NF, non-key determinants for 3NF and BCNF, and independent repeating sets for 4NF.",
+    say: "What is a lossless decomposition?",
+    answer:
+      "Joining the projections reconstructs exactly the original tuples for every legal instance.",
+  },
+  transactions: {
+    id: "transactions",
+    name: "Concurrency and recovery",
+    subject: "DBMS",
+    rule: "For serializability draw earlier-to-later conflict edges. For deadlock draw waiter-to-holder edges. The two graphs answer different questions.",
+    say: "Why must recovery information be logged before flushing a changed page?",
+    answer:
+      "A crash can leave that page on disk. The durable log must already explain how to recover it.",
+  },
+  storage: {
+    id: "storage",
+    name: "Indexes and data stores",
+    subject: "DBMS",
+    rule: "Choose an access path from the query. Ordered keys support ranges, hashing targets equality, and the cost of fetching base rows still matters.",
+    say: "Why do linked leaves help a range query?",
+    answer:
+      "Descend once to the lower bound and follow leaves in order until the upper bound.",
+  },
   objects: {
     id: "objects",
     name: "Objects and lifetime",
@@ -349,6 +405,13 @@ export const skills = {
   };
 };
 export const goals: Record<Topic, string> = {
+  models: "Choose a consistent model and preserve its contracts.",
+  relational: "Test identifiers, references and set expressions.",
+  queries: "Trace rows through joins, grouping and database routines.",
+  normal:
+    "Decompose relations without losing facts or introducing spurious tuples.",
+  transactions: "Trace ACID guarantees, isolation, ordering and recovery.",
+  storage: "Estimate page costs and select a model for the workload.",
   objects: "Track construction, identity, state and cleanup.",
   boundary: "Protect invariants and expose a minimal contract.",
   hierarchy: "Trace base construction and member lookup.",
@@ -384,6 +447,17 @@ export const goals: Record<Topic, string> = {
   mutable: "Trace shared objects through mutations and copies.",
 };
 export const keywords: Record<Topic, string> = {
+  models:
+    "file system schema architecture independence er eer diagrams weak entity",
+  relational: "superkey candidate primary foreign algebra calculus constraints",
+  queries:
+    "sql ddl dml dcl tcl inner outer self cross join subquery trigger procedure view null aggregate group by",
+  normal:
+    "database design normalization normalisation functional dependency 1nf 2nf 3nf bcnf 4nf denormalization",
+  transactions:
+    "acid isolation locking timestamp ordering serializability deadlock wal transactions states",
+  storage:
+    "b-tree b+ tree hash index file organisation document key value columnar wide column graph nosql",
   objects: "class object constructor destructor identity method instance field",
   boundary:
     "access modifiers abstract interface getter setter encapsulation abstraction",

@@ -1,15 +1,17 @@
 import { useState } from "react";
-import { levels } from "../lib/oop";
+import { levels } from "../lib/subjectBank";
 import { form, formId, formSetup, drillId } from "../lib/forms";
 import { preview } from "../lib/mock";
 import type { StudyControls } from "./useStudy";
 import type { Card } from "../lib/content/books";
 
-export function OopPractice({
+export function SubjectPractice({
+  book,
   study,
   all,
   group,
 }: {
+  book: import("../lib/forms").GradedBook;
   study: StudyControls;
   all: Card[];
   group: string;
@@ -19,13 +21,13 @@ export function OopPractice({
   const [timed, time] = useState(false);
   const [topic, pick] = useState(-1);
   const list = all.filter((c) => !group || c.group === group);
-  const id = topic < 0 ? formId(level, group) : drillId(topic);
+  const id = topic < 0 ? formId(level, group, book) : drillId(topic, book);
   const setup = formSetup(id, timed);
   const plan = preview(study.state, setup);
   const [learn, learnTopic] = useState(all.indexOf(list[0]));
   const [depth, learnLevel] = useState(0);
   const current = all[learn];
-  const exercise = form(drillId(all.indexOf(current)))!.items[depth];
+  const exercise = form(drillId(all.indexOf(current), book))!.items[depth];
   const blocked = study.busy || study.stale || !!study.session;
   return (
     <section className="oopStart">
@@ -64,7 +66,7 @@ export function OopPractice({
       {topic < 0 ? (
         <div className="bookLevels">
           {levels.map((l, i) => {
-            const slots = form(formId(i, group))!.items;
+            const slots = form(formId(i, group, book))!.items;
             return (
               <button
                 key={l}
@@ -100,7 +102,7 @@ export function OopPractice({
         <p role="status">Preparing questions and saving your place…</p>
       )}
       <div className="oopSummary">
-        <span className="eyebrow">OOP · Original assessment</span>
+        <span className="eyebrow">{book} · Original assessment</span>
         <h3 aria-live="polite">
           {setup.count} questions · {timed ? setup.minutes + " min" : "Untimed"}{" "}
           · {plan.repeats} previously seen
@@ -181,7 +183,7 @@ export function OopPractice({
           disabled={blocked}
           onClick={() =>
             study.begin(
-              "OOP · " + current.term,
+              book + " · " + current.term,
               [{ mode: "focused", itemId: exercise.id }],
               pace,
             )

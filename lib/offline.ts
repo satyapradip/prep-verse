@@ -1,5 +1,4 @@
-import { shards, oopSkills } from "./content/oopIndex.ts";
-import { shardPath } from "./oop.ts";
+import { indexedSkills, packedPath, unpack } from "./subjectBank.ts";
 type Asset = { url: string; size: number; hash: string };
 export type Pack = {
   version: string;
@@ -35,7 +34,8 @@ function validate(pack: Pack) {
         pack.catalog === 7 ||
         pack.catalog === 8 ||
         pack.catalog === 9 ||
-        pack.catalog === 10) &&
+        pack.catalog === 10 ||
+        pack.catalog === 11) &&
       pack.files.length <= 40 &&
       pack.size <= 1300000,
   );
@@ -48,6 +48,7 @@ function validate(pack: Pack) {
     );
     check(
       pages.includes(f.url) ||
+        indexedSkills.some((t) => packedPath(t) === f.url) ||
         /^\/oop\/[a-z]+-v[1-9]\d*\.txt$/.test(f.url) ||
         /^\/_next\/static\/(chunks|media)\/[\w.-]+\.(js|css|woff2)$/.test(
           f.url,
@@ -77,6 +78,7 @@ export function supported() {
     isSecureContext &&
     "serviceWorker" in navigator &&
     "caches" in window &&
+    "DecompressionStream" in window &&
     !!navigator.locks
   );
 }
@@ -87,15 +89,16 @@ export async function available(): Promise<Pack> {
   });
   check(response.ok);
   const pack = validate(await response.json());
+  requireCurrent(pack);
+  return pack;
+}
+function requireCurrent(pack: Pack) {
   check(
-    pack.catalog === 10 &&
-      oopSkills.every((t) =>
-        pack.files.some(
-          (f) => f.url === shardPath(t) && f.hash === shards[t].hash,
-        ),
+    pack.catalog === 11 &&
+      indexedSkills.every((t) =>
+        pack.files.some((f) => f.url === packedPath(t)),
       ),
   );
-  return pack;
 }
 async function verify(response: Response | undefined, f: Asset) {
   check(response?.ok);
@@ -107,6 +110,8 @@ async function verify(response: Response | undefined, f: Asset) {
       .map((n) => n.toString(16).padStart(2, "0"))
       .join("") === f.hash,
   );
+  const t = indexedSkills.find((t) => packedPath(t) === f.url);
+  if (t) await unpack(t, bytes);
 }
 async function verifyCache({ cache, files }: Installed) {
   check(typeof cache === "string" && cache.startsWith(prefix));
@@ -118,6 +123,7 @@ export async function installed(): Promise<Installed | null> {
   if (!meta) return null;
   const pack: Installed = await meta.json();
   validate(pack);
+  if (pack.catalog === 11) requireCurrent(pack);
   await verifyCache(pack);
   const reg = await navigator.serviceWorker.getRegistration("/");
   check(reg?.active?.scriptURL === location.origin + worker);
@@ -129,7 +135,7 @@ async function cleanup(keep?: string) {
 }
 export async function download(pack: Pack, progress: (n: number) => void) {
   check(supported());
-  validate(pack);
+  requireCurrent(validate(pack));
   return navigator.locks.request(index, async () => {
     const cache = prefix + pack.version + "-" + crypto.randomUUID();
     const stage = await caches.open(cache);

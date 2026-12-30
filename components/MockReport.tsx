@@ -13,11 +13,17 @@ import { diagnosticTarget } from "../lib/diagnostic";
 import type { State } from "../lib/practice";
 import { clock } from "./MockRound";
 
-import { missing, prepare } from "../lib/oop";
-import { conceptFor, nextOnConcept, formAnalysis } from "../lib/forms";
+import { missing, prepare } from "../lib/subjectBank";
+import {
+  form,
+  subjectFor,
+  conceptFor,
+  nextOnConcept,
+  formAnalysis,
+} from "../lib/forms";
 import { cards } from "../lib/content/books";
 import type { ItemId } from "../lib/catalogue";
-const notes = cards("OOP");
+
 type Props = {
   mock: Mock;
   back: () => void;
@@ -89,6 +95,8 @@ function Results({ mock, back, practice, disabled, state, revision }: Props) {
     ) ??
     r.rows.find(({ slot }) => slot.choice === null) ??
     r.rows[0];
+  const book = form(mock.form)?.book;
+  const notes = cards(book ?? "OOP");
   const follow = mock.form
     ? nextOnConcept(focusRow.q.id, state.seen)
     : undefined;
@@ -100,7 +108,7 @@ function Results({ mock, back, practice, disabled, state, revision }: Props) {
         <button className="row" onClick={back}>
           <ArrowLeft size={17} />
           {mock.form
-            ? "Back to OOP"
+            ? "Back to " + book
             : mock.recipe
               ? "Back to Companies"
               : "Back to Sprints"}
@@ -241,7 +249,7 @@ function Results({ mock, back, practice, disabled, state, revision }: Props) {
               <span>
                 {i + 1}.{" "}
                 {conceptFor(q.id) !== undefined
-                  ? notes[conceptFor(q.id)!].term
+                  ? cards(subjectFor(q.id)!)[conceptFor(q.id)!].term
                   : skills[q.topic].name}{" "}
                 {slot.flagged && <Flag size={15} aria-label="Flagged" />}
                 {slot.repeat ? " · Repeat" : ""}

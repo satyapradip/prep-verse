@@ -16,6 +16,8 @@ In [Practice](Library.png), put the recommendation and its reason near the filte
 
 ## Assessed subject
 
+[DBMS selection](DBMS-sets.png) uses the same graded controls on [phones](DBMS-sets-phone.png). Keep table data and the dialect beside the [SQL example](DBMS-sql.png). Present SQL as text. Separate the graded objective from the [solution](DBMS-solution.png) until submission. Error labels describe the tested decision. A [direct note link](DBMS-note.png) starts public practice.
+
 [OOP on desktop](OOP-sets.png) and [phone](OOP-sets-phone.png) opens with the graded option selected. Make the self-study alternative explicit. Group topic, chapter, timer, unseen counts and scoring before the primary action. Keep Learn with hints separate. In [the exam](OOP-exam-phone.png) keep focus on the current prompt and use labelled answer controls and a numbered map. Avoid answer cues, explanations and topic hints until submission. [Feedback](OOP-solution.png) distinguishes the selected distractor from the worked answer. Keep [topic notes](OOP-note.png) printable and link to public practice.
 
 ## Subject practice, notes and recognition

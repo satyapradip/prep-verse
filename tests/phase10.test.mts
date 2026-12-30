@@ -9,7 +9,8 @@ import {
   validateContent,
   type ItemId,
 } from "../lib/catalogue.ts";
-import { concepts, levels, oopItems, acceptShard } from "../lib/oop.ts";
+import { concepts, levels, oopItems, acceptShard } from "../lib/subjectBank.ts";
+import { dbSkills } from "../lib/content/dbIndex.ts";
 import { oopSkills } from "../lib/content/oopIndex.ts";
 import { oopNotes } from "../lib/content/oopNotes.ts";
 import {
@@ -70,8 +71,8 @@ test("Phase 9 items, cards and full recipe set remain byte-equivalent", () => {
   );
   assert.equal(question("os.order", 1).revision, 1);
   assert.deepEqual(matchingTopics("solid", "OOP"), ["solid"]);
-  assert.equal(items.length, 389);
-  assert.equal(publicItems.length, 290);
+  assert.equal(items.length, 567);
+  assert.equal(publicItems.length, 450);
   validateContent(items);
 });
 test("four fixed forms cover all cards once each and every focused plan is public", () => {
@@ -291,10 +292,10 @@ test("OOP timeout never grades a late change or mistakes a blank for weak eviden
   assert.equal(end.state.seen.length, 40);
 });
 test("both hints survive interruption, no public recovery, independent delayed transfers only", () => {
-  for (const topic of oopSkills) {
+  for (const topic of [...oopSkills, ...dbSkills]) {
     const s = startSet(
       initial,
-      "OOP",
+      "Subject practice",
       [{ mode: "practice", topic }],
       60,
       "begin",

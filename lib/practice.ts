@@ -1,3 +1,4 @@
+import { dbSkills } from "./content/dbIndex.ts";
 import { oopSkills } from "./content/oopIndex.ts";
 import { expose, selectPublic } from "./coverage.ts";
 import {
@@ -37,6 +38,7 @@ export const tracks = {
     "queue",
     "mono",
     ...oopSkills,
+    ...dbSkills,
   ],
   TCS: [
     "aptitude",
@@ -66,6 +68,7 @@ export const tracks = {
     "queue",
     "mono",
     ...oopSkills,
+    ...dbSkills,
   ],
   Amazon: [
     "dsa",
@@ -95,6 +98,7 @@ export const tracks = {
     "queue",
     "mono",
     ...oopSkills,
+    ...dbSkills,
   ],
 } as const satisfies Record<string, readonly Topic[]>;
 export type Track = keyof typeof tracks;

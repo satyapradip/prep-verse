@@ -1,3 +1,4 @@
+import { form } from "./forms.ts";
 import { areas, debrief, type Mock } from "./mock.ts";
 import { skills, topics, type Topic } from "./catalogue.ts";
 import { recommend } from "./discovery.ts";
@@ -93,9 +94,15 @@ export function revisionPlan(state: State, now: number, mock: Mock | null) {
     const r = debrief(mock);
     for (const row of r.rows)
       if (row.slot.choice === null)
-        add(row.q.topic, row.outcome + " in OOP · Try untimed");
+        add(
+          row.q.topic,
+          row.outcome + " in " + form(mock.form)!.book + " · Try untimed",
+        );
     if (r.correct === r.rows.length)
-      add(r.target, "OOP · Explain a solution from memory");
+      add(
+        r.target,
+        form(mock.form)!.book + " · Explain a solution from memory",
+      );
   }
   if (mock?.submitted && mock.preset === "diagnostic") {
     const report = debrief(mock);

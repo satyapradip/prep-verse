@@ -7,31 +7,35 @@ const { createServer } = require("node:http");
 const assert = require("node:assert/strict");
 const pack = JSON.parse(readFileSync("out/starter.json"));
 const phase3 = process.argv.includes("--phase3");
+const phase10 = process.argv.includes("--phase10");
 const phase9 = process.argv.includes("--phase9");
 const phase8 = process.argv.includes("--phase8");
 const phase7 = process.argv.includes("--phase7");
 const phase6 = process.argv.includes("--phase6");
 const phase5 = process.argv.includes("--phase5");
 const phase4 = process.argv.includes("--phase4");
-const pinnedUpgrade = phase9 || phase8 || phase7 || phase4 || phase5 || phase6;
+const pinnedUpgrade =
+  phase10 || phase9 || phase8 || phase7 || phase4 || phase5 || phase6;
 const upgrade = pinnedUpgrade || phase3 || process.argv.includes("--upgrade");
-let dir = phase9
-  ? "output/phase9-baseline"
-  : phase8
-    ? "output/phase8-baseline"
-    : phase7
-      ? "output/phase7-baseline"
-      : phase6
-        ? "output/phase6-baseline"
-        : phase5
-          ? "output/phase5-baseline"
-          : phase4
-            ? "output/phase4-baseline"
-            : phase3
-              ? "output/phase3-baseline"
-              : upgrade
-                ? "output/phase2-baseline"
-                : "out";
+let dir = phase10
+  ? "output/phase10-baseline"
+  : phase9
+    ? "output/phase9-baseline"
+    : phase8
+      ? "output/phase8-baseline"
+      : phase7
+        ? "output/phase7-baseline"
+        : phase6
+          ? "output/phase6-baseline"
+          : phase5
+            ? "output/phase5-baseline"
+            : phase4
+              ? "output/phase4-baseline"
+              : phase3
+                ? "output/phase3-baseline"
+                : upgrade
+                  ? "output/phase2-baseline"
+                  : "out";
 const baseline = JSON.parse(readFileSync(dir + "/starter.json"));
 const files = new Set([
   ...baseline.files.map((f) => f.url.split("?")[0]),
@@ -50,6 +54,7 @@ const server = createServer((req, res) => {
   }
   const file = path.endsWith("/") ? path + "index.html" : path;
   const mime = {
+    bin: "application/octet-stream",
     txt: "text/plain",
     js: "text/javascript",
     html: "text/html",
@@ -62,7 +67,12 @@ const server = createServer((req, res) => {
   res.setHeader("Cache-Control", "no-store");
   res.end(
     corrupt &&
-      path === (phase9 ? "/oop/solid-v1.txt" : "/challenge/placement-01/")
+      path ===
+        (phase10
+          ? "/dbms/queries-v1.bin"
+          : phase9
+            ? "/oop/solid-v1.bin"
+            : "/challenge/placement-01/")
       ? "bad update"
       : readFileSync(dir + file),
   );
@@ -141,7 +151,13 @@ async function run() {
   const readMock = async (page) => (await readProfile(page)).mock;
   let pinned;
   const startMock = async (page) => {
-    if (phase8 || phase9) {
+    if (phase10) {
+      await click(page, "Practice");
+      await click(page, "Subject sets");
+      await page.locator(".bookLevels button").nth(2).click();
+      await page.getByLabel("Assessment timer").selectOption("timed");
+      await click(page, "Start Advanced assessment →");
+    } else if (phase8 || phase9) {
       await click(page, "Companies");
       await page.locator(".pathCard").filter({ hasText: "Amazon" }).click();
       await page
@@ -187,13 +203,15 @@ async function run() {
     await click(page, "Next");
     await page
       .getByText(
-        phase9 || phase8
-          ? "Question 2 of 4"
-          : phase7
-            ? "Question 2 of 6"
-            : phase6
-              ? "Question 2 of 3"
-              : "Question 2 of 5",
+        phase10
+          ? "Question 2 of 40"
+          : phase9 || phase8
+            ? "Question 2 of 4"
+            : phase7
+              ? "Question 2 of 6"
+              : phase6
+                ? "Question 2 of 3"
+                : "Question 2 of 5",
         {
           exact: true,
         },
@@ -203,21 +221,23 @@ async function run() {
   if (upgrade) {
     assert.equal(
       baseline.catalog,
-      phase9
-        ? 9
-        : phase8
-          ? 8
-          : phase7
-            ? 7
-            : phase6
-              ? 6
-              : phase5
-                ? 5
-                : phase4
-                  ? 4
-                  : phase3
-                    ? 3
-                    : undefined,
+      phase10
+        ? 10
+        : phase9
+          ? 9
+          : phase8
+            ? 8
+            : phase7
+              ? 7
+              : phase6
+                ? 6
+                : phase5
+                  ? 5
+                  : phase4
+                    ? 4
+                    : phase3
+                      ? 3
+                      : undefined,
     );
     const download = p.waitForEvent("download");
     await click(p, "Export JSON");
@@ -229,9 +249,21 @@ async function run() {
     await click(p, "Close device settings");
     if (pinnedUpgrade) {
       await startMock(p);
+      if (phase10) {
+        await click(p, "Skip");
+        await p.getByText("Question 3 of 40", { exact: true }).waitFor();
+      }
       await click(p, "Resume later");
       await button(p, "Resume mock").waitFor();
       pinned = await readMock(p);
+      if (phase10) {
+        assert.equal(pinned.form, "oop-v1-a-all");
+        assert.equal(pinned.plan.length, 40);
+        assert.equal(pinned.plan[0].choice, 0);
+        assert.ok(pinned.plan[0].flagged && pinned.plan[1].skipped);
+        assert.equal(pinned.index, 2);
+        assert.equal(pinned.deadline - pinned.started, 3600000);
+      }
       if (phase8 || phase9) {
         assert.equal(pinned.recipe, phase9 ? "events" : "sequences");
         assert.equal(pinned.deadline - pinned.started, 540000);
@@ -264,6 +296,7 @@ async function run() {
     if (pinnedUpgrade)
       assert.equal(await button(p, "Import JSON").isDisabled(), true);
     await p.getByText("Earlier pack", { exact: false }).waitFor();
+    if (phase10) assert.ok(await button(p, "Remove pack").isDisabled());
     await p.getByText("Update available", { exact: false }).waitFor();
   } else await p.screenshot({ path: "DOCS/Offline-ready.png" });
   corrupt = true;
@@ -279,7 +312,7 @@ async function run() {
       assert.deepEqual(await readMock(p), pinned);
       assert.equal(
         await button(p, "Offline & backup").count(),
-        phase5 || phase6 || phase7 || phase8 || phase9 ? 1 : 0,
+        phase5 || phase6 || phase7 || phase8 || phase9 || phase10 ? 1 : 0,
       );
     } else {
       await button(p, "Resume set").waitFor();
@@ -348,34 +381,39 @@ async function run() {
   await click(p, "Resume mock");
   await p
     .getByText(
-      phase9 || phase8
-        ? "Question 2 of 4"
-        : phase7
-          ? "Question 2 of 6"
-          : phase6
-            ? "Question 2 of 3"
-            : "Question 2 of 5",
+      phase10
+        ? "Question 3 of 40"
+        : phase9 || phase8
+          ? "Question 2 of 4"
+          : phase7
+            ? "Question 2 of 6"
+            : phase6
+              ? "Question 2 of 3"
+              : "Question 2 of 5",
       { exact: true },
     )
     .waitFor();
   await p
     .getByText(
-      phase9 || phase8
-        ? "1 answered · 3 unanswered"
-        : phase7
-          ? "1 answered · 5 unanswered"
-          : phase6
-            ? "1 answered · 2 unanswered"
-            : "1 answered · 4 unanswered",
+      phase10
+        ? "1 answered · 39 unanswered"
+        : phase9 || phase8
+          ? "1 answered · 3 unanswered"
+          : phase7
+            ? "1 answered · 5 unanswered"
+            : phase6
+              ? "1 answered · 2 unanswered"
+              : "1 answered · 4 unanswered",
     )
     .waitFor();
+  if (phase10) await click(p, "Previous");
   await click(p, "Previous");
   await button(p, "Flagged").waitFor();
   await p.locator("input:checked").waitFor();
   await click(p, "Submit mock");
   await click(p, "Confirm submission");
   await p.locator(".reportBanner").waitFor();
-  if (phase8 || phase9) {
+  if (phase10 || phase8 || phase9) {
     const snapshot = await readProfile(p);
     assert.equal(snapshot.state.attempts.length, 2);
     assert.equal(snapshot.state.pending.length, 1);
@@ -385,7 +423,8 @@ async function run() {
     await p.locator(".reportBanner").waitFor();
     assert.deepEqual(await readProfile(p), snapshot);
   }
-  if (phase6 || phase8 || phase9) {
+  if (phase10) await click(p, "Back to OOP");
+  else if (phase6 || phase8 || phase9) {
     await click(p, "Back to Companies");
     await click(p, "All companies");
   } else await click(p, "Back to Sprints");
@@ -423,7 +462,7 @@ async function run() {
     .getByRole("button", { name: "Practice", exact: true })
     .click();
   await p
-    .getByText(/290 available/)
+    .getByText(/450 available/)
     .first()
     .waitFor();
   await p.getByRole("searchbox").fill("cn");
@@ -435,20 +474,24 @@ async function run() {
   await click(p, "Exit set");
   await click(p, "Subject sets");
   p.on("requestfailed", (r) => console.error("failed", r.url(), r.failure()));
-  await click(p, "Start Beginner assessment →");
-  await p.getByText("Question 1 of 40", { exact: true }).waitFor();
-  await click(p, "Question 40, Unvisited");
-  await p.getByRole("radio").first().click();
-  await p.locator(".exam[aria-busy=false] input:checked").waitFor();
-  const draft = await readMock(p);
-  await p.reload();
-  await button(p, "Resume mock").waitFor();
-  assert.deepEqual(await readMock(p), draft);
-  await click(p, "Resume mock");
-  await click(p, "Submit mock");
-  await click(p, "Confirm submission");
-  await p.locator(".oopBreakdown").waitFor();
-  await click(p, "Back to OOP");
+  for (const book of ["OOP", "DBMS"]) {
+    await click(p, book);
+    await click(p, "Start Beginner assessment →");
+    await p.getByText("Question 1 of 40", { exact: true }).waitFor();
+    await click(p, "Question 40, Unvisited");
+    await p.getByRole("radio").first().click();
+    await p.locator(".exam[aria-busy=false] input:checked").waitFor();
+    const draft = await readMock(p);
+    await p.reload();
+    await button(p, "Resume mock").waitFor();
+    assert.deepEqual(await readMock(p), draft);
+    await click(p, "Resume mock");
+    await click(p, "Submit mock");
+    await click(p, "Confirm submission");
+    await p.locator(".oopBreakdown").waitFor();
+    assert.equal((await readMock(p)).form, book.toLowerCase() + "-v1-b-all");
+    await click(p, "Back to " + book);
+  }
   await click(p, "Self-study");
   await click(p, "Start Beginner set");
   await click(p, "Leave set");
@@ -463,6 +506,9 @@ async function run() {
   await click(p, "Start challenge");
   await p.locator(".prompt h2").waitFor();
   await click(p, "Exit set");
+  // Wait for the committed discard before leaving the challenge route.
+  await button(p, "Start challenge").waitFor();
+  assert.equal((await readProfile(p)).session, null);
   await p.goto(root);
   await click(p, "Offline & backup");
   await p.getByText("Ready offline").waitFor();
@@ -490,6 +536,7 @@ async function run() {
     phase4,
     phase5,
     phase6,
+    phase10,
     phase7,
     phase9,
     phase8,

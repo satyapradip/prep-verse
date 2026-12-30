@@ -195,7 +195,7 @@ export function Continuity({
   );
 }
 
-function Starter() {
+function Starter({ unfinished }: { unfinished: boolean }) {
   const [pack, offer] = useState<Pack | null>(null);
   const [saved, ready] = useState<Pack | null>(null);
   const [busy, lock] = useState(true);
@@ -249,7 +249,9 @@ function Starter() {
   }
   const label = (p: Pack) =>
     Math.ceil(p.size / 1024) +
-    " KiB · " +
+    " KiB (" +
+    p.size +
+    " bytes) · " +
     p.files.length +
     " files · v" +
     p.version;
@@ -260,9 +262,10 @@ function Starter() {
         Offline starter
       </h3>
       <p>
-        Keep all {topics.length} skills, mocks, the placement challenge and the
-        SQL guide and company rehearsals on this device. Publisher links need
-        internet access. Removing the pack keeps your progress.
+        Keep all {topics.length} skills, compressed DBMS and OOP sets, mocks,
+        the placement challenge, the SQL guide and company rehearsals on this
+        device. Publisher links need internet access. Removing the pack keeps
+        your progress.
       </p>
       {canUse ? (
         <>
@@ -274,22 +277,24 @@ function Starter() {
                   Ready offline
                 </strong>
                 {label(saved)}
-                {saved.catalog !== 10 && (
+                {saved.catalog !== 11 && (
                   <p>
                     Earlier pack ·{" "}
                     {saved.catalog === undefined
                       ? 20
-                      : saved.catalog === 9
-                        ? 208
-                        : saved.catalog === 8
-                          ? 184
-                          : saved.catalog === 7
-                            ? 160
-                            : saved.catalog === 6
-                              ? 112
-                              : saved.catalog === 5
-                                ? 96
-                                : 48}{" "}
+                      : saved.catalog === 10
+                        ? 389
+                        : saved.catalog === 9
+                          ? 208
+                          : saved.catalog === 8
+                            ? 184
+                            : saved.catalog === 7
+                              ? 160
+                              : saved.catalog === 6
+                                ? 112
+                                : saved.catalog === 5
+                                  ? 96
+                                  : 48}{" "}
                     questions. Update before using the expanded library offline.
                   </p>
                 )}
@@ -331,16 +336,26 @@ function Starter() {
               {pack ? "Check for updates" : "Retry check"}
             </button>
             {(saved || broken) && (
-              <button disabled={busy} onClick={() => change(true)}>
+              <button
+                disabled={busy || unfinished}
+                onClick={() => change(true)}
+              >
                 Remove pack
               </button>
             )}
           </div>
+          {unfinished && (saved || broken) && (
+            <p>
+              Finish or discard your open set before removing offline files. You
+              can still repair or update the pack.
+            </p>
+          )}
         </>
       ) : (
         <p>
           Offline downloads require a static build on HTTPS or localhost, with
-          service workers, cache storage and browser locks enabled.
+          service workers, gzip decompression, cache storage and browser locks
+          enabled.
         </p>
       )}
     </section>
@@ -536,7 +551,9 @@ export function Device({ study }: { study: StudyControls }) {
         )}
         {opened && (
           <>
-            <Starter />
+            <Starter
+              unfinished={!!study.session || !!study.draft || study.stale}
+            />
             <Backups study={study} />
           </>
         )}

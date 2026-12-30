@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
-import { oopSkills } from "../lib/content/oopIndex.ts";
-import { acceptShard, shardPath } from "../lib/oop.ts";
+import { indexedSkills } from "../lib/subjectBank.ts";
+import { acceptShard, shardPath } from "../lib/subjectBank.ts";
 import { validateContent, items } from "../lib/catalogue.ts";
-for (const t of oopSkills) {
+for (const t of indexedSkills) {
   const bytes = Uint8Array.from(readFileSync("public" + shardPath(t)));
   await acceptShard(t, bytes.buffer);
 }

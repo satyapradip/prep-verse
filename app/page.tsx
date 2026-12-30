@@ -19,6 +19,7 @@ import {
   ChevronRight,
   ArrowUpRight,
 } from "lucide-react";
+import { form } from "../lib/forms";
 import { Subjects, type Selection } from "../components/Subjects";
 import { CodeLab } from "../components/CodeLab";
 import { Diagnostic, Revision } from "../components/Diagnostic";
@@ -86,6 +87,11 @@ export default function Workspace() {
   const [seconds, pace] = useState(0);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
+    if (["#dbms", "#dbms-notes"].includes(location.hash)) {
+      setSelection({ book: "DBMS", group: "" });
+      select(location.hash === "#dbms" ? "Practice" : "Notes");
+      openBooks(true);
+    }
     if (location.hash === "#sets" || location.hash === "#notes") {
       select(location.hash === "#sets" ? "Practice" : "Notes");
       openBooks(true);
@@ -121,6 +127,8 @@ export default function Workspace() {
     openBooks(false);
     setRevising(showPlan);
     if (
+      location.hash === "#dbms" ||
+      location.hash === "#dbms-notes" ||
       location.hash === "#sets" ||
       location.hash === "#notes" ||
       location.hash === "#code" ||
@@ -195,7 +203,7 @@ export default function Workspace() {
       navigate("Companies");
     } else if (study.mock?.form) {
       navigate("Practice");
-      setSelection({ book: "OOP", group: "" });
+      setSelection({ book: form(study.mock.form)!.book, group: "" });
       openBooks(true);
     } else navigate("Sprints");
   };

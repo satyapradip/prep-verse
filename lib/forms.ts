@@ -1,4 +1,11 @@
-import { concepts, levels, codes, oopItems } from "./oop.ts";
+import {
+  concepts,
+  dbConcepts,
+  dbItems,
+  levels,
+  codes,
+  oopItems,
+} from "./subjectBank.ts";
 import type { Setup } from "./mock.ts";
 import type { ItemId } from "./catalogue.ts";
 
@@ -61,7 +68,7 @@ export function formAnalysis(
     if (slot.choice !== null) entry.total++;
     if (outcome === "Correct") entry.right++;
     if (outcome === "Incorrect") {
-      const tag = mistakes[i];
+      const tag = subjectFor(q.id) === "DBMS" ? dbMistakes[i] : mistakes[i];
       errors.set(tag, (errors.get(tag) ?? 0) + 1);
     }
     concepts.set(i, entry);
@@ -75,50 +82,126 @@ export const chapters = [
   "Polymorphism and modifiers",
   "Relationships and design",
 ];
-const boundaries = [7, 14, 21, 27, 40];
-const forms = new Map<string, { name: string; items: typeof oopItems }>();
-const full = oopItems.filter((q) => q.role === "practice");
-export const formId = (level: number, group: string) =>
-  "oop-v1-" +
+const dbMistakes = [
+  "Integrity rules",
+  "Schema layers",
+  "Compatibility",
+  "ER constraints",
+  "Key closure",
+  "Key minimality",
+  "Identity",
+  "Referential integrity",
+  "Set operations",
+  "Quantifiers",
+  "Aggregate scope",
+  "Transaction and access boundaries",
+  "Match multiplicity",
+  "Null extension",
+  "Pair enumeration",
+  "Subquery scope",
+  "View semantics",
+  "Routine contract",
+  "Trigger effects",
+  "Dependency closure",
+  "Atomic fields",
+  "Partial dependency",
+  "Transitive dependency",
+  "Determinant test",
+  "Independent sets",
+  "Redundancy costs",
+  "Isolation and durability",
+  "Recovery states",
+  "Precedence graph",
+  "Lock compatibility",
+  "Timestamp check",
+  "Wait graph",
+  "Tree capacity",
+  "Leaf navigation",
+  "Hash distribution",
+  "Page layout",
+  "Document boundaries",
+  "Key access",
+  "Column layout",
+  "Graph traversal",
+];
+const registry = {
+  OOP: { chapters, boundaries: [7, 14, 21, 27, 40], concepts, bank: oopItems },
+  DBMS: {
+    chapters: [
+      "Foundations",
+      "Relational model",
+      "SQL operations",
+      "Database design",
+      "Transactions",
+      "Storage and indexes",
+    ],
+    boundaries: [4, 10, 19, 26, 32, 40],
+    concepts: dbConcepts,
+    bank: dbItems,
+  },
+};
+export type GradedBook = keyof typeof registry;
+const forms = new Map<
+  string,
+  { book: GradedBook; name: string; items: typeof oopItems }
+>();
+const conceptById = new Map<ItemId, number>();
+const subjects = new Map<ItemId, GradedBook>();
+export const subjectFor = (id: ItemId) => subjects.get(id);
+export const formId = (
+  level: number,
+  group: string,
+  book: GradedBook = "OOP",
+) =>
+  book.toLowerCase() +
+  "-v1-" +
   codes[level] +
   "-" +
-  (group ? chapters.indexOf(group) + 1 : "all");
-export const drillId = (i: number) => "oop-v1-topic-" + concepts[i].slug;
-for (const [l, level] of levels.entries()) {
-  const items = full.filter((q) => q.difficulty === level);
-  forms.set(formId(l, ""), { name: level, items });
-  for (const [i, group] of chapters.entries()) {
-    forms.set(formId(l, group), {
-      name: level + " · " + group,
-      items: items.slice(boundaries[i - 1] ?? 0, boundaries[i]),
-    });
+  (group ? registry[book].chapters.indexOf(group) + 1 : "all");
+export const drillId = (i: number, book: GradedBook = "OOP") =>
+  book.toLowerCase() + "-v1-topic-" + registry[book].concepts[i].slug;
+for (const book of Object.keys(registry) as GradedBook[]) {
+  const { chapters, boundaries, concepts, bank } = registry[book];
+  const full = bank.filter((q) => q.role === "practice");
+  for (const [i, q] of full.entries()) {
+    conceptById.set(q.id, i % concepts.length);
+    subjects.set(q.id, book);
   }
-}
-for (const [i, c] of concepts.entries()) {
-  const items = levels.map((_, l) => full[concepts.length * l + i]);
-  forms.set(drillId(i), { name: "Topic · " + c.slug, items });
+  for (const [l, level] of levels.entries()) {
+    const items = full.filter((q) => q.difficulty === level);
+    forms.set(formId(l, "", book), { book, name: level, items });
+    for (const [i, group] of chapters.entries()) {
+      forms.set(formId(l, group, book), {
+        book,
+        name: level + " · " + group,
+        items: items.slice(boundaries[i - 1] ?? 0, boundaries[i]),
+      });
+    }
+  }
+  for (const [i, c] of concepts.entries()) {
+    const items = levels.map((_, l) => full[concepts.length * l + i]);
+    forms.set(drillId(i, book), { book, name: "Topic · " + c.slug, items });
+  }
 }
 export function form(id: unknown) {
   return typeof id === "string" ? forms.get(id) : undefined;
 }
 export function formSetup(id: string, timed: boolean): Setup {
   const f = form(id);
-  if (!f) throw Error("Invalid OOP form");
+  if (!f) throw Error("Invalid subject form");
   return {
     preset: "custom",
     form: id,
-    subjects: ["OOP"],
+    subjects: [f.book],
     count: f.items.length,
     minutes: timed ? Math.ceil(f.items.length * 1.5) : 0,
   };
 }
-const conceptById = new Map<ItemId, number>();
-for (const [i, q] of full.entries()) conceptById.set(q.id, i % concepts.length);
 export const conceptFor = (id: ItemId) => conceptById.get(id);
 export function nextOnConcept(id: ItemId, seen: ItemId[]) {
   const index = conceptFor(id);
   if (index === undefined) return;
-  const pool = forms.get(drillId(index))!.items;
+  const pool = forms.get(drillId(index, subjectFor(id)))!.items;
   return (
     pool.find((q) => !seen.includes(q.id)) ??
     pool

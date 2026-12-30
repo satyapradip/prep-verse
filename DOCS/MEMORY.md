@@ -1,11 +1,17 @@
 # Project memory
 
+## 31 December 2026 · Phase 11
+
+- [DBMS and SQL](DBMS.md) is the second fully assessed subject. Open #dbms for sets and #dbms-notes for search. Six skills add 160 public and 18 reserved questions. The bank totals 567 active, 450 public and 117 reserved across 39 skills and 12 subjects. Preserve the earlier 389 questions, 280 cards, 12 company recipes and all pinned forms. The base rotation covers days 2–14 after due work.
+- [Current evidence](PHASE-11.md) covers 68 new definitions and 64 OOP definitions. Catalogue 11 stores 13 compressed skill files within the opt-in starter, 1,245,167 bytes and 34 files in total. The loader checks each decompressed body against the application index. Online reads use the individual text files. Profile v4, state v2 and export format 1 continue.
+- The original prompt is [archived](PHASE-11-BRIEF.md). No public launch, indexing, external grading or independent review. [Next prompt](NEXT-PROMPT.md) proposes OS and safe scaling beyond a two-week rotation.
+
 ## 31 December 2026 · Phase 10
 
 - [OOP](OOP.md) is the first subject with four independent graded forms of 40. #sets opens OOP with full, chapter or topic scope, optional timer and a separate Learn with hints section. #notes opens searchable notes. Preserve the seven earlier self-study books and 280 original cards.
 - [Current bank](PHASE-10.md) has 389 active questions, 290 public and 99 reserved, across 33 skills in 12 subjects. The seven added OOP skills each have three delayed checks. Retain 12 recipes, every prior question and earlier drafts. Planner days 2–12 cover all skills.
 - The verified catalogue 10 pack is 1,256,177 bytes across 28 files. OOP delivery uses versioned skill files and a synchronous grading index. Preserve LF and pinned digests. Old-worker recovery reads the committed cache directly. Profile v4, state v2 and backup format 1 continue. Earlier releases may reject new question IDs.
-- Independent editorial review, C++20 compiler verification, physical devices and student outcomes remain open. No deployment or indexing. [Phase 11](NEXT-PROMPT.md) proposes DBMS with SQL and evidence-based delivery partitioning.
+- Independent editorial review, C++20 compiler verification, physical devices and student outcomes remain open. No deployment or indexing. [Phase 11](PHASE-11-BRIEF.md) proposes DBMS with SQL and evidence-based delivery partitioning.
 
 ## 31 December 2026 · Phase 9
 

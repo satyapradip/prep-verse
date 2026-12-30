@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { OopPractice } from "./OopPractice";
+import { SubjectPractice } from "./SubjectPractice";
+import { dbNotes } from "../lib/content/dbNotes";
 import { oopNotes } from "../lib/content/oopNotes";
 import { form, drillId } from "../lib/forms";
 import type { StudyControls } from "./useStudy";
@@ -40,7 +41,9 @@ export function Subjects({
 }: Props) {
   const { book, group } = selection;
   const [graded, grade] = useState(true);
-  const assessment = book === "OOP" && graded;
+  const assessed = book === "OOP" || book === "DBMS";
+  const extra = book === "DBMS" ? dbNotes : oopNotes;
+  const assessment = assessed && graded;
   const [level, choose] = useState(0);
   const [query, search] = useState("");
   const [set, begin] = useState<Task[] | null>(null);
@@ -54,7 +57,7 @@ export function Subjects({
       c.term +
       " " +
       c.note +
-      (book === "OOP" ? " " + oopNotes[all.indexOf(c)].join(" ") : "")
+      (assessed ? " " + extra[all.indexOf(c)].join(" ") : "")
     )
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
@@ -108,7 +111,7 @@ export function Subjects({
           </button>
         ))}
       </div>
-      {!notes && book === "OOP" && (
+      {!notes && assessed && (
         <div className="labModes">
           <button aria-pressed={graded} onClick={() => grade(true)}>
             Graded assessment
@@ -144,13 +147,21 @@ export function Subjects({
               maxLength={80}
               value={query}
               onChange={(e) => search(e.target.value)}
-              placeholder="Try inheritance"
+              placeholder={
+                book === "DBMS" ? "Try joins or BCNF" : "Find a concept"
+              }
             />
           </label>
         )}
       </div>
       {!notes && assessment ? (
-        <OopPractice key={group} study={study} group={group} all={all} />
+        <SubjectPractice
+          key={book + group}
+          book={book}
+          study={study}
+          group={group}
+          all={all}
+        />
       ) : notes ? (
         <div className="bookPages">
           <div className="labTitle">
@@ -174,27 +185,25 @@ export function Subjects({
               {matches[i - 1]?.group !== c.group && <small>{c.group}</small>}
               <h3>{c.term}</h3>
               <p>{c.note}</p>
-              {book === "OOP" && (
+              {assessed && (
                 <>
-                  <code className="oopExample">
-                    {oopNotes[all.indexOf(c)][0]}
-                  </code>
-                  <p>{oopNotes[all.indexOf(c)][1]}</p>
+                  <code className="oopExample">{extra[all.indexOf(c)][0]}</code>
+                  <p>{extra[all.indexOf(c)][1]}</p>
                 </>
               )}
               <strong>Recall · {c.cue}</strong>
               <div>
-                {book === "OOP" && (
+                {assessed && (
                   <button
                     className="textLink"
                     disabled={study.busy || study.stale}
                     onClick={() => {
-                      const pool = form(drillId(all.indexOf(c)))!.items;
+                      const pool = form(drillId(all.indexOf(c), book))!.items;
                       const next =
                         pool.find((q) => !study.state.seen.includes(q.id)) ??
                         pool[0];
                       void study.begin(
-                        "OOP · " + c.term,
+                        book + " · " + c.term,
                         [{ mode: "focused", itemId: next.id }],
                         0,
                       );

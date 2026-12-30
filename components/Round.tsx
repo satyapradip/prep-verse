@@ -142,9 +142,11 @@ export default function Round({ round, study, summary, close, review }: Props) {
               <div className="editor">
                 <div className="row">
                   {difficulty
-                    ? prompt.startsWith("Java")
-                      ? "Java 21"
-                      : "C++20"
+                    ? s.subject === "DBMS"
+                      ? "SQLite"
+                      : prompt.startsWith("Java")
+                        ? "Java 21"
+                        : "C++20"
                     : topic === "sql"
                       ? "report.sql"
                       : topic === "js"

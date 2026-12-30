@@ -35,18 +35,28 @@ assert.equal(
   pack.size,
   pack.files.reduce((sum, f) => sum + f.size, 0),
 );
-assert.equal(pack.catalog, 10);
+assert.equal(pack.catalog, 11);
 assert.ok(pack.size <= 1300000 && pack.files.length <= 40);
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 assert.equal(pack.version, hash(JSON.stringify(pack.files)).slice(0, 12));
 const urls = new Set(pack.files.map((f) => f.url));
-import { oopSkills, shards } from "../lib/content/oopIndex.ts";
-import { shardPath } from "../lib/oop.ts";
-for (const t of oopSkills)
-  assert.equal(
-    pack.files.find((f) => f.url === shardPath(t))?.hash,
-    shards[t].hash,
+import {
+  indexedSkills,
+  packedPath,
+  shards,
+  shardPath,
+  unpack,
+} from "../lib/subjectBank.ts";
+for (const t of indexedSkills) {
+  const path = packedPath(t);
+  assert.ok(urls.has(path));
+  const data = await unpack(
+    t,
+    Uint8Array.from(readFileSync("out" + path)).buffer,
   );
+  assert.equal(hash(Buffer.from(data)), shards[t].hash);
+  assert.deepEqual(Buffer.from(data), readFileSync("public" + shardPath(t)));
+}
 for (const page of ["/", pages.guide.path, pages.challenge.path]) {
   const tags =
     read(page + "index.html").match(/<(?:script|link)\b[^>]+>/gi) ?? [];
@@ -63,7 +73,7 @@ for (const f of pack.files) {
   assert.ok(
     ["/", pages.guide.path, pages.challenge.path, "/icon.svg"].includes(path) ||
       path.startsWith("/_next/static/") ||
-      /^\/oop\/[a-z]+-v1\.txt$/.test(path),
+      indexedSkills.some((t) => packedPath(t) === path),
   );
   const bytes = readFileSync(
     join("out", path, path.endsWith("/") ? "index.html" : ""),

@@ -228,7 +228,7 @@ export function Planner({
       </div>
       <p>
         Unofficial practice mix · Three skills a day. Due checks come first
-        today. The next eleven days cover every skill.
+        today. The next thirteen days cover every skill.
       </p>
       <div className="between planWeek">
         <strong>{week ? "Days 8–14" : "Days 1–7"}</strong>

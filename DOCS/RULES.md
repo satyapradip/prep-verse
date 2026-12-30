@@ -1,5 +1,9 @@
 # Project rules
 
+## Database content
+
+Use [the DBMS ledger](DBMS.md) for examples of schema, order, null, multiplicity and isolation assumptions. Keep SQL and learner responses inert in the client. Test each authored SQL example in a separate disposable database. Assert actual rows with multiplicities or a specified failure. Keep reference-based dialect claims separate from executed fixtures. Save the previous export and test both compressed file integrity and decompressed identity before changing delivery.
+
 ## Learning experience
 
 - Follow [the authoring ledger](CONTENT.md). Keep at least five public and three reserved examples per graded skill. Derive available and unseen counts from public IDs and local exposure. An unseen count is never a measure of mastery.
