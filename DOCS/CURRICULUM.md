@@ -1,6 +1,10 @@
 # Practice, Code lab and Notes
 
-31 December 2026 · [Try subject sets](http://127.0.0.1:4382/#sets) · [Try notes](http://127.0.0.1:4382/#notes) · [Phase 10](PHASE-10.md)
+1 January 2027 · [Try subject sets](http://127.0.0.1:4382/#sets) · [Try notes](http://127.0.0.1:4382/#notes) · [Phase 10](PHASE-10.md)
+
+## Graded Java
+
+[Practice](http://127.0.0.1:4382/#java) and [notes](http://127.0.0.1:4382/#java-notes) follow all seven supplied chapters. Four distinct Java 21 assessments, 28 chapter forms and 40 topic progressions use 160 original public questions. Each chapter has a separate adaptive skill and three reserved transfers. Java questions require the optional Java download offline. The earlier String equality skill stays in the core. [Coverage](JAVA.md) · [Results](PHASE-14.md).
 
 ## Graded Computer Networks
 
@@ -18,7 +22,7 @@
 
 [OOP matrix](OOP.md) covers the entire supplied OOP outline with one original item per concept in each of four independent public forms. In Practice → Subject sets → OOP, use Graded assessment for all 40 questions or narrow by chapter or topic. A chapter keeps the chosen level. A topic combines the four levels. Learn with hints offers one public question. Each [note](OOP-note.png) has an extra example, a trap or contrast, a graded link and a self-study link.
 
-The seven new skills track related decisions. Each has three reserved transfers in addition to the public material. A weak skill can cover several concepts, so read the topic accuracy table for finer detail. Java, Python and DSA remain self-study at this depth. Earlier graded skills remain in Graded topics. The table below describes the original shared study library.
+The seven new skills track related decisions. Each has three reserved transfers in addition to the public material. A weak skill can cover several concepts, so read the topic accuracy table for finer detail. Python and DSA remain self-study at this depth. Earlier graded skills remain in Graded topics. The table below describes the original shared study library.
 
 ## Where to go
 
@@ -60,4 +64,4 @@ There are four 40-question modes per full subject. They share the same 40 concep
 
 ## Assessment relevance
 
-Base new items on a concrete learning objective, explicit constraints and a verifiable key. Label a worked example, editorial simulation, official sample and verified paper separately. A published skill area cannot establish the probability of a particular question appearing. Retain dates, role, region and primary source for company claims. No scraped or copied practice banks. [The next milestone](NEXT-PROMPT.md) proposes applying these checks to Java.
+Base new items on a concrete learning objective, explicit constraints and a verifiable key. Label a worked example, editorial simulation, official sample and verified paper separately. A published skill area cannot establish the probability of a particular question appearing. Retain dates, role, region and primary source for company claims. No scraped or copied practice banks. [The next milestone](NEXT-PROMPT.md) proposes applying these checks to Python.

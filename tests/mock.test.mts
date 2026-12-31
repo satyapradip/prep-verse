@@ -50,7 +50,7 @@ test("complete pool, presets, scarcity and unseen preference protect the reserve
     assert.equal(p.selected.length, config.count);
   }
   const full = preview(initial, all);
-  assert.equal(full.available, 770);
+  assert.equal(full.available, 930);
   assert.equal(new Set(full.selected.map((q) => q.id)).size, 24);
   assert.ok(full.selected.every((q) => q.role === "practice"));
   const seen = items
@@ -71,7 +71,7 @@ test("complete pool, presets, scarcity and unseen preference protect the reserve
       .sort(),
   );
   assert.equal(
-    startMock(initial, { ...all, subjects: ["Java"] }, "x", 100).mock.plan
+    startMock(initial, { ...all, subjects: ["Python"] }, "x", 100).mock.plan
       .length,
     5,
   );

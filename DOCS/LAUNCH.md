@@ -2,6 +2,10 @@
 
 [Plan](README.md) · [Product](PRODUCT.md) · [Architecture](ARCHITECTURE.md)
 
+## Phase 14 release gates
+
+[Java checks](PHASE-14.md) use synthetic learners. Keep discovery disabled. Require independent Java 21 review of [the answer ledger](JAVA.md), real-device keyboard and screen reader evaluation, storage pressure testing and student calibration. Check that learners can explain the wrong alternatives and distinguish compiler failures from runtime exceptions. Do not infer placement predictions from scores.
+
 ## Phase 13 release gates
 
 Obtain an independent review of [Networks keys](NETWORKS.md), protocol versions and timing assumptions. Check safe updates with storage pressure, interrupted transfers and browser eviction on physical devices. Observe whether students understand the difference between starter readiness and subject availability. Check screen readers, print and browser engines. No public indexing, deployment or invitations.
@@ -36,7 +40,7 @@ Validate [the evidence ledger](COMPANY-PREP.md) with an independent reviewer, es
 
 ## Phase 5 release gates
 
-[Verification](PHASE-5.md) covers synthetic profiles. All 923 current questions still need independent review. Before release observe students choosing a new example, explaining why a repeat appears, and returning for an independent check. Confirm keyboard and screen reader use and offline recovery on real devices. Keep indexing disabled. Review [company evidence](COMPANY-PREP.md) separately before presenting an employer-specific path.
+[Verification](PHASE-5.md) covers synthetic profiles. All 1,104 current questions still need independent review. Before release observe students choosing a new example, explaining why a repeat appears, and returning for an independent check. Confirm keyboard and screen reader use and offline recovery on real devices. Keep indexing disabled. Review [company evidence](COMPANY-PREP.md) separately before presenting an employer-specific path.
 
 ## Choose a reason to return
 

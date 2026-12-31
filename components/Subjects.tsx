@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { SubjectPractice } from "./SubjectPractice";
+import { javaNotes } from "../lib/content/javaNotes";
 import { netNotes } from "../lib/content/netNotes";
 import { osNotes } from "../lib/content/osNotes";
 import { dbNotes } from "../lib/content/dbNotes";
@@ -44,15 +45,21 @@ export function Subjects({
   const { book, group } = selection;
   const [graded, grade] = useState(true);
   const assessed =
-    book === "Networks" || book === "OOP" || book === "DBMS" || book === "OS";
+    book === "Java" ||
+    book === "Networks" ||
+    book === "OOP" ||
+    book === "DBMS" ||
+    book === "OS";
   const extra =
-    book === "Networks"
-      ? netNotes
-      : book === "OS"
-        ? osNotes
-        : book === "DBMS"
-          ? dbNotes
-          : oopNotes;
+    book === "Java"
+      ? javaNotes
+      : book === "Networks"
+        ? netNotes
+        : book === "OS"
+          ? osNotes
+          : book === "DBMS"
+            ? dbNotes
+            : oopNotes;
   const assessment = assessed && graded;
   const [level, choose] = useState(0);
   const [query, search] = useState("");
@@ -107,6 +114,12 @@ export function Subjects({
             ? "Choose a full form, a chapter or one topic. Each level has its own original questions."
             : "Practise a full subject or narrow it to a chapter. Each level revisits the same concepts in a different way."}
       </p>
+      {book === "Java" && (
+        <p>
+          <strong>Java 21</strong> · Assume standard library imports and valid
+          surrounding code unless stated. Trace examples on paper.
+        </p>
+      )}
       <div className="bookTabs">
         {subjects.map((s) => (
           <button
@@ -158,13 +171,15 @@ export function Subjects({
               value={query}
               onChange={(e) => search(e.target.value)}
               placeholder={
-                book === "Networks"
-                  ? "Try CIDR or flow control"
-                  : book === "OS"
-                    ? "Try paging or SRTF"
-                    : book === "DBMS"
-                      ? "Try joins or BCNF"
-                      : "Find a concept"
+                book === "Java"
+                  ? "Try boxing or stream"
+                  : book === "Networks"
+                    ? "Try CIDR or flow control"
+                    : book === "OS"
+                      ? "Try paging or SRTF"
+                      : book === "DBMS"
+                        ? "Try joins or BCNF"
+                        : "Find a concept"
               }
             />
           </label>

@@ -35,7 +35,7 @@ assert.equal(
   pack.size,
   pack.files.reduce((sum, f) => sum + f.size, 0),
 );
-assert.equal(pack.catalog, 13);
+assert.equal(pack.catalog, 14);
 assert.ok(pack.size <= 1300000 && pack.files.length <= 40);
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 assert.equal(pack.version, hash(JSON.stringify(pack.files)).slice(0, 12));
@@ -49,6 +49,13 @@ import {
 } from "../lib/subjectBank.ts";
 import { validateManifest } from "../lib/offline.ts";
 await validateManifest(pack);
+const prior = { ...pack, catalog: 13, subjects: pack.subjects.slice(0, 4) };
+await validateManifest(prior, true);
+await assert.rejects(validateManifest(prior));
+await assert.rejects(validateManifest({ ...pack, catalog: 13 }, true));
+await assert.rejects(
+  validateManifest({ ...prior, subjects: prior.subjects.slice(0, 3) }, true),
+);
 // The shape, identity, membership, paths, ordering and sizes must all match.
 for (const edit of [
   (p) => p.subjects.pop(),

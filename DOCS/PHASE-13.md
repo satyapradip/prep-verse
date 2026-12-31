@@ -1,6 +1,6 @@
 # Phase 13 · Computer Networks and independent subject downloads
 
-31 December 2026 IST · [Archived request](PHASE-13-BRIEF.md) · [Coverage and answer ledger](NETWORKS.md) · [Acceptance](ACCEPTANCE.md) · [Phase 14](NEXT-PROMPT.md)
+31 December 2026 IST · [Archived request](PHASE-13-BRIEF.md) · [Coverage and answer ledger](NETWORKS.md) · [Acceptance](ACCEPTANCE.md) · [Phase 14](PHASE-14-BRIEF.md)
 
 ## Try it
 
@@ -61,4 +61,4 @@ Run `npm.cmd run check`, `node scripts/lookup.mjs` and the [Java checks](OOP.md#
 
 No new dependency, account, hosting service, tracker or deployment. Additional recurring service cost ₹0. Future traffic and hosting costs depend on provider and usage. Modern secure browser APIs and sufficient temporary space are required. Browser eviction is possible. Repair needs connectivity. An unreadable cache index may require downloading all subjects. Older clients cannot interpret new IDs. [Architecture and caveats](ARCHITECTURE.md).
 
-Independent educator review and difficulty calibration with students remain open. Test assistive technology, other browser engines, real phones, printing and storage pressure before release. Do not infer employer frequency or learning outcomes. [Next milestone](NEXT-PROMPT.md) proposes Java because the supplied syllabus and 40-card book are available.
+Independent educator review and difficulty calibration with students remain open. Test assistive technology, other browser engines, real phones, printing and storage pressure before release. Do not infer employer frequency or learning outcomes. [Next milestone](PHASE-14-BRIEF.md) proposes Java because the supplied syllabus and 40-card book are available.

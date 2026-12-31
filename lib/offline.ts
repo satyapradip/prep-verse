@@ -43,7 +43,8 @@ function validate(pack: Pack) {
         pack.catalog === 10 ||
         pack.catalog === 11 ||
         pack.catalog === 12 ||
-        pack.catalog === 13) &&
+        pack.catalog === 13 ||
+        pack.catalog === 14) &&
       pack.files.length <= 40 &&
       pack.size <= 1300000,
   );
@@ -147,17 +148,22 @@ async function verifyList(p: Payload) {
     );
   }
 }
-export async function validateManifest(pack: Pack) {
+// Earlier installed manifests have an exact, smaller membership. Only accept
+// the current catalogue for a new shell download.
+export async function validateManifest(pack: Pack, installedCopy = false) {
   fields(pack, "catalog,files,size,subjects,version");
   validate(pack);
   check(
-    pack.catalog === 13 &&
+    (pack.catalog === 14 || (installedCopy && pack.catalog === 13)) &&
       pack.files.every(
         (f) => !f.url.endsWith(".bin") && !f.url.endsWith(".txt"),
       ),
   );
   await verifyList(pack);
-  const names = [...new Set(indexedSkills.map(book))];
+  const names =
+    pack.catalog === 13
+      ? ["OOP", "DBMS", "OS", "Networks"]
+      : [...new Set(indexedSkills.map(book))];
   check(Array.isArray(pack.subjects) && pack.subjects.length === names.length);
   for (const [i, s] of pack.subjects.entries()) {
     fields(s, "files,name,size,version");
@@ -189,8 +195,8 @@ async function current(): Promise<Installed | null> {
   const installed: Installed = await meta.json();
   const { cache, active, ...pack } = installed;
   check(typeof cache === "string" && cache.startsWith(prefix));
-  if (pack.catalog === 13) {
-    await validateManifest(pack);
+  if (pack.catalog === 13 || pack.catalog === 14) {
+    await validateManifest(pack, true);
     check(
       active &&
         Object.keys(active).every((n) =>
@@ -227,7 +233,7 @@ export async function installed() {
   return navigator.locks.request(index, { mode: "shared" }, async () => {
     const p = await current();
     if (!p) return null;
-    await verifyCache(p.cache, p, p.catalog === 13);
+    await verifyCache(p.cache, p, !!p.subjects);
     for (const s of p.subjects ?? []) {
       const key = p.active?.[s.name];
       if (key) await verifyCache(key, s);

@@ -28,8 +28,16 @@ import {
   netTransfers,
   type NetSkill,
 } from "./content/netIndex.ts";
-type Skill = NetSkill | OopSkill | DbSkill | OsSkill;
+import {
+  javaShards,
+  javaSkills,
+  javaPositions,
+  javaTransfers,
+  type JavaSkill,
+} from "./content/javaIndex.ts";
+type Skill = JavaSkill | NetSkill | OopSkill | DbSkill | OsSkill;
 export function book(t: Skill) {
+  if (Object.hasOwn(javaShards, t)) return "Java";
   if (Object.hasOwn(netShards, t)) return "Networks";
   return Object.hasOwn(osShards, t)
     ? "OS"
@@ -37,12 +45,19 @@ export function book(t: Skill) {
       ? "DBMS"
       : "OOP";
 }
-export const shards = { ...oopShards, ...dbShards, ...osShards, ...netShards };
+export const shards = {
+  ...oopShards,
+  ...dbShards,
+  ...osShards,
+  ...netShards,
+  ...javaShards,
+};
 export const indexedSkills: Skill[] = [
   ...oopSkills,
   ...dbSkills,
   ...osSkills,
   ...netSkills,
+  ...javaSkills,
 ];
 export const levels = ["Beginner", "Intermediate", "Advanced", "Pro"] as const;
 export const codes = "biap";
@@ -58,7 +73,8 @@ const list = (skills: Skill[]) =>
 export const concepts = list(oopSkills),
   dbConcepts = list(dbSkills),
   osConcepts = list(osSkills),
-  netConcepts = list(netSkills);
+  netConcepts = list(netSkills),
+  javaConcepts = list(javaSkills);
 const loaded = new Map<Skill, Map<string, Body>>();
 function requireBody(topic: Skill, id: string) {
   const found = loaded.get(topic)?.get(id);
@@ -122,10 +138,17 @@ export const oopItems = bank(oopSkills, positions, transferPositions);
 export const dbItems = bank(dbSkills, dbPositions, dbTransfers);
 export const osItems = bank(osSkills, osPositions, osTransfers);
 export const netItems = bank(netSkills, netPositions, netTransfers);
+export const javaItems = bank(javaSkills, javaPositions, javaTransfers);
 const bySkill = new Map(
   indexedSkills.map((t) => [t, new Map<string, (typeof oopItems)[number]>()]),
 );
-for (const q of [...oopItems, ...dbItems, ...osItems, ...netItems])
+for (const q of [
+  ...oopItems,
+  ...dbItems,
+  ...osItems,
+  ...netItems,
+  ...javaItems,
+])
   bySkill.get(q.topic)!.set(q.id, q);
 export const shardPath = (t: Skill) =>
   "/" + book(t).toLowerCase() + "/" + t + "-v1.txt";

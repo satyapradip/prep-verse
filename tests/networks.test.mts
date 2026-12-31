@@ -225,13 +225,13 @@ test("application timing and protocol parsing", () => {
   );
   key("services.serial-r", 3 * (25 + 5) + " ms");
 });
-test("all tracks, all offsets and all three due slots before 17 full base days", () => {
+test("all tracks, all offsets and all three due slots before 20 full base days", () => {
   let state = initial;
   for (const topic of ["routes", "services", "links"] as const) {
     const s = openItem(state, { mode: "practice", topic }, topic, 2);
     state = grade(s.state, s.opening, 0, true, 0, 3).state;
   }
-  assert.equal(forecastDays, 18);
+  assert.equal(forecastDays, 21);
   for (const track of Object.keys(tracks) as Track[])
     for (let day = 1; day <= topics.length; day++) {
       const now = day * dayMs + 5,
@@ -244,7 +244,11 @@ test("all tracks, all offsets and all three due slots before 17 full base days",
         { length: forecastDays - 1 },
         (_, i) => planFor(learner, i + 1, now),
       ).flat();
-      assert.equal(future.length, topics.length);
-      assert.deepEqual(new Set(future), new Set(topics));
+      assert.equal(future.length, 60);
+      assert.deepEqual(
+        new Set(future.slice(0, topics.length)),
+        new Set(topics),
+      );
+      assert.deepEqual(future.slice(topics.length), future.slice(0, 2));
     }
 });

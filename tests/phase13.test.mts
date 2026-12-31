@@ -58,7 +58,7 @@ test("preserve all Phase 12 descriptors and content, including the active legacy
   validateContent(items);
   assert.deepEqual(
     [items.length, publicItems.length, netItems.length, netNotes.length],
-    [923, 770, 178, 40],
+    [1104, 930, 178, 40],
   );
   assert.equal(new Set(netItems.map((q) => q.explanation)).size, 178);
   assert.equal(new Set(netItems.map((q) => q.prompt)).size, 178);

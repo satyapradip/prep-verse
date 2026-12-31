@@ -6,6 +6,12 @@
 
 **Current implementation.** The [stack decision](STACK.md) powers a unified guest workspace at `/`. The comparison gallery lives at `/designs/` and retains five static concept routes. The offline starter runs locally. Accounts and production hosting remain planned work.
 
+### Phase 14 Java integration
+
+[Java metadata](../lib/content/javaIndex.ts) appends seven skills after the existing 51. Ordered definitions in [forms](../lib/forms.ts) refer to the same 40 cards. Fixed assessments use a stable Java form ID and revision. All previous subject assets and definitions remain unchanged. No profile schema changes. Learning mode loads one chapter on demand, and a whole form needs seven. The planner computes 1 + ceil(58 / 3) days and shows the last two slots of the forecast as the beginning of the next rotation.
+
+[Manifest validation](../lib/offline.ts) accepts a new shell only for catalogue 14 with five exact ordered subject descriptors. An installed 13 uses its original four descriptors, including on repair. A valid prior pointer restores only previously selected downloads. Index repair after unreadable metadata can fetch all five. Locks and the single publication write described below apply to Java as well. Stale settings cannot delete a replacement cache. Before publish, a failed transfer leaves the earlier pointer live. After adoption preserve all revisions in any corrective build. A pre-Java binary cannot safely interpret newer progress. Keep the matching profile export before rollback. [Evidence](PHASE-14.md).
+
 ### Phase 13 subject downloads
 
 The [Networks index](../lib/content/netIndex.ts) adds six immutable skills. [Forms](../lib/forms.ts) binds these to six chapter boundaries and 40 original concepts. The 51-skill planner reserves today for due work and shows 17 future days in groups of three skills.

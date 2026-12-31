@@ -19,7 +19,7 @@ function answer(id: ItemId) {
 }
 test("catalogue integrity, unique IDs and fixed challenge", () => {
   validateContent(items);
-  assert.equal(items.length, 923);
+  assert.equal(items.length, 1104);
   assert.deepEqual(challengeIds, ["sql.club", "aptitude.price", "dsa.discard"]);
   for (const topic of topics) {
     if (!isLegacyTopic(topic)) continue;

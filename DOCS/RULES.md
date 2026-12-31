@@ -1,5 +1,9 @@
 # Project rules
 
+## Java assessments
+
+Target Java 21. Keep examples inert. Verify original positive fixtures separately from isolated compiler rejections. Use the [ledger](JAVA.md) to trace each decision to a contract. Keep implementation choices separate from guarantees. Avoid tests that require a particular thread schedule, hash order, object identity outside a contract or collection time. Preserve the exact manifest membership of each previously installed catalogue when adding an optional subject.
+
 ## Networks and optional downloads
 
 State units, topology, timing, protocol version and assumptions wherever they affect an answer. Distinguish a teaching model from a protocol requirement. Use original scenarios, local fixtures and [the reference ledger](NETWORKS.md). Keep security examples defensive and conceptual.

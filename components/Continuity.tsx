@@ -300,7 +300,13 @@ function Starter({ unfinished }: { unfinished: boolean }) {
                   Ready offline
                 </strong>
                 {label(saved)}
-                {saved.catalog !== 13 && (
+                {saved.catalog === 13 && (
+                  <p>
+                    Earlier pack · Update the starter to add Java. Your subject
+                    choices carry over.
+                  </p>
+                )}
+                {saved.catalog !== 14 && saved.catalog !== 13 && (
                   <p>
                     Earlier pack ·{" "}
                     {saved.catalog === undefined
@@ -327,7 +333,7 @@ function Starter({ unfinished }: { unfinished: boolean }) {
                 )}
               </>
             ) : broken ? (
-              "Offline copy incomplete. Download again to repair. If the index is unreadable, repair includes all four subjects."
+              "Offline copy incomplete. Download again to repair. If the index is unreadable, repair includes all five subjects."
             ) : busy ? (
               "Checking files…"
             ) : (

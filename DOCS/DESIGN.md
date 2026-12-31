@@ -4,7 +4,9 @@
 
 [Current desktop](Workspace-1360.png) · [Current phone](Workspace-390.png) · [Visibility and acceptance](ACCEPTANCE.md)
 
-Use [Networks practice](Networks-sets.png) and [notes](Networks-note.png) as examples of the shared assessment flow. [Offline settings](Networks-packs-phone.png) show named subject actions, exact byte counts, version, coverage and text status. Keep the starter control separate from per-subject removal. Announce failure next to the action. [Planner](Networks-planner.png) ends at day 18.
+[Java practice](Java-sets.png) states the language version and snippet assumptions above the shared subject tabs. Preserve the sage action, [visible selection and focus](Java-exam-phone.png), [printable example](Java-note.png) and [specific feedback](Java-solution.png). [Offline settings](Java-packs-phone.png) show five independently managed books. [The current planner](Java-planner.png) ends on day 21.
+
+Use [Networks practice](Networks-sets.png) and [notes](Networks-note.png) as examples of the shared assessment flow. [Offline settings](Networks-packs-phone.png) show named subject actions, exact byte counts, version, coverage and text status. Keep the starter control separate from per-subject removal. Announce failure next to the action. [Planner](Networks-planner.png) in Phase 13 ended at day 18.
 
 Keep [OS selection](OS-sets-phone.png) accessible at phone widths. Use text labels for scope and mode. Show coaching only in [learning](OS-hints.png) and the [submitted report](OS-report.png). Keep the [question map](OS-exam-phone.png) reachable. The [final planner page](OS-planner.png) contains two days. Keep the back action available and avoid empty date placeholders.
 

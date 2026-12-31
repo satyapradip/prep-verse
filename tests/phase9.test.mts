@@ -191,7 +191,7 @@ test("all seven supplied subjects have forty complete concept cards", () => {
       );
   }
 });
-test("three independent checks fill today and all 51 skills remain scheduled", () => {
+test("three independent checks fill today and all 58 skills remain scheduled", () => {
   let s = initial;
   for (const topic of ["stack", "queue", "mono"] as const) {
     const a = openItem(s, { mode: "practice", topic }, topic, 2);
@@ -205,7 +205,7 @@ test("three independent checks fill today and all 51 skills remain scheduled", (
     );
     assert.deepEqual(
       new Set(
-        Array.from({ length: 17 }, (_, i) =>
+        Array.from({ length: 20 }, (_, i) =>
           planFor(state, i + 1, dayMs + 4),
         ).flat(),
       ),

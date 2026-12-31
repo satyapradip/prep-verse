@@ -34,6 +34,10 @@ Run `npm.cmd run build` to generate `out/starter.json` and `out/prepverse-worker
 
 [Typed modules](CONTENT.md) feed the existing static export. Search uses a small in-memory index of skill names and aliases. The full pack grew by 37,166 body bytes with the same 27 files. Keep the existing stack and dependencies. Reassess on-demand subject downloads before the 40-file or 1,300,000-byte limit is reached. [Measurements](PHASE-3.md) use decoded bodies on loopback. Hosting bills depend on real transfer and traffic.
 
+## Phase 14 delivery
+
+[Java](JAVA.md) uses seven optional static gzip assets, a compact local key index and the existing browser APIs. Development verification uses a JDK with javac --release 21. Neither a JVM nor an online compiler is part of the application. The starter measures 1,210,317 bytes in 21 files. [Measurements and reproduction](PHASE-14.md).
+
 ## Phase 13 delivery
 
 Reuse static Next.js export, Cache Storage, Web Locks, native streams, IndexedDB and optional BroadcastChannel for [subject downloads](PHASE-13.md). The shell and each pack have individual measured sizes and integrity checks. The build and installer share static asset discovery. No additional package, runtime service or database.

@@ -58,7 +58,7 @@ test("preserve all Phase 11 descriptors and content, including the active legacy
   validateContent(items);
   assert.deepEqual(
     [items.length, publicItems.length, osItems.length, osNotes.length],
-    [923, 770, 178, 40],
+    [1104, 930, 178, 40],
   );
   assert.equal(new Set(osItems.map((q) => q.explanation)).size, 178);
   assert.equal(new Set(osItems.map((q) => q.prompt)).size, 178);

@@ -2,7 +2,7 @@
 
 [Rules](RULES.md) · [Pilot requirements](PRD.md) · [Current design](DESIGN.md)
 
-Use an isolated browser profile and the production export. Keep the original gallery and HTML demo outside the test profile. The checks below cover the current 923-question version. A pilot requirement stays open until all of its conditions are met.
+Use an isolated browser profile and the production export. Keep the original gallery and HTML demo outside the test profile. The checks below cover the current 1,104-question version. A pilot requirement stays open until all of its conditions are met.
 
 | ID | Entry point and visibility | Observable acceptance condition | Evidence |
 | --- | --- | --- | --- |
@@ -22,6 +22,15 @@ Use an isolated browser profile and the production export. Keep the original gal
 | P03 | Notes and direct SQL link | View the answer, row trace, query, mistake, printable takeaway and practice link without JS. With JS change Pine to three tickets and check both counts. | Browser, print emulation and SQLite |
 | P04 | Discovery | Preview has no approved URLs. A production fixture indexes only the allowed guide and challenge. Every other HTML file stays noindex. | [Export](../tests/export.mjs) and [evidence](PHASE-1.md) |
 
+## Phase 14 acceptance
+
+| ID | Student outcome | Evidence |
+| --- | --- | --- |
+| J01 | Four independent 40-item forms, three transfers per chapter, all keys checked and 923 earlier questions preserved | [Matrix](JAVA.md), [compiler cases](../tests/JavaCompileCases.java), [runtime cases](../tests/JavaCases.java), [key and history tests](../tests/phase14.test.mts) |
+| J02 | Use timed and untimed full, chapter and topic scopes, resume after hints, flag, skip, revisit, submit once and practise an alternate | [Browser](../tests/phase14.js), [report](Java-report.png), [phone](Java-exam-phone.png) |
+| J03 | Print selected notes, preserve due priority, cover all skills, restore and undo | [Notes](Java-note.png), [rotation](../tests/networks.test.mts), [adaptive checks](../tests/phase14.test.mts) |
+| J04 | Install Java separately, reject failed or stale operations, carry forward only Networks during Phase 13 upgrade and resume offline twice | [Persistent cases](../tests/offline.cjs), [manifest tests](../tests/export.mjs), [results](PHASE-14.md) |
+
 ## Phase 13 acceptance
 
 | ID | Expected result | Evidence |
@@ -39,7 +48,7 @@ Use an isolated browser profile and the production export. Keep the original gal
 | OS01 | Each of 40 concepts has four different objectives and keys with worked feedback. Six skills have three reserved transfers each. | [Ledger](OS.md), [assertions](../tests/phase12.test.mts) |
 | OS02 | Reproduce numerical keys, adversarial execution, safety and replacement choices using independent models. | [Fixtures](../tests/os-traces.test.mts) |
 | OS03 | Recover both hints, maintain absolute clocks, reject stale writes, score once, retry after damaged text, print and navigate at phone widths. | [Browser](../tests/phase12.js), [report](OS-report.png) |
-| OS04 | Reach all 51 skills after due work. Preserve earlier IDs, backups and exhaustion rules. | [Planner](OS-planner.png), [rotation](../tests/phase8.test.mts), [recovery](../tests/phase10.test.mts) |
+| OS04 | Reach all 58 skills after due work. Preserve earlier IDs, backups and exhaustion rules. | [Planner](OS-planner.png), [rotation](../tests/phase8.test.mts), [recovery](../tests/phase10.test.mts) |
 | OS05 | Keep the Phase 11 Advanced DBMS draft intact through failure and two cold restarts. Install all three subjects within the original caps. | [Offline](../tests/offline.cjs), [measurements](PHASE-12.md) |
 
 ## Phase 11 acceptance
@@ -49,7 +58,7 @@ Use an isolated browser profile and the production export. Keep the original gal
 | B01 | 40 DBMS concepts, four independent forms, three reserved transfers per chapter, anchored keys and worked alternatives | [Matrix](DBMS.md), [key checks](../tests/phase11.test.mts) |
 | B02 | SQLite fixtures cover every executable example, errors, empty groups, duplicates, ties and nulls. Check histories and design counterexamples separately. | [SQL](../tests/sql.test.mts), [assumptions](DBMS.md#verification-and-sources) |
 | B03 | Topic, chapter, form, printable notes, progressive hints, scoring, retry after failed file and stale writes | [Walkthrough](../tests/phase11.js), [report](DBMS-report.png), [note](DBMS-note.png) |
-| B04 | Existing IDs and backups, 51-skill forecast, private revision, adaptive recovery and 24-hour rule | [Forms](../tests/phase11.test.mts), [transfer checks](../tests/phase10.test.mts), [planner](../tests/phase9.test.mts) |
+| B04 | Existing IDs and backups, 58-skill forecast, private revision, adaptive recovery and 24-hour rule | [Forms](../tests/phase11.test.mts), [transfer checks](../tests/phase10.test.mts), [planner](../tests/phase9.test.mts) |
 | B05 | Compressed and raw integrity, offline removal protection, stopped-server OOP and DBMS, exact Phase 10 draft, retry and older upgrades | [Upgrade suite](../tests/offline.cjs), [results and open gates](PHASE-11.md) |
 
 ## Phase 10 acceptance
@@ -59,7 +68,7 @@ Use an isolated browser profile and the production export. Keep the original gal
 | O01 | Four original 40-item forms cover the supplied OOP syllabus. Preserve 208 earlier prompts, 12 recipes and all 280 cards. Check keys, explanations, hints, option positions, public eligibility and transfers. | [Matrix](OOP.md), [technical checks](../tests/phase10.test.mts), [Java cases](../tests/OopCases.java) |
 | O02 | Choose a topic, chapter or form. Use notes, graded learning with two saved hints or self-study. Optional learning and assessment timers have different outcomes. | [Sets](OOP-sets.png), [note](OOP-note.png), [browser test](../tests/phase10.js) |
 | O03 | Withhold solutions during the assessment. Save flags, skips, choices and original deadline. Reject invalid plans, stale tabs and failed writes. Score once. Blanks create no weakness. | [Phone exam](OOP-exam-phone.png), [mock concurrency](../tests/mock-storage.js), [report](OOP-report.png) |
-| O04 | Show skill and concept accuracy, error categories, misconception feedback, follow-up and revision. Preserve delayed transfer rules, XP, backup merge and undo. Rotate all 51 skills after due work. | [Feedback](OOP-solution.png), [planner cases](../tests/phase9.test.mts), [results](PHASE-10.md) |
+| O04 | Show skill and concept accuracy, error categories, misconception feedback, follow-up and revision. Preserve delayed transfer rules, XP, backup merge and undo. Rotate all 58 skills after due work. | [Feedback](OOP-solution.png), [planner cases](../tests/phase9.test.mts), [results](PHASE-10.md) |
 | O05 | Verify bounded subject reads, damaged files and retry. Prove interrupted Phase 9 upgrade, earlier upgrades, cold restart and offline OOP. Keep modern assets within budget. | [Export check](../tests/export.mjs), [offline](../tests/offline.cjs), [measurement](PHASE-10.md) |
 
 ## Phase 9 acceptance
@@ -112,7 +121,7 @@ Use an isolated browser profile and the production export. Keep the original gal
 | ID | Pass condition | Evidence |
 | --- | --- | --- |
 | D01 | Preserve the original 48 active revisions and earlier wording. Validate five public and three reserved per skill, hints, keys and option feedback. | [Content ledger](CONTENT.md), [automated checks](../tests/phase5.test.mts) |
-| D02 | Display public counts and goals for all 51 skills and 12 subjects. Suggest another example after a miss and label exhausted sets. | [DSA](Coverage-dsa.png), [personal recommendation](Personalised-practice.png), [exhaustion](Coverage-exhausted.png) |
+| D02 | Display public counts and goals for all 58 skills and 12 subjects. Suggest another example after a miss and label exhausted sets. | [DSA](Coverage-dsa.png), [personal recommendation](Personalised-practice.png), [exhaustion](Coverage-exhausted.png) |
 | D03 | Draw two disjoint full mixed rounds from a fresh profile. Consume remaining unseen before repeats. Show shortfalls and rotate exhausted choices. | [Preview](Mock-repeat.png), [browser](../tests/phase5.js), [selection](../lib/coverage.ts) |
 | D04 | Keep reserve exposure, 24-hour eligibility, grading, XP, JSON and undo intact. Recover a real Phase 4 timed mock across failed update, retry and cold offline restart. | [Upgrade script](../tests/offline.cjs), [storage](../tests/mock-storage.js) |
 | D05 | Test filter focus, keyboard disclosure, phone, tablet, desktop, simulated zoom, reduced motion, print and the starter limits. | [Mobile question](New-question-phone.png), [QA record](PHASE-5.md) |
@@ -133,7 +142,7 @@ Use an isolated browser profile and the production export. Keep the original gal
 | ID | Observable requirement | Evidence |
 | --- | --- | --- |
 | S01 | Primary controls use the same sage gradient. Keyboard focus, disabled controls, dark code, print and reduced motion remain usable. Eight sections fit at 320 CSS pixels and simulated 200% zoom. | [Browser](../tests/phase3.js), [access](../tests/access.js), [screenshots](PHASE-3.md) |
-| S02 | Validate 51 skills, 923 active prompts, 2,769 distinct per-choice explanations within their items, 51 notes and recall cards. Grade a saved older revision. | [Tests](../tests/phase3.test.mts), [authoring evidence](CONTENT.md) |
+| S02 | Validate 58 skills, 1,104 active prompts, 3,312 distinct per-choice explanations within their items, 58 notes and recall cards. Grade a saved older revision. | [Tests](../tests/phase3.test.mts), [authoring evidence](CONTENT.md) |
 | S03 | Search by alias, combine with subject, clear empty results and return focus. Each seven-day base plan reaches all skills. | [Search](Search-phone.png), [browser](../tests/phase3.js) |
 | S04 | Hide warm-ups without pending work. Rank misses first, cap at three, use public examples and preserve delayed checks. | [Unit](../tests/phase3.test.mts), [warm-up](Last-minute.png) |
 | S05 | Read a real Phase 2 export, fail a damaged upgrade safely, retry, cold restart without a server and retain a timed answer and hint. | [Persistent browser](../tests/offline.cjs), [run record](PHASE-3.md) |

@@ -1,4 +1,10 @@
-import { netItems, osItems, dbItems, oopItems } from "./subjectBank.ts";
+import {
+  javaItems,
+  netItems,
+  osItems,
+  dbItems,
+  oopItems,
+} from "./subjectBank.ts";
 import { patterns } from "./content/patterns.ts";
 import { linear } from "./content/linear.ts";
 import { legacy } from "./content/legacy.ts";
@@ -41,6 +47,7 @@ const additions = [
   ...dbItems,
   ...osItems,
   ...netItems,
+  ...javaItems,
 ];
 export type ItemId =
   (typeof legacy)[number]["id"] | (typeof additions)[number]["id"];

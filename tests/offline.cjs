@@ -7,10 +7,11 @@ const { createServer } = require("node:http");
 const assert = require("node:assert/strict");
 const pack = JSON.parse(readFileSync("out/starter.json"));
 const phase3 = process.argv.includes("--phase3");
+const phase13 = process.argv.includes("--phase13");
 const phase12 = process.argv.includes("--phase12");
 const phase11 = process.argv.includes("--phase11");
 const phase10 = process.argv.includes("--phase10");
-const subjectUpgrade = phase12 || phase10 || phase11;
+const subjectUpgrade = phase13 || phase12 || phase10 || phase11;
 const phase9 = process.argv.includes("--phase9");
 const phase8 = process.argv.includes("--phase8");
 const phase7 = process.argv.includes("--phase7");
@@ -20,31 +21,34 @@ const phase4 = process.argv.includes("--phase4");
 const pinnedUpgrade =
   subjectUpgrade || phase9 || phase8 || phase7 || phase4 || phase5 || phase6;
 const upgrade = pinnedUpgrade || phase3 || process.argv.includes("--upgrade");
-let dir = phase12
-  ? "output/phase12-baseline"
-  : phase11
-    ? "output/phase11-baseline"
-    : phase10
-      ? "output/phase10-baseline"
-      : phase9
-        ? "output/phase9-baseline"
-        : phase8
-          ? "output/phase8-baseline"
-          : phase7
-            ? "output/phase7-baseline"
-            : phase6
-              ? "output/phase6-baseline"
-              : phase5
-                ? "output/phase5-baseline"
-                : phase4
-                  ? "output/phase4-baseline"
-                  : phase3
-                    ? "output/phase3-baseline"
-                    : upgrade
-                      ? "output/phase2-baseline"
-                      : "out";
+let dir = phase13
+  ? "output/phase13-baseline"
+  : phase12
+    ? "output/phase12-baseline"
+    : phase11
+      ? "output/phase11-baseline"
+      : phase10
+        ? "output/phase10-baseline"
+        : phase9
+          ? "output/phase9-baseline"
+          : phase8
+            ? "output/phase8-baseline"
+            : phase7
+              ? "output/phase7-baseline"
+              : phase6
+                ? "output/phase6-baseline"
+                : phase5
+                  ? "output/phase5-baseline"
+                  : phase4
+                    ? "output/phase4-baseline"
+                    : phase3
+                      ? "output/phase3-baseline"
+                      : upgrade
+                        ? "output/phase2-baseline"
+                        : "out";
 const baseline = JSON.parse(readFileSync(dir + "/starter.json"));
 const files = new Set([
+  ...(baseline.subjects ?? []).flatMap((s) => s.files.map((f) => f.url)),
   ...baseline.files.map((f) => f.url.split("?")[0]),
   ...pack.subjects.flatMap((s) => s.files.map((f) => f.url)),
   ...pack.files.map((f) => f.url.split("?")[0]),
@@ -76,13 +80,15 @@ const server = createServer((req, res) => {
   res.end(
     corrupt &&
       path ===
-        (phase12
-          ? "/os/scheduling-v1.bin"
-          : phase11
-            ? "/dbms/queries-v1.bin"
-            : phase10
-              ? "/oop/solid-v1.bin"
-              : "/challenge/placement-01/")
+        (phase13
+          ? "/networks/routes-v1.bin"
+          : phase12
+            ? "/os/scheduling-v1.bin"
+            : phase11
+              ? "/dbms/queries-v1.bin"
+              : phase10
+                ? "/oop/solid-v1.bin"
+                : "/challenge/placement-01/")
       ? "bad update"
       : readFileSync(dir + file),
   );
@@ -139,6 +145,10 @@ async function run() {
         ).cache,
     );
   const a = await active(p);
+  if (phase13) {
+    await click(p, "Download Networks");
+    await button(p, "Remove Networks").waitFor();
+  }
   const readProfile = (page) =>
     page.evaluate(
       () =>
@@ -165,6 +175,7 @@ async function run() {
       await click(page, "Practice");
       await click(page, "Subject sets");
       if (phase11) await click(page, "DBMS");
+      if (phase13) await click(page, "Networks (CN)");
       if (phase12) await click(page, "OS");
       await page.locator(".bookLevels button").nth(2).click();
       await page.getByLabel("Assessment timer").selectOption("timed");
@@ -233,27 +244,29 @@ async function run() {
   if (upgrade) {
     assert.equal(
       baseline.catalog,
-      phase12
-        ? 12
-        : phase11
-          ? 11
-          : phase10
-            ? 10
-            : phase9
-              ? 9
-              : phase8
-                ? 8
-                : phase7
-                  ? 7
-                  : phase6
-                    ? 6
-                    : phase5
-                      ? 5
-                      : phase4
-                        ? 4
-                        : phase3
-                          ? 3
-                          : undefined,
+      phase13
+        ? 13
+        : phase12
+          ? 12
+          : phase11
+            ? 11
+            : phase10
+              ? 10
+              : phase9
+                ? 9
+                : phase8
+                  ? 8
+                  : phase7
+                    ? 7
+                    : phase6
+                      ? 6
+                      : phase5
+                        ? 5
+                        : phase4
+                          ? 4
+                          : phase3
+                            ? 3
+                            : undefined,
     );
     const download = p.waitForEvent("download");
     await click(p, "Export JSON");
@@ -275,7 +288,13 @@ async function run() {
       if (subjectUpgrade) {
         assert.equal(
           pinned.form,
-          phase12 ? "os-v1-a-all" : phase11 ? "dbms-v1-a-all" : "oop-v1-a-all",
+          phase13
+            ? "networks-v1-a-all"
+            : phase12
+              ? "os-v1-a-all"
+              : phase11
+                ? "dbms-v1-a-all"
+                : "oop-v1-a-all",
         );
         assert.equal(pinned.plan.length, 40);
         assert.equal(pinned.plan[0].choice, 0);
@@ -366,94 +385,115 @@ async function run() {
   const restored = (await manifest()).active;
   assert.deepEqual(
     Object.keys(restored).sort(),
-    phase12
-      ? ["DBMS", "OOP", "OS"]
-      : phase11
-        ? ["DBMS", "OOP"]
-        : phase10
-          ? ["OOP"]
-          : [],
+    phase13
+      ? ["Networks"]
+      : phase12
+        ? ["DBMS", "OOP", "OS"]
+        : phase11
+          ? ["DBMS", "OOP"]
+          : phase10
+            ? ["OOP"]
+            : [],
   );
+  if (phase13) assert.ok(await button(p, "Remove Networks").isDisabled());
   if (phase12) assert.ok(await button(p, "Remove OS").isDisabled());
   if (!upgrade) {
     const before = await manifest();
     // Without a subject, an offline start must fail before exposure or clock creation.
     await click(p, "Close device settings");
     await context.setOffline(true);
-    await p.goto(root + "?preview#networks");
+    await p.goto(root + "?preview#java");
     const clean = await readProfile(p);
     await click(p, "Start Beginner assessment →");
     await p
-      .getByText(/Could not verify Networks/)
+      .getByText(/Could not verify Java/)
       .first()
       .waitFor();
     assert.deepEqual(await readProfile(p), clean);
     await context.setOffline(false);
     await p.goto(root);
     await click(p, "Offline & backup");
-    await button(p, "Download Networks").waitFor();
+    await button(p, "Download Java").waitFor();
     await p.route(
-      "**/networks/transport-v1.bin",
+      "**/java/workers-v1.bin",
       (route) => route.fulfill({ status: 200, body: "damaged" }),
       { times: 1 },
     );
-    await click(p, "Download Networks");
+    await click(p, "Download Java");
     await p.getByText(/Download failed/).waitFor();
     assert.deepEqual(await manifest(), before);
     await p.evaluate(() => {
       const put = Cache.prototype.put;
       Cache.prototype.put = function (...args) {
-        if (String(args[0]).includes("networks/")) {
+        if (String(args[0]).includes("java/")) {
           Cache.prototype.put = put;
           throw new DOMException("Quota", "QuotaExceededError");
         }
         return put.apply(this, args);
       };
     });
-    await click(p, "Download Networks");
+    await click(p, "Download Java");
     await p.waitForFunction(() =>
       Array.from(document.querySelectorAll("button")).some(
-        (b) => b.textContent === "Download Networks" && !b.disabled,
+        (b) => b.textContent === "Download Java" && !b.disabled,
       ),
     );
     assert.deepEqual(await manifest(), before);
     await p.getByText(/Download failed/).waitFor();
-    await click(p, "Download Networks");
-    await button(p, "Remove Networks").waitFor();
+    await click(p, "Download Java");
+    await button(p, "Remove Java").waitFor();
     const good = await manifest();
     // Tear down a separate tab after several new assets have been staged.
     const interrupted = await context.newPage();
     await interrupted.goto(root);
     await click(interrupted, "Offline & backup");
-    await button(interrupted, "Update Networks").waitFor();
-    await interrupted.route("**/networks/transport-v1.bin", () => {});
-    const partial = interrupted.waitForRequest("**/networks/transport-v1.bin");
-    await click(interrupted, "Update Networks");
+    await button(interrupted, "Update Java").waitFor();
+    await interrupted.route("**/java/workers-v1.bin", () => {});
+    const partial = interrupted.waitForRequest("**/java/workers-v1.bin");
+    await click(interrupted, "Update Java");
     await partial;
     await interrupted.close();
     assert.deepEqual(await manifest(), good);
     await p.route(
-      "**/networks/base-v1.bin",
+      "**/java/jcore-v1.bin",
       (route) => route.fulfill({ status: 200, body: "bad update" }),
       { times: 1 },
     );
-    await click(p, "Update Networks");
+    await click(p, "Update Java");
     await p.getByText(/Download failed/).waitFor();
     assert.deepEqual(await manifest(), good);
-    await click(p, "Remove Networks");
-    await button(p, "Download Networks").waitFor();
-    assert.equal((await manifest()).active.Networks, undefined);
+    await click(p, "Remove Java");
+    await button(p, "Download Java").waitFor();
+    assert.equal((await manifest()).active.Java, undefined);
     const other = await context.newPage();
     await other.goto(root);
     await click(other, "Offline & backup");
-    await button(other, "Download Networks").waitFor();
+    await button(other, "Download Java").waitFor();
     await Promise.all([
       click(p, "Download OOP"),
-      click(other, "Download Networks"),
+      click(other, "Download Java"),
     ]);
-    await button(p, "Remove Networks").waitFor();
+    await button(p, "Remove Java").waitFor();
     await button(p, "Remove OOP").waitFor();
     await other.close();
+    // A settings panel with no cross-tab notifications must not delete
+    // the replacement installed by a newer panel.
+    const stale = await context.newPage();
+    await stale.addInitScript(() => {
+      Object.defineProperty(window, "BroadcastChannel", { value: undefined });
+    });
+    await stale.goto(root);
+    await click(stale, "Offline & backup");
+    await button(stale, "Remove Java").waitFor();
+    const previous = await manifest();
+    await click(p, "Update Java");
+    await p.locator("button:enabled").filter({ hasText: "Update Java" }).waitFor();
+    const updated = await manifest();
+    assert.notEqual(updated.active.Java, previous.active.Java);
+    await click(stale, "Remove Java");
+    await stale.getByText(/Removal blocked/).waitFor();
+    assert.deepEqual(await manifest(), updated);
+    await stale.close();
     await p.setViewportSize({ width: 320, height: 760 });
     assert.ok(
       await p
@@ -464,25 +504,26 @@ async function run() {
     await p
       .locator(".subjectDownloads")
       .evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await p.screenshot({ path: "DOCS/Networks-packs-phone.png" });
+    await p.screenshot({ path: "DOCS/Java-packs-phone.png" });
     await p.setViewportSize({ width: 1220, height: 900 });
   }
-  for (const { name } of pack.subjects) {
-    if (!(await manifest()).active[name]) await click(p, "Download " + name);
-    await button(p, "Remove " + name).waitFor();
-  }
+  if (!phase13)
+    for (const { name } of pack.subjects) {
+      if (!(await manifest()).active[name]) await click(p, "Download " + name);
+      await button(p, "Remove " + name).waitFor();
+    }
   assert.equal(
     await p.evaluate(
       async () =>
         (await caches.keys()).filter((k) => k.startsWith("prepverse-pack-"))
           .length,
     ),
-    5,
+    phase13 ? 2 : 6,
   );
   if (!upgrade) {
     await p
       .locator(".subjectDownloads")
-      .screenshot({ path: "DOCS/Networks-packs.png" });
+      .screenshot({ path: "DOCS/Java-packs.png" });
   }
   await click(p, "Close device settings");
   if (!upgrade) {
@@ -502,6 +543,7 @@ async function run() {
     });
   watchResponses(p);
   await p.goto(root);
+  if (phase13) assert.deepEqual((await manifest()).active, restored);
   if (pinnedUpgrade) {
     assert.deepEqual(await readMock(p), pinned);
     await button(p, "Resume mock").waitFor();
@@ -518,6 +560,7 @@ async function run() {
   p = await start(true);
   watchResponses(p);
   await p.goto(root);
+  if (phase13) assert.deepEqual((await manifest()).active, restored);
   if (pinnedUpgrade) assert.deepEqual(await readMock(p), pinned);
   await click(p, "Resume mock");
   await p
@@ -567,7 +610,13 @@ async function run() {
   if (subjectUpgrade)
     await click(
       p,
-      phase12 ? "Back to OS" : phase11 ? "Back to DBMS" : "Back to OOP",
+      phase13
+        ? "Back to Networks"
+        : phase12
+          ? "Back to OS"
+          : phase11
+            ? "Back to DBMS"
+            : "Back to OOP",
     );
   else if (phase6 || phase8 || phase9) {
     await click(p, "Back to Companies");
@@ -607,7 +656,7 @@ async function run() {
     .getByRole("button", { name: "Practice", exact: true })
     .click();
   await p
-    .getByText(/770 available/)
+    .getByText(/930 available/)
     .first()
     .waitFor();
   await p.getByRole("searchbox").fill("cn");
@@ -619,7 +668,9 @@ async function run() {
   await click(p, "Exit set");
   await click(p, "Subject sets");
   p.on("requestfailed", (r) => console.error("failed", r.url(), r.failure()));
-  for (const book of ["OOP", "DBMS", "OS", "Networks"]) {
+  for (const book of phase13
+    ? ["Networks"]
+    : ["OOP", "DBMS", "OS", "Networks", "Java"]) {
     await click(p, book === "Networks" ? "Networks (CN)" : book);
     await click(p, "Start Beginner assessment →");
     await p.getByText("Question 1 of 40", { exact: true }).waitFor();
@@ -681,6 +732,7 @@ async function run() {
     phase4,
     phase5,
     phase6,
+    phase13,
     phase12,
     phase11,
     phase10,

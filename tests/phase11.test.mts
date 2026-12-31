@@ -59,7 +59,7 @@ test("preserve all Phase 10 descriptors and content, including the active legacy
   validateContent(items);
   assert.deepEqual(
     [items.length, publicItems.length, dbItems.length, dbNotes.length],
-    [923, 770, 178, 40],
+    [1104, 930, 178, 40],
   );
   assert.equal(new Set(dbItems.map((q) => q.explanation)).size, 178);
   assert.equal(new Set(dbItems.map((q) => q.prompt)).size, 178);

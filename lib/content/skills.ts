@@ -1,3 +1,4 @@
+import { javaSkills } from "./javaIndex.ts";
 import { netSkills } from "./netIndex.ts";
 import { osSkills } from "./osIndex.ts";
 import { dbSkills } from "./dbIndex.ts";
@@ -48,9 +49,71 @@ export const topics = [
   ...dbSkills,
   ...osSkills,
   ...netSkills,
+  ...javaSkills,
 ] as const;
 export type Topic = (typeof topics)[number];
 export const skills = {
+  jcore: {
+    id: "jcore",
+    subject: "Java",
+    name: "Core Java expressions",
+    rule: "Check operand types before evaluating. Assignment converts the result last.",
+    say: "Why can a long store the wrong product of two ints?",
+    answer:
+      "The int product may overflow before widening. Widen one operand first.",
+  },
+  jtypes: {
+    id: "jtypes",
+    subject: "Java",
+    name: "Java objects and conversions",
+    rule: "Resolve names and access first, then check conversions against the target type.",
+    say: "Can a null Integer be returned from an int method safely?",
+    answer: "No. Returning it requires unboxing and that fails at runtime.",
+  },
+  failure: {
+    id: "failure",
+    subject: "Java",
+    name: "Java exception paths",
+    rule: "Trace the original failure and every exit through cleanup in order.",
+    say: "Why inspect suppressed exceptions after automatic close?",
+    answer:
+      "A body failure can hide additional failures while resources close.",
+  },
+  containers: {
+    id: "containers",
+    subject: "Java",
+    name: "Java collections and ordering",
+    rule: "Choose an ordering and equality policy before choosing a collection.",
+    say: "Can two unequal values occupy one tree position?",
+    answer:
+      "Yes. A comparator returning zero treats them as equivalent in that tree.",
+  },
+  workers: {
+    id: "workers",
+    subject: "Java",
+    name: "Java threads and locks",
+    rule: "Name the shared state, its guard and the operations that must stay together.",
+    say: "Why does a visible counter still lose increments?",
+    answer:
+      "Read, add and write can interleave. Use an atomic update or one shared lock.",
+  },
+  pipeline: {
+    id: "pipeline",
+    subject: "Java",
+    name: "Java functions and streams",
+    rule: "Write the input and output of each stage. Identify when execution begins.",
+    say: "Why can an empty Optional skip an expensive mapping?",
+    answer: "There is no present element for the mapper to receive.",
+  },
+  retention: {
+    id: "retention",
+    subject: "Java",
+    name: "JVM memory and retention",
+    rule: "Draw paths from live roots. Break the path that outlives its purpose.",
+    say: "Why might a closed screen retain a large image?",
+    answer:
+      "A listener in a long-lived registry can still reference the screen and image.",
+  },
   base: {
     id: "base",
     name: "Network models and delay",
@@ -514,6 +577,13 @@ export const skills = {
   };
 };
 export const goals: Record<Topic, string> = {
+  jcore: "Trace JVM execution, operators, control flow and text edits.",
+  jtypes: "Resolve class contracts, package visibility and boxing.",
+  failure: "Separate compile-time obligations from runtime failures.",
+  containers: "Predict operations, generic bounds, removal and order.",
+  workers: "Distinguish visibility, progress and atomicity.",
+  pipeline: "Resolve functional targets and trace lazy transformations.",
+  retention: "Trace frames, reachability and collection algorithms.",
   base: "Match each service to a layer and compute end-to-end delay.",
   links: "Trace a frame from sender to next hop.",
   routes: "Select a matching prefix and justify the next hop.",
@@ -568,6 +638,19 @@ export const goals: Record<Topic, string> = {
   mutable: "Trace shared objects through mutations and copies.",
 };
 export const keywords: Record<Topic, string> = {
+  jcore:
+    "jre jdk javac jvm types operators loops switch strings stringbuilder stringbuffer",
+  jtypes:
+    "oop record classes interfaces abstract packages module autoboxing unboxing wrapper generics",
+  failure:
+    "checked unchecked custom exceptions try catch finally throw throws resources",
+  containers:
+    "generics arraylist linkedlist treeset hashset map hashmap treemap concurrenthashmap queue comparable comparator",
+  workers:
+    "concurrency multithreading synchronized volatile locks thread runnable executorservice futures",
+  pipeline:
+    "lambda modern functional interfaces optional streams method references",
+  retention: "stack heap memory leaks garbage collection gc retained objects",
   base: "topology mesh osi tcp/ip lan man wan layers bandwidth delay",
   links:
     "framing crc hamming stop sliding window mac arp csma cd ca ethernet switch",

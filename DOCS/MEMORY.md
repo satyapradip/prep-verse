@@ -1,10 +1,15 @@
 # Project memory
 
+## 1 January 2027 · Phase 14
+
+- [Java 21](JAVA.md) adds seven skills and 181 graded questions. Open #java and #java-notes. Preserve the original strings skill and all previous IDs. Totals are 1,104 graded, 930 public, 174 reserved, 58 skills, 12 subjects, 280 cards and 344 fixed subject definitions. Three slots a day cover the rotation on days 2–21.
+- Starter catalogue 14 keeps the four earlier subjects selectable. Java costs 33,573 bytes on request. Validate installed catalogue 13 separately from current downloads. The upgrade test kept only Networks through interruption and two cold starts. Keep [check results](PHASE-14.md), [the original request](PHASE-14-BRIEF.md) and [the next prompt](NEXT-PROMPT.md) together. Python is recommended next. Public release and educator approval remain pending.
+
 ## 31 December 2026 · Phase 13
 
 - [Computer Networks](NETWORKS.md) is the fourth assessed subject. Open #networks or #networks-notes. Six chapters add six skills, 160 public and 18 reserved items. Keep TCP byte streams separate. Totals are 923 graded, 770 public, 153 reserved, 51 skills, 12 subjects, 280 cards and 272 assessed subject definitions. Days 2–18 cover the full rotation after due work.
 - Catalogue 13 separates a 21-file starter (1,197,699 bytes) from optional OOP, DBMS, OS and Networks downloads. An upgrade carries existing subjects forward. Remove individual downloads without deleting progress. Preserve current and older drafts. See [architecture](ARCHITECTURE.md) and [verification](PHASE-13.md). Keep output/phase12-baseline for offline tests.
-- [Archived request](PHASE-13-BRIEF.md) · [Next prompt](NEXT-PROMPT.md). Java follows the supplied syllabus and has a 40-card book and local compiler. C remains a separate future curriculum decision. No public release or independent sign-off.
+- [Archived request](PHASE-13-BRIEF.md) · [Phase 14 brief](PHASE-14-BRIEF.md). Java follows the supplied syllabus and has a 40-card book and local compiler. C remains a separate future curriculum decision. No public release or independent sign-off.
 
 ## 31 December 2026 · Phase 12
 

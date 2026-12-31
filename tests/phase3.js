@@ -40,8 +40,8 @@ async page=>{
   });
   assert(Math.min(...ratios)>=4.5,'low button contrast');
   await nav('Practice');
-  await show('51 skills');
-  assert(await p.locator('.catalogue .task').count()===51,'incomplete library');
+  await show('58 skills');
+  assert(await p.locator('.catalogue .task').count()===58,'incomplete library');
   assert(!await p.locator('.warmup').count(),'fake weak topics');
   await shot("Library");
   await search.focus();
@@ -84,7 +84,7 @@ async page=>{
   await resize(1280);await shot('Last-minute');
   await click('Practise 1 skill');await show('AB and then CD');
   await click('Exit set');await nav("Notes");
-  assert(await p.locator('.quickSheet article').count()===51,'notes coverage');
+  assert(await p.locator('.quickSheet article').count()===58,'notes coverage');
   await p.emulateMedia({media:'print'});
   assert(await p.locator('.warmup').isHidden(),'print controls');
   await p.emulateMedia({media:'screen'});
@@ -106,15 +106,15 @@ async page=>{
   await shot('Code-sage');
   await click('Exit set');await nav("Planner");
   const names=new Set();
-  for(let i=0;i<18;i++){
+  for(let i=0;i<21;i++){
     if(i===7||i===14)await click('Next week');
     await p.locator('.week button').nth(i%7).click();
     for(const n of await p.locator('.planGrid .task strong').allInnerTexts())names.add(n);
   }
-  assert(names.size===51,'planner coverage');
-  await show('Days 15–18');
+  assert(names.size===58,'planner coverage');
+  await show('Days 15–21');
   assert(await button("Next week").isDisabled(),"forecast end");
-  await resize(320);await checkWidth('week 3');await shot("Networks-planner");
+  await resize(320);await checkWidth('week 3');await shot("Java-planner");
   await click("Previous week");await show('Days 8–14');await resize(1360);
   await p.goto(root+'sql/count-after-left-join/');
   assert(await gradient(p.locator('article .cta'))===primary,'guide action');

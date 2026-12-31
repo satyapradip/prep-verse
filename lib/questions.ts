@@ -14,6 +14,13 @@ import {
   ListTree,
 } from "lucide-react";
 const icons = {
+  jcore: Coffee,
+  jtypes: Boxes,
+  failure: Braces,
+  containers: ListTree,
+  workers: Network,
+  pipeline: ArrowLeftRight,
+  retention: Layers3,
   base: Network,
   links: ArrowLeftRight,
   routes: Network,
