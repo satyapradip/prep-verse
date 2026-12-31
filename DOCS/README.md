@@ -4,6 +4,8 @@
 
 ## Combined student workspace
 
+[Phase 15 evidence](PHASE-15.md) · [Python matrix](PYTHON.md) · [Python 3.14 practice](http://127.0.0.1:4382/#python) · [Python notes](http://127.0.0.1:4382/#python-notes) · [Six downloads](Python-packs.png)
+
 [Phase 14 evidence](PHASE-14.md) · [Java answer matrix](JAVA.md) · [Java 21 practice](http://127.0.0.1:4382/#java) · [Java notes](http://127.0.0.1:4382/#java-notes) · [Five downloads](Java-packs.png)
 
 [Phase 13 evidence](PHASE-13.md) · [Networks matrix](NETWORKS.md) · [Practice](http://127.0.0.1:4382/#networks) · [Notes](http://127.0.0.1:4382/#networks-notes) · [Subject downloads](Networks-packs.png)
@@ -12,7 +14,7 @@
 
 [Phase 11 evidence](PHASE-11.md) · [DBMS matrix](DBMS.md) · [DBMS assessments](http://127.0.0.1:4382/#dbms) · [DBMS notes](http://127.0.0.1:4382/#dbms-notes)
 
-[Phase 10 evidence](PHASE-10.md) · [OOP matrix](OOP.md) · [Authoring](CONTENT.md) · [Phase 15 master prompt](NEXT-PROMPT.md) · [Two-group script](LAUNCH.md#two-group-script)
+[Phase 10 evidence](PHASE-10.md) · [OOP matrix](OOP.md) · [Authoring](CONTENT.md) · [Phase 16 master prompt](NEXT-PROMPT.md) · [Two-group script](LAUNCH.md#two-group-script)
 
 Try the [placement diagnostic](http://127.0.0.1:4382/#diagnostic) in Sprints. See [area results](Diagnostic-report.png), then open your [revision plan](http://127.0.0.1:4382/#revision) from Planner. [Phone](Diagnostic-phone.png) · [Print preview](Diagnostic-print.png)
 
@@ -32,7 +34,7 @@ For offline practice, run `npm.cmd run check` then `python -m http.server 4382 -
 
 Run `npm ci` and `npm run dev` from the project root, then open [the student workspace](http://localhost:3000/). The app combines the five selected concepts in one interface. Start a mix, use a hint and check Review. Submitted progress stays in this browser. The [original studies](http://localhost:3000/designs/) use sample data.
 
-Try [Placement challenge 01](http://localhost:3000/challenge/placement-01/) from Sprints or the [interactive SQL guide](http://localhost:3000/sql/count-after-left-join/) from Notes. Both routes are local previews. Search [Practice](Library.png) for CN or OOPS. The library covers 58 skills across 12 subjects, with at least five public practice examples and three reserved checks per skill. See [coverage](Coverage-dsa.png) and [repeated rounds](Mock-repeat.png).
+Try [Placement challenge 01](http://localhost:3000/challenge/placement-01/) from Sprints or the [interactive SQL guide](http://localhost:3000/sql/count-after-left-join/) from Notes. Both routes are local previews. Search [Practice](Library.png) for CN or OOPS. The library covers 65 skills across 12 subjects, with at least five public practice examples and three reserved checks per skill. See [coverage](Coverage-dsa.png) and [repeated rounds](Mock-repeat.png).
 
 [Phone screenshot](Workspace-390.png) · [Challenge](Challenge.png) · [Result](Challenge-result.png) · [Guide](SQL-guide.png)
 
@@ -74,7 +76,7 @@ Indicative schedule for one full-time builder with part-time technical review. S
 
 ### Original engineering backlog
 
-The [verification record](PHASE-3.md) covers the sage-green redesign, expanded library and offline upgrades. The [mock milestone](PHASE-4.md) adds configurable rehearsal. [Phase 5](PHASE-5.md) adds deeper practice and rotation. [Phase 6](PHASE-6.md) adds company paths. [Phase 7](PHASE-7.md) adds placement foundations and printable revision. [Phase 8](PHASE-8.md) adds DSA traces, interviews and a two-week planner. [Phase 9](PHASE-9.md) adds mixed recognition, subject sets and short notes. [Phase 10](PHASE-10.md) adds an assessed OOP curriculum. [Phase 11](PHASE-11.md) adds DBMS with SQL. [Phase 12](PHASE-12.md) adds Operating Systems. [Phase 13](PHASE-13.md) adds Computer Networks and separate offline subject downloads. [Phase 14](PHASE-14.md) adds Java 21. The [next milestone](NEXT-PROMPT.md) proposes Python. Public release requires a separate decision.
+The [verification record](PHASE-3.md) covers the sage-green redesign, expanded library and offline upgrades. The [mock milestone](PHASE-4.md) adds configurable rehearsal. [Phase 5](PHASE-5.md) adds deeper practice and rotation. [Phase 6](PHASE-6.md) adds company paths. [Phase 7](PHASE-7.md) adds placement foundations and printable revision. [Phase 8](PHASE-8.md) adds DSA traces, interviews and a two-week planner. [Phase 9](PHASE-9.md) adds mixed recognition, subject sets and short notes. [Phase 10](PHASE-10.md) adds an assessed OOP curriculum. [Phase 11](PHASE-11.md) adds DBMS with SQL. [Phase 12](PHASE-12.md) adds Operating Systems. [Phase 13](PHASE-13.md) adds Computer Networks and separate offline subject downloads. [Phase 14](PHASE-14.md) adds Java 21. [Phase 15](PHASE-15.md) adds Python 3.14. The [next milestone](NEXT-PROMPT.md) proposes DSA. Public release requires a separate decision.
 
 1. **Content** — define a skill, four variants, answer keys, hint, runnable fixture, short note and editorial review record for counting after a left join. Fail the build on broken references or wrong outputs.
 2. **Practice** — render a guest question immediately. Support keyboard, touch, untimed, optional clock, stuck, hint and first submission. Freeze the first result on refresh.

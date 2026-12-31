@@ -14,6 +14,13 @@ import {
   ListTree,
 } from "lucide-react";
 const icons = {
+  syntax: Braces,
+  sequences: Boxes,
+  pyobjects: ListTree,
+  iterables: ArrowLeftRight,
+  pyfiles: Database,
+  modules: Layers3,
+  pyruntime: Network,
   jcore: Coffee,
   jtypes: Boxes,
   failure: Braces,

@@ -58,7 +58,7 @@ test("preserve all Phase 13 descriptors and content, including the active legacy
   validateContent(items);
   assert.deepEqual(
     [items.length, publicItems.length, javaItems.length, javaNotes.length],
-    [1104, 930, 181, 40],
+    [1285, 1090, 181, 40],
   );
   assert.equal(new Set(javaItems.map((q) => q.explanation)).size, 181);
   assert.equal(new Set(javaItems.map((q) => q.prompt)).size, 181);

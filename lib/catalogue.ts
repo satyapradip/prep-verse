@@ -1,4 +1,5 @@
 import {
+  pyItems,
   javaItems,
   netItems,
   osItems,
@@ -48,6 +49,7 @@ const additions = [
   ...osItems,
   ...netItems,
   ...javaItems,
+  ...pyItems,
 ];
 export type ItemId =
   (typeof legacy)[number]["id"] | (typeof additions)[number]["id"];

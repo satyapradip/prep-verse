@@ -1,6 +1,6 @@
 # Authoring a Prepverse skill
 
-[Current library](PHASE-14.md) · [Subject sets](CURRICULUM.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
+[Current library](PHASE-15.md) · [Subject sets](CURRICULUM.md) · [Validation](../lib/catalogue.ts) · [Tests](../tests/phase3.test.mts)
 
 ## Add a skill
 
@@ -12,15 +12,19 @@
 
 ## Mock eligibility
 
-Only public examples (at least five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 930 items. Generic mocks remain capped at 24. Published subject forms may contain 40. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
+Only public examples (at least five per skill) may enter the [mock engine](../lib/mock.ts). Every active item keeps its role across revisions. The public pool contains 1,090 items. Generic mocks remain capped at 24. Published subject forms may contain 40. A single-skill subject has only five eligible prompts. Show repeats and reduce the requested length when necessary. Review new content against the existing pool before increasing the cap.
 
 ## Preserve history
 
 Keep [the original questions](../lib/content/legacy.ts), the [legacy feedback](../lib/content/feedback.ts) and [v1 mappings](../lib/storage.ts) readable. Append a revision to the catalogue in increasing order for wording changes. Keep ID, skill and role stable. Open sets display and grade their exact revision. Imported attempts preserve their original result. For example, os.order revision 2 states the unique lock ordering explicitly. The key is unchanged. If a grading defect appears, pause use of the item until a correction and migration policy is tested. Never silently rescore old results or recycle a retired ID.
 
+## Phase 15 verification ledger
+
+[Python coverage](PYTHON.md) links the 40 public progressions and 21 transfers to official sources. Check the [author fixtures](../tests/python_cases.py) and [exact answer strings](../tests/phase15.test.mts) separately from the [position index](../lib/content/pythonIndex.ts). The catalogue totals 1,285 graded questions, 1,090 public and 195 reserved across 65 skills with 3,855 individual wrong-choice explanations.
+
 ## Phase 14 verification ledger
 
-[Java references and keys](JAVA.md) cover [seven files](../public/java) and the [answer rotation](../lib/content/javaIndex.ts). The bank now contains 1,104 graded prompts, 930 public and 174 reserved across 58 skills with 3,312 wrong-choice explanations. [Verification](PHASE-14.md) includes compilation and deterministic counterexamples. Keep independent review open.
+[Java references and keys](JAVA.md) cover [seven files](../public/java) and the [answer rotation](../lib/content/javaIndex.ts). The Phase 14 bank contained 1,104 graded prompts, 930 public and 174 reserved across 58 skills with 3,312 wrong-choice explanations. [Verification](PHASE-14.md) includes compilation and deterministic counterexamples. Keep independent review open.
 
 ## Phase 13 verification ledger
 

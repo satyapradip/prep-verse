@@ -41,16 +41,16 @@ function answer(id: ItemId) {
   const q = question(id);
   return q.choices[q.key];
 }
-test("1104 active prompts meet the five plus three contract and all goals are present", () => {
+test("1285 active prompts meet the five plus three contract and all goals are present", () => {
   assert.equal(
     createHash("sha256")
       .update(JSON.stringify(items.slice(0, 96)))
       .digest("hex"),
     "bd65ff6d610e1d251d8d923fddba73bd602e16f307c4315f8180f571d52b5db1",
   );
-  assert.equal(items.length, 1104);
-  assert.equal(publicItems.length, 930);
-  assert.equal(items.flatMap((q) => q.reasons.filter(Boolean)).length, 3312);
+  assert.equal(items.length, 1285);
+  assert.equal(publicItems.length, 1090);
+  assert.equal(items.flatMap((q) => q.reasons.filter(Boolean)).length, 3855);
   for (const t of topics) {
     assert.ok(goals[t].trim());
     const n = publicItems.filter((q) => q.topic === t).length;
@@ -351,6 +351,7 @@ test("all filters, warm-up recommendations and mock draws stay in the public poo
         subject === "DBMS" ||
         subject === "OS" ||
         subject === "Java" ||
+        subject === "Python" ||
         subject === "Networks"
         ? 165
         : 5 * list.length,
@@ -363,9 +364,9 @@ test("all filters, warm-up recommendations and mock draws stay in the public poo
   }
   assert.equal(recommend(initial, []), null);
 });
-test("thirty-eight 24-question rounds are disjoint, the next takes remaining unseen first, previews stay pinned", () => {
+test("forty-five 24-question rounds are disjoint, the next takes remaining unseen first, previews stay pinned", () => {
   let state = initial;
-  for (const [i, expected] of [...Array(38).fill(0), 6].entries()) {
+  for (const [i, expected] of [...Array(45).fill(0), 14].entries()) {
     const p = preview(state, all);
     const started = startMock(state, all, "r" + i, 100 + i);
     assert.equal(p.repeats, expected);
@@ -381,7 +382,7 @@ test("thirty-eight 24-question rounds are disjoint, the next takes remaining uns
   }
   assert.equal(coverageFor(state).unseen, 0);
   assert.equal(state.attempts.length, 0);
-  assert.equal(state.seen.length, 930);
+  assert.equal(state.seen.length, 1090);
   assert.ok(state.seen.every((id) => question(id).role === "practice"));
 });
 test("subject and skill rotation handle small and exhausted mocks without immediate reuse", () => {
@@ -488,7 +489,7 @@ test("recommendations explain misses, keep the delay and respect filters and bac
 test("a report prioritises the most frequent missed skill, ignoring unanswered items", () => {
   const s = startMock(
     initial,
-    { ...preset("placement"), subjects: ["SQL", "Python"], count: 5 },
+    { ...preset("placement"), subjects: ["SQL", "JavaScript"], count: 5 },
     "frequency",
     10,
   );
@@ -502,6 +503,6 @@ test("a report prioritises the most frequent missed skill, ignoring unanswered i
     );
   }
   const result = transition(snapshot, { type: "submit" }, 20);
-  assert.equal(debrief(result.mock!).target, "mutable");
+  assert.equal(debrief(result.mock!).target, "js");
   assert.equal(result.state.pending.length, 2);
 });

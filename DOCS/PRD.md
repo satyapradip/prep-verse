@@ -44,6 +44,10 @@ The [expanded library](PHASE-3.md) has 48 active prompts, 12 skills and 10 subje
 
 [Mixed recognition](PHASE-9.md) presents two original unlabelled situations for each of eight patterns. Give a choice of untimed or 90 seconds per problem, two hints, an explanation of the tempting alternative, private retry and optional graded next practice. Extend the graded bank to 208. Preserve due work and cover 26 skills in nine base days. [Subject study](CURRICULUM.md) supports a single concept, chapter, full subject and company navigation. Seven subjects have four 40-question self-study levels with shared concept content. Show the difference between self-study and graded assessment. Keep targeted notes printable.
 
+## Phase 15 scope
+
+Students can trace a Python 3.14 snippet, diagnose an exception and distinguish a language rule from a CPython assumption. [All 40 topics](PYTHON.md) support four graded levels, seven chapter choices, learning with hints, printable examples and alternate practice. Only fresh independent due work clears a weakness. Keep existing progress and optional subject choices through replacement and recovery.
+
 ## Phase 14 scope
 
 A learner can predict whether Java 21 code compiles, trace a result or explain a failure. Use the [four full forms](JAVA.md), seven chapters, 40 topic ladders and targeted learning. Keep error tags specific, separate self-study from XP and prioritize due work. Add Java to offline settings on request and preserve the exact subject subset across upgrades. [Test evidence](PHASE-14.md).

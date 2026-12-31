@@ -24,11 +24,11 @@ async page=>{
  if(!await page.locator('.choice').first().evaluate(e=>document.activeElement===e))errors.push('Expected option focus');
  await page.keyboard.press('Space');
  await page.getByText('Check answer').click();
- await page.getByText('Exit set').click();
+ await page.getByRole('button',{name:'Exit set',exact:true}).click();
  await page.locator('nav button').filter({hasText:'Notes'}).click();
  await page.getByText('Print notes').waitFor();
  await page.emulateMedia({media:'print'});
- if(await page.locator('.rail').isVisible()||await page.locator('button:visible').count()||await page.locator('article:visible').count()!==58)errors.push('Print visibility');
+ if(await page.locator('.rail').isVisible()||await page.locator('button:visible').count()||await page.locator('article:visible').count()!==65)errors.push('Print visibility');
  await page.emulateMedia({media:'screen'});
  await page.evaluate(()=>{window.confirm=()=>false});
  await page.getByText('Reset progress').click();

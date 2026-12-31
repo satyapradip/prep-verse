@@ -1,5 +1,9 @@
 # Combined design for Prep-verse
 
+## Python 3.14
+
+Place the version and CPython assumptions near the [scope choices](Python-sets-phone.png). Preserve whitespace in [code](Python-intersection.png) and keep [keyboard navigation](Python-exam-phone.png) available during timed work. Keep both [hints](Python-hints.png) in learning mode. Show explanations and the [next step](Python-report.png) after submission. Use the same sage action and print only the [filtered notes](Python-note.png).
+
 **Selected by the user** · Combine all five concepts according to the task. The student starts at Today. A persistent navigation area becomes a labelled grid on smaller screens. During a set, keep the prompt, timer, hint, exit and answer controls visible without the rest of the dashboard. Use shared DM Sans typography and sage-green primary actions. Limit stronger colour changes to the work area.
 
 [Current desktop](Workspace-1360.png) · [Current phone](Workspace-390.png) · [Visibility and acceptance](ACCEPTANCE.md)

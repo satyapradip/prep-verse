@@ -2,6 +2,10 @@
 
 1 January 2027 · [Try subject sets](http://127.0.0.1:4382/#sets) · [Try notes](http://127.0.0.1:4382/#notes) · [Phase 10](PHASE-10.md)
 
+## Graded Python
+
+[Practice](http://127.0.0.1:4382/#python) and [notes](http://127.0.0.1:4382/#python-notes) cover the [40 supplied concepts](PYTHON.md) for Python 3.14. Seven chapters give 28 chapter assessments, 40 mixed-level topic ladders and four 40-item forms. Each chapter has three separate delayed transfers. The existing Python mutability pool remains available. Download Python for offline assessments. [Evidence](PHASE-15.md).
+
 ## Graded Java
 
 [Practice](http://127.0.0.1:4382/#java) and [notes](http://127.0.0.1:4382/#java-notes) follow all seven supplied chapters. Four distinct Java 21 assessments, 28 chapter forms and 40 topic progressions use 160 original public questions. Each chapter has a separate adaptive skill and three reserved transfers. Java questions require the optional Java download offline. The earlier String equality skill stays in the core. [Coverage](JAVA.md) · [Results](PHASE-14.md).
@@ -22,7 +26,7 @@
 
 [OOP matrix](OOP.md) covers the entire supplied OOP outline with one original item per concept in each of four independent public forms. In Practice → Subject sets → OOP, use Graded assessment for all 40 questions or narrow by chapter or topic. A chapter keeps the chosen level. A topic combines the four levels. Learn with hints offers one public question. Each [note](OOP-note.png) has an extra example, a trap or contrast, a graded link and a self-study link.
 
-The seven new skills track related decisions. Each has three reserved transfers in addition to the public material. A weak skill can cover several concepts, so read the topic accuracy table for finer detail. Python and DSA remain self-study at this depth. Earlier graded skills remain in Graded topics. The table below describes the original shared study library.
+The seven new skills track related decisions. Each has three reserved transfers in addition to the public material. A weak skill can cover several concepts, so read the topic accuracy table for finer detail. DSA remains self-study at this depth. Earlier graded skills remain in Graded topics. The table below describes the original shared study library.
 
 ## Where to go
 
@@ -31,7 +35,7 @@ The seven new skills track related decisions. Each has three reserved transfers 
 | Answer a scored question | Practice → Graded topics | Public exposure and graded results, with XP and independent Review rules |
 | Work on one concept | Practice → Subject sets → choose a term, or drill directly from Notes | Four questions, one per level. Graded mode records submitted answers |
 | Work on one chapter | Subject sets → Chapter → choose a level | One exercise per concept. Graded mode preserves answers and flags |
-| Practise an entire subject | Subject sets → Whole subject → choose a level | 40 decisions. Use graded forms for OOP, DBMS, OS and Networks, or private self-study for any book |
+| Practise an entire subject | Subject sets → Whole subject → choose a level | 40 decisions. Use graded forms for OOP, DBMS, OS, Networks, Java and Python, or private self-study for any book |
 | Rehearse an employer path | Practice → By company | Original graded mocks use the usual transaction. Spoken tasks remain private |
 | Decide how to begin | Code lab → Choose a pattern | Three private choices and worked feedback. A separate deliberate graded action can create evidence |
 | Trace or explain a known method | Code lab → Trace or Interview | Predictions and private checklists clear on leaving |

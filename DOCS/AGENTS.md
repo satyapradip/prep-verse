@@ -44,7 +44,8 @@ Use [the transactional adapter](../lib/database.ts) for mutations. The localStor
 
 16. For [Phase 13](PHASE-13.md), read the [Networks ledger](NETWORKS.md). Run [deterministic models](../tests/networks.test.mts), [form checks](../tests/phase13.test.mts), [browser walkthrough](../tests/phase13.js) and all prior checks. Verify the app shell and each subject independently. Add --phase12 to the offline matrix. Preserve the verified Phase 13 export at output/phase13-baseline before the next milestone. Never probe a live network or run student code.
 
-17. For [Phase 14](PHASE-14.md), check the [Java key and reference ledger](JAVA.md), [forms](../tests/phase14.test.mts) and [walkthrough](../tests/phase14.js). Run the positive and diagnostic compiler fixtures separately as documented. Keep learner input inert. Include --phase13 with only Networks installed in the offline matrix. Save a verified output/phase14-baseline before the next milestone.
+17. For [Phase 14](PHASE-14.md), check the [Java key and reference ledger](JAVA.md), [forms](../tests/phase14.test.mts) and [walkthrough](../tests/phase14.js). Run the positive and diagnostic compiler fixtures separately as documented. Keep learner input inert. Include --phase13 with only Networks installed in the offline matrix.
+18. For [Phase 15](PHASE-15.md), follow the [Python ledger](PYTHON.md), run `python -I -B tests/python_cases.py` on GIL-enabled CPython 3.14 and include the [browser flow](../tests/phase15.js). Run --phase14 with Java and Networks. Preserve an unchanged verified output/phase15-baseline before Phase 16.
 
 ## Milestone handoff
 

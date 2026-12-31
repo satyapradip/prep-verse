@@ -300,40 +300,43 @@ function Starter({ unfinished }: { unfinished: boolean }) {
                   Ready offline
                 </strong>
                 {label(saved)}
-                {saved.catalog === 13 && (
+                {(saved.catalog === 13 || saved.catalog === 14) && (
                   <p>
-                    Earlier pack · Update the starter to add Java. Your subject
-                    choices carry over.
+                    Earlier pack · Update the starter to add Python. Your
+                    subject choices carry over.
                   </p>
                 )}
-                {saved.catalog !== 14 && saved.catalog !== 13 && (
-                  <p>
-                    Earlier pack ·{" "}
-                    {saved.catalog === undefined
-                      ? 20
-                      : saved.catalog === 12
-                        ? 745
-                        : saved.catalog === 11
-                          ? 567
-                          : saved.catalog === 10
-                            ? 389
-                            : saved.catalog === 9
-                              ? 208
-                              : saved.catalog === 8
-                                ? 184
-                                : saved.catalog === 7
-                                  ? 160
-                                  : saved.catalog === 6
-                                    ? 112
-                                    : saved.catalog === 5
-                                      ? 96
-                                      : 48}{" "}
-                    questions. Update before using the expanded library offline.
-                  </p>
-                )}
+                {saved.catalog !== 15 &&
+                  saved.catalog !== 14 &&
+                  saved.catalog !== 13 && (
+                    <p>
+                      Earlier pack ·{" "}
+                      {saved.catalog === undefined
+                        ? 20
+                        : saved.catalog === 12
+                          ? 745
+                          : saved.catalog === 11
+                            ? 567
+                            : saved.catalog === 10
+                              ? 389
+                              : saved.catalog === 9
+                                ? 208
+                                : saved.catalog === 8
+                                  ? 184
+                                  : saved.catalog === 7
+                                    ? 160
+                                    : saved.catalog === 6
+                                      ? 112
+                                      : saved.catalog === 5
+                                        ? 96
+                                        : 48}{" "}
+                      questions. Update before using the expanded library
+                      offline.
+                    </p>
+                  )}
               </>
             ) : broken ? (
-              "Offline copy incomplete. Download again to repair. If the index is unreadable, repair includes all five subjects."
+              "Offline copy incomplete. Download again to repair. If the index is unreadable, repair includes all six subjects."
             ) : busy ? (
               "Checking files…"
             ) : (

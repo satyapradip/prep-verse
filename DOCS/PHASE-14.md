@@ -1,6 +1,6 @@
 # Phase 14 · Java 21
 
-1 January 2027 IST · [Archived brief](PHASE-14-BRIEF.md) · [Coverage, answer ledger and official references](JAVA.md) · [Acceptance](ACCEPTANCE.md) · [Phase 15](NEXT-PROMPT.md)
+1 January 2027 IST · [Archived brief](PHASE-14-BRIEF.md) · [Coverage, answer ledger and official references](JAVA.md) · [Acceptance](ACCEPTANCE.md) · [Phase 15](PHASE-15-BRIEF.md)
 
 ## Try the study loop
 

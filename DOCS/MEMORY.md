@@ -1,5 +1,10 @@
 # Project memory
 
+## 1 January 2027 · Phase 15
+
+- [Python](PYTHON.md) adds 160 public decisions and 21 transfers across seven skills. Keep mutable and all previous IDs. Use #python and #python-notes. The library has 1,285 graded questions, 1,090 public, 195 reserved, 65 skills, 12 subjects, 416 fixed definitions, 12 company recipes and 280 concept cards. Planner covers 23 days.
+- Catalogue 15 includes six optional subjects. Preserve installed 13 and 14 subsets. [Evidence](PHASE-15.md) includes the damaged upgrade with Advanced Java, Networks retained and four unselected books. Remain local, with discovery off. [Phase 16](NEXT-PROMPT.md) proposes DSA.
+
 ## 1 January 2027 · Phase 14
 
 - [Java 21](JAVA.md) adds seven skills and 181 graded questions. Open #java and #java-notes. Preserve the original strings skill and all previous IDs. Totals are 1,104 graded, 930 public, 174 reserved, 58 skills, 12 subjects, 280 cards and 344 fixed subject definitions. Three slots a day cover the rotation on days 2–21.

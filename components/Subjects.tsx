@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { SubjectPractice } from "./SubjectPractice";
+import { pyNotes } from "../lib/content/pythonNotes";
 import { javaNotes } from "../lib/content/javaNotes";
 import { netNotes } from "../lib/content/netNotes";
 import { osNotes } from "../lib/content/osNotes";
@@ -45,21 +46,24 @@ export function Subjects({
   const { book, group } = selection;
   const [graded, grade] = useState(true);
   const assessed =
+    book === "Python" ||
     book === "Java" ||
     book === "Networks" ||
     book === "OOP" ||
     book === "DBMS" ||
     book === "OS";
   const extra =
-    book === "Java"
-      ? javaNotes
-      : book === "Networks"
-        ? netNotes
-        : book === "OS"
-          ? osNotes
-          : book === "DBMS"
-            ? dbNotes
-            : oopNotes;
+    book === "Python"
+      ? pyNotes
+      : book === "Java"
+        ? javaNotes
+        : book === "Networks"
+          ? netNotes
+          : book === "OS"
+            ? osNotes
+            : book === "DBMS"
+              ? dbNotes
+              : oopNotes;
   const assessment = assessed && graded;
   const [level, choose] = useState(0);
   const [query, search] = useState("");
@@ -114,6 +118,12 @@ export function Subjects({
             ? "Choose a full form, a chapter or one topic. Each level has its own original questions."
             : "Practise a full subject or narrow it to a chapter. Each level revisits the same concepts in a different way."}
       </p>
+      {book === "Python" && (
+        <p>
+          <strong>Python 3.14</strong> · Trace each example in a fresh script.
+          CPython questions assume a GIL-enabled build unless stated.
+        </p>
+      )}
       {book === "Java" && (
         <p>
           <strong>Java 21</strong> · Assume standard library imports and valid
@@ -171,15 +181,17 @@ export function Subjects({
               value={query}
               onChange={(e) => search(e.target.value)}
               placeholder={
-                book === "Java"
-                  ? "Try boxing or stream"
-                  : book === "Networks"
-                    ? "Try CIDR or flow control"
-                    : book === "OS"
-                      ? "Try paging or SRTF"
-                      : book === "DBMS"
-                        ? "Try joins or BCNF"
-                        : "Find a concept"
+                book === "Python"
+                  ? "Try generators or MRO"
+                  : book === "Java"
+                    ? "Try boxing or stream"
+                    : book === "Networks"
+                      ? "Try CIDR or flow control"
+                      : book === "OS"
+                        ? "Try paging or SRTF"
+                        : book === "DBMS"
+                          ? "Try joins or BCNF"
+                          : "Find a concept"
               }
             />
           </label>

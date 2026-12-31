@@ -1,3 +1,4 @@
+import { pySkills } from "./content/pythonIndex.ts";
 import { javaSkills } from "./content/javaIndex.ts";
 import { netSkills } from "./content/netIndex.ts";
 import { osSkills } from "./content/osIndex.ts";
@@ -46,6 +47,7 @@ export const tracks = {
     ...osSkills,
     ...netSkills,
     ...javaSkills,
+    ...pySkills,
   ],
   TCS: [
     "aptitude",
@@ -79,6 +81,7 @@ export const tracks = {
     ...osSkills,
     ...netSkills,
     ...javaSkills,
+    ...pySkills,
   ],
   Amazon: [
     "dsa",
@@ -112,6 +115,7 @@ export const tracks = {
     ...osSkills,
     ...netSkills,
     ...javaSkills,
+    ...pySkills,
   ],
 } as const satisfies Record<string, readonly Topic[]>;
 export type Track = keyof typeof tracks;

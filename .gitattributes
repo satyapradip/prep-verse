@@ -1,3 +1,4 @@
+public/python/*.txt text eol=lf
 public/java/*.txt text eol=lf
 public/networks/*.txt text eol=lf
 public/os/*.txt text eol=lf

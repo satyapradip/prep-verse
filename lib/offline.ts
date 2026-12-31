@@ -44,7 +44,8 @@ function validate(pack: Pack) {
         pack.catalog === 11 ||
         pack.catalog === 12 ||
         pack.catalog === 13 ||
-        pack.catalog === 14) &&
+        pack.catalog === 14 ||
+        pack.catalog === 15) &&
       pack.files.length <= 40 &&
       pack.size <= 1300000,
   );
@@ -154,7 +155,8 @@ export async function validateManifest(pack: Pack, installedCopy = false) {
   fields(pack, "catalog,files,size,subjects,version");
   validate(pack);
   check(
-    (pack.catalog === 14 || (installedCopy && pack.catalog === 13)) &&
+    (pack.catalog === 15 ||
+      (installedCopy && (pack.catalog === 13 || pack.catalog === 14))) &&
       pack.files.every(
         (f) => !f.url.endsWith(".bin") && !f.url.endsWith(".txt"),
       ),
@@ -163,7 +165,9 @@ export async function validateManifest(pack: Pack, installedCopy = false) {
   const names =
     pack.catalog === 13
       ? ["OOP", "DBMS", "OS", "Networks"]
-      : [...new Set(indexedSkills.map(book))];
+      : pack.catalog === 14
+        ? ["OOP", "DBMS", "OS", "Networks", "Java"]
+        : [...new Set(indexedSkills.map(book))];
   check(Array.isArray(pack.subjects) && pack.subjects.length === names.length);
   for (const [i, s] of pack.subjects.entries()) {
     fields(s, "files,name,size,version");
@@ -195,7 +199,7 @@ async function current(): Promise<Installed | null> {
   const installed: Installed = await meta.json();
   const { cache, active, ...pack } = installed;
   check(typeof cache === "string" && cache.startsWith(prefix));
-  if (pack.catalog === 13 || pack.catalog === 14) {
+  if (pack.catalog === 13 || pack.catalog === 14 || pack.catalog === 15) {
     await validateManifest(pack, true);
     check(
       active &&

@@ -6,6 +6,12 @@
 
 **Current implementation.** The [stack decision](STACK.md) powers a unified guest workspace at `/`. The comparison gallery lives at `/designs/` and retains five static concept routes. The offline starter runs locally. Accounts and production hosting remain planned work.
 
+### Phase 15 Python integration
+
+The [Python index](../lib/content/pythonIndex.ts) appends seven hashed chapter descriptors after Java. Each ID maps to an immutable revision and local answer position. Topic ladders, chapter forms and full forms reuse those descriptors. The shared loader fetches and verifies only required text before opening a question. Reports can retry missing text without rescoring. App startup includes examples, notes and the index. No Python runtime ships.
+
+[Cache validation](../lib/offline.ts) admits catalogue 15 for a new download. Installed catalogues 13 and 14 require their original four and five subjects in order. Active selections can be a subset. Keep the existing staged write, compressed and decoded integrity checks, guarded pointer replacement, removal guards and retry. [Upgrade evidence](PHASE-15.md) covers two retained downloads. The profile format remains unchanged.
+
 ### Phase 14 Java integration
 
 [Java metadata](../lib/content/javaIndex.ts) appends seven skills after the existing 51. Ordered definitions in [forms](../lib/forms.ts) refer to the same 40 cards. Fixed assessments use a stable Java form ID and revision. All previous subject assets and definitions remain unchanged. No profile schema changes. Learning mode loads one chapter on demand, and a whole form needs seven. The planner computes 1 + ceil(58 / 3) days and shows the last two slots of the forecast as the beginning of the next rotation.

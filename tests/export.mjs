@@ -35,7 +35,7 @@ assert.equal(
   pack.size,
   pack.files.reduce((sum, f) => sum + f.size, 0),
 );
-assert.equal(pack.catalog, 14);
+assert.equal(pack.catalog, 15);
 assert.ok(pack.size <= 1300000 && pack.files.length <= 40);
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 assert.equal(pack.version, hash(JSON.stringify(pack.files)).slice(0, 12));
@@ -49,6 +49,16 @@ import {
 } from "../lib/subjectBank.ts";
 import { validateManifest } from "../lib/offline.ts";
 await validateManifest(pack);
+const previous = { ...pack, catalog: 14, subjects: pack.subjects.slice(0, 5) };
+await validateManifest(previous, true);
+await assert.rejects(validateManifest(previous));
+await assert.rejects(validateManifest({ ...pack, catalog: 14 }, true));
+await assert.rejects(
+  validateManifest(
+    { ...previous, subjects: previous.subjects.slice(0, 4) },
+    true,
+  ),
+);
 const prior = { ...pack, catalog: 13, subjects: pack.subjects.slice(0, 4) };
 await validateManifest(prior, true);
 await assert.rejects(validateManifest(prior));

@@ -1,3 +1,4 @@
+import { pySkills } from "./pythonIndex.ts";
 import { javaSkills } from "./javaIndex.ts";
 import { netSkills } from "./netIndex.ts";
 import { osSkills } from "./osIndex.ts";
@@ -50,9 +51,71 @@ export const topics = [
   ...osSkills,
   ...netSkills,
   ...javaSkills,
+  ...pySkills,
 ] as const;
 export type Topic = (typeof topics)[number];
 export const skills = {
+  syntax: {
+    id: "syntax",
+    subject: "Python",
+    name: "Python names and control flow",
+    rule: "Mark where each name is bound. Evaluate right-hand expressions before assigning targets.",
+    say: "Why can a read fail even when the module has a value?",
+    answer:
+      "A later local assignment can make the name local throughout a function.",
+  },
+  sequences: {
+    id: "sequences",
+    subject: "Python",
+    name: "Python containers",
+    rule: "Track order, equality and mutation separately. Ask whether a result is a live view.",
+    say: "Why can a dictionary view grow while a saved tuple stays short?",
+    answer:
+      "The view reads current entries. The tuple captured an earlier traversal.",
+  },
+  pyobjects: {
+    id: "pyobjects",
+    subject: "Python",
+    name: "Python object protocols",
+    rule: "Resolve an attribute along the method resolution order and then check binding.",
+    say: "Why can an inherited factory build a child instance?",
+    answer: "A class method receives the calling class and can instantiate it.",
+  },
+  iterables: {
+    id: "iterables",
+    subject: "Python",
+    name: "Python iteration and callables",
+    rule: "Mark when work starts, where it pauses and what each consumer takes.",
+    say: "Why can a second sum over the same iterator return zero?",
+    answer:
+      "The first sum consumed every item. The next traversal starts exhausted.",
+  },
+  pyfiles: {
+    id: "pyfiles",
+    subject: "Python",
+    name: "Python files and exceptions",
+    rule: "Separate parsing, success handling and cleanup. Mark file mode and cursor position.",
+    say: "Why handle a parse error around only the conversion?",
+    answer:
+      "A narrow try prevents unrelated errors later in processing from looking like bad input.",
+  },
+  modules: {
+    id: "modules",
+    subject: "Python",
+    name: "Python modules and tools",
+    rule: "Trace the interpreter, namespace and standard library contract before predicting a result.",
+    say: "Why invoke pip through a specific interpreter?",
+    answer: "That choice identifies which environment receives the operation.",
+  },
+  pyruntime: {
+    id: "pyruntime",
+    subject: "Python",
+    name: "Python concurrency and memory",
+    rule: "Mark shared objects, suspension points and every path that keeps data live.",
+    say: "Why can shared state change across an await on a single thread?",
+    answer:
+      "A suspension gives another task a chance to update it before resumption.",
+  },
   jcore: {
     id: "jcore",
     subject: "Java",
@@ -577,6 +640,13 @@ export const skills = {
   };
 };
 export const goals: Record<Topic, string> = {
+  syntax: "Trace scope, branching and call arguments.",
+  sequences: "Choose a container and trace updates and comprehensions.",
+  pyobjects: "Explain construction, inheritance and managed attributes.",
+  iterables: "Trace lazy pipelines, decorators and context cleanup.",
+  pyfiles: "Diagnose exceptions and safe format conversions.",
+  modules: "Select environments, imports and library operations.",
+  pyruntime: "Reason about scheduling, isolation and object lifetime.",
   jcore: "Trace JVM execution, operators, control flow and text edits.",
   jtypes: "Resolve class contracts, package visibility and boxing.",
   failure: "Separate compile-time obligations from runtime failures.",
@@ -638,6 +708,19 @@ export const goals: Record<Topic, string> = {
   mutable: "Trace shared objects through mutations and copies.",
 };
 export const keywords: Record<Topic, string> = {
+  syntax:
+    "syntax indentation variables dynamic typing operators functions args kwargs defaults control flow",
+  sequences:
+    "list tuple set dict dictionary slicing unpacking comprehensions hash",
+  pyobjects:
+    "oop classes self init dunder magic mro inheritance classmethod staticmethod property descriptors",
+  iterables:
+    "iteration iterators generator yield functions decorators context manager with lambda map filter reduce",
+  pyfiles:
+    "file io open errors exception handling try except finally custom json csv encoding",
+  modules: "modules packages venv pip os sys collections itertools datetime",
+  pyruntime:
+    "threads GIL multithreading multiprocessing asyncio memory management reference counting garbage collector cycles",
   jcore:
     "jre jdk javac jvm types operators loops switch strings stringbuilder stringbuffer",
   jtypes:

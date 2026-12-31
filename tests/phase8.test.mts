@@ -228,7 +228,7 @@ test("issued recipe definitions and all earlier prompts remain unchanged", () =>
   assert.deepEqual(matchingTopics("rolling sum", ""), ["window"]);
   assert.deepEqual(matchingTopics("cumulative", ""), ["prefix"]);
 });
-test("every rolling twenty-day base covers all 58 skills, with today free for due work", () => {
+test("every rolling twenty-two-day base covers all 65 skills, with today free for due work", () => {
   const first = openItem(
     initial,
     { topic: "prefix", mode: "practice" },
@@ -240,7 +240,7 @@ test("every rolling twenty-day base covers all 58 skills, with today free for du
     for (let start = 1; start <= topics.length; start++) {
       const s = { ...state, track };
       assert.equal(planFor(s, 0, start * dayMs + 3)[0], "prefix");
-      const mix = Array.from({ length: 20 }, (_, i) =>
+      const mix = Array.from({ length: 22 }, (_, i) =>
         planFor(s, i + 1, start * dayMs + 3),
       );
       assert.ok(mix.every((list) => new Set(list).size === 3));

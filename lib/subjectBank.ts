@@ -35,8 +35,16 @@ import {
   javaTransfers,
   type JavaSkill,
 } from "./content/javaIndex.ts";
-type Skill = JavaSkill | NetSkill | OopSkill | DbSkill | OsSkill;
+import {
+  pyShards,
+  pySkills,
+  pyPositions,
+  pyTransfers,
+  type PySkill,
+} from "./content/pythonIndex.ts";
+type Skill = PySkill | JavaSkill | NetSkill | OopSkill | DbSkill | OsSkill;
 export function book(t: Skill) {
+  if (Object.hasOwn(pyShards, t)) return "Python";
   if (Object.hasOwn(javaShards, t)) return "Java";
   if (Object.hasOwn(netShards, t)) return "Networks";
   return Object.hasOwn(osShards, t)
@@ -51,6 +59,7 @@ export const shards = {
   ...osShards,
   ...netShards,
   ...javaShards,
+  ...pyShards,
 };
 export const indexedSkills: Skill[] = [
   ...oopSkills,
@@ -58,6 +67,7 @@ export const indexedSkills: Skill[] = [
   ...osSkills,
   ...netSkills,
   ...javaSkills,
+  ...pySkills,
 ];
 export const levels = ["Beginner", "Intermediate", "Advanced", "Pro"] as const;
 export const codes = "biap";
@@ -74,7 +84,8 @@ export const concepts = list(oopSkills),
   dbConcepts = list(dbSkills),
   osConcepts = list(osSkills),
   netConcepts = list(netSkills),
-  javaConcepts = list(javaSkills);
+  javaConcepts = list(javaSkills),
+  pyConcepts = list(pySkills);
 const loaded = new Map<Skill, Map<string, Body>>();
 function requireBody(topic: Skill, id: string) {
   const found = loaded.get(topic)?.get(id);
@@ -139,6 +150,7 @@ export const dbItems = bank(dbSkills, dbPositions, dbTransfers);
 export const osItems = bank(osSkills, osPositions, osTransfers);
 export const netItems = bank(netSkills, netPositions, netTransfers);
 export const javaItems = bank(javaSkills, javaPositions, javaTransfers);
+export const pyItems = bank(pySkills, pyPositions, pyTransfers);
 const bySkill = new Map(
   indexedSkills.map((t) => [t, new Map<string, (typeof oopItems)[number]>()]),
 );
@@ -148,6 +160,7 @@ for (const q of [
   ...osItems,
   ...netItems,
   ...javaItems,
+  ...pyItems,
 ])
   bySkill.get(q.topic)!.set(q.id, q);
 export const shardPath = (t: Skill) =>

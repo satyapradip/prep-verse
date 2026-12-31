@@ -2,6 +2,10 @@
 
 [Plan](README.md) · [Product](PRODUCT.md) · [Architecture](ARCHITECTURE.md)
 
+## Phase 15 release gates
+
+[Python results](PHASE-15.md) use synthetic profiles. Keep deployment and indexing off. Before a pilot obtain an independent educator review of [the keys](PYTHON.md), check assistive technology and physical phones, exercise browser storage pressure and verify production headers, hosting budget and explicit release approval.
+
 ## Phase 14 release gates
 
 [Java checks](PHASE-14.md) use synthetic learners. Keep discovery disabled. Require independent Java 21 review of [the answer ledger](JAVA.md), real-device keyboard and screen reader evaluation, storage pressure testing and student calibration. Check that learners can explain the wrong alternatives and distinguish compiler failures from runtime exceptions. Do not infer placement predictions from scores.

@@ -93,6 +93,8 @@ export default function Workspace() {
         "#dbms-notes",
         "#os",
         "#os-notes",
+        "#python",
+        "#python-notes",
         "#java",
         "#java-notes",
         "#networks",
@@ -100,13 +102,15 @@ export default function Workspace() {
       ].includes(location.hash)
     ) {
       setSelection({
-        book: location.hash.startsWith("#java")
-          ? "Java"
-          : location.hash.startsWith("#networks")
-            ? "Networks"
-            : location.hash.startsWith("#os")
-              ? "OS"
-              : "DBMS",
+        book: location.hash.startsWith("#python")
+          ? "Python"
+          : location.hash.startsWith("#java")
+            ? "Java"
+            : location.hash.startsWith("#networks")
+              ? "Networks"
+              : location.hash.startsWith("#os")
+                ? "OS"
+                : "DBMS",
         group: "",
       });
       select(location.hash.endsWith("-notes") ? "Notes" : "Practice");
@@ -147,6 +151,8 @@ export default function Workspace() {
     openBooks(false);
     setRevising(showPlan);
     if (
+      location.hash === "#python" ||
+      location.hash === "#python-notes" ||
       location.hash === "#java" ||
       location.hash === "#java-notes" ||
       location.hash === "#networks" ||

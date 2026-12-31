@@ -1,5 +1,9 @@
 # Project rules
 
+## Python assessments
+
+Target Python 3.14. State CPython and build assumptions for implementation details. Preserve [IDs and semantics](PYTHON.md). Keep source examples inert. Run only isolated, fixed author fixtures, using disposable files and deterministic schedules. Avoid exact timing, thread order or automatic collection predictions.
+
 ## Java assessments
 
 Target Java 21. Keep examples inert. Verify original positive fixtures separately from isolated compiler rejections. Use the [ledger](JAVA.md) to trace each decision to a contract. Keep implementation choices separate from guarantees. Avoid tests that require a particular thread schedule, hash order, object identity outside a contract or collection time. Preserve the exact manifest membership of each previously installed catalogue when adding an optional subject.

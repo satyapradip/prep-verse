@@ -73,8 +73,8 @@ test("Phase 9 items, cards and full recipe set remain byte-equivalent", () => {
   );
   assert.equal(question("os.order", 1).revision, 1);
   assert.deepEqual(matchingTopics("solid", "OOP"), ["solid"]);
-  assert.equal(items.length, 1104);
-  assert.equal(publicItems.length, 930);
+  assert.equal(items.length, 1285);
+  assert.equal(publicItems.length, 1090);
   validateContent(items);
 });
 test("four fixed forms cover all cards once each and every focused plan is public", () => {

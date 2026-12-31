@@ -47,6 +47,10 @@ The new Prepverse drills use fresh IDs. HackWithInfy Array patterns (`ranges`, e
 
 Practice now links directly to Companies. HackWithInfy Data structures (`structures`, eight minutes optional) uses queues, stacks and monotonic stacks. Amazon Event streams (`events`, nine minutes optional) uses frequency maps, queues, monotonic stacks and stacks. These are editorial combinations for practice. No new employer or recruitment claims were made. Keep the original ten recipes and all company histories. No source dates have been advanced. The Phase 8 upgrade retains the exact Sequence practice round.
 
+## Phase 15 preservation
+
+[Python](PYTHON.md) is original curriculum practice. The 12 existing company recipes, archived evidence and dates are unchanged. Python results reflect performance on these exercises. They provide no employer selection probability.
+
 ## Phase 14 preservation
 
 [Java practice](JAVA.md) adds subject-level material. Keep the 12 existing company recipes, role labels, dates and evidence unchanged. The general backend mock may draw from the expanded public Java pool. No employer frequency or previous-paper claim is attached.
